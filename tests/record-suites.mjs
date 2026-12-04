@@ -1,5 +1,16 @@
 const core=(name,fn)=>({group:'core',name:'records-'+name,async run({page}){const p=await page();await p.check(fn);}});
 export const recordSuites=[
+{group:'core',name:'records-ios-safe-area-headers',async run({page}){
+ const p=await page();await p.cdp.send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+ await p.check(async()=>{
+  document.documentElement.style.setProperty('--safe-area-top','59px');
+  const header=$('.topbar'),style=getComputedStyle(header);eq(parseFloat(style.paddingTop),89);eq(style.backdropFilter,'none');
+  ok(header.querySelector('h1').getBoundingClientRect().top>=59,'home title enters status bar');
+  recOpen('weight',today());ok(parseFloat(getComputedStyle($('#recordPage .rd-header')).paddingTop)>=81);recClose();
+  openMeal('dinner',today());$('#btnAddManual').click();ok(parseFloat(getComputedStyle($('#sheetFood .sheet-h')).paddingTop)>=81);
+  ok(document.documentElement.scrollWidth<=innerWidth+1);closeSheets();
+ });
+}},
 core('four-entry-pages-and-legacy-values',async()=>{
  renderToday();eq($('#todayBody').querySelectorAll('[data-record-kind]').length,4);ok(!$('#todayBody').textContent.includes('称重记录'));ok(!$('#todayBody').textContent.includes('记录体成分'));
  const date=today();S.bcs=[{id:'legacy',date,weight:54,fat:25,muscle:38,waist:68,hip:90}];
@@ -178,7 +189,7 @@ core('food-photoreal-thumbnails-all-categories',async()=>{
  for(const [cat]of LITE_FOOD_GROUPS){foodCat=cat;renderFoodSheet();eq($('#foodList').querySelectorAll('.food-photo').length,$('#foodList').querySelectorAll('.sl-item').length);ok(!$('#foodList').querySelector('.food-emoji,.food-thumb-fallback,.lite-meal-art'));}
  foodCat='protein';renderFoodSheet();addFoodToDraft('嫩煎鸡胸肉',120,false);renderFoodSheet();ok($('#foodCart .food-photo'));ok(!$('#foodCart .food-emoji'));ok($('#foodMealIcon .food-photo'));
  renderMeals();ok($('#mealsBody .recipe-card-head .food-photo'));
- for(const file of ['food-atlas-v1.png','food-photos-v2-1.png','food-photos-v2-2.png','food-photos-v2-3.png','food-photos-v2-4.png']){const pic=new Image();pic.src='./assets/'+file;await pic.decode();ok(pic.naturalWidth>1000);ok(pic.naturalHeight>1000);}
+ for(const file of ['food-atlas-v1.webp','food-photos-v2-1.webp','food-photos-v2-2.webp','food-photos-v2-3.webp','food-photos-v2-4.webp']){const pic=new Image();pic.src='./assets/'+file;await pic.decode();ok(pic.naturalWidth>1000);ok(pic.naturalHeight>1000);}
  closeSheets();
 })
 

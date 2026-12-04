@@ -1,16 +1,16 @@
 /* 饮食记录 · 极简离线缓存：网络优先，跨域 API 不缓存 */
 const PUBLISHED = location.origin === "https://karachends.github.io" && /^\/dietlog(?:\/|$)/.test(location.pathname);
 const CACHE_PREFIX = PUBLISHED ? "dietlog-v" : "dietlog-lite-v";
-const CACHE = PUBLISHED ? "dietlog-v27" : "dietlog-lite-v12";
+const CACHE = PUBLISHED ? "dietlog-v28" : "dietlog-lite-v13";
 const ASSETS = [
-                "./assets/health-icons-3d-v1.png",
-                "./assets/food-photos-v2-1.png",
-                "./assets/food-photos-v2-2.png",
-                "./assets/food-photos-v2-3.png",
-                "./assets/food-photos-v2-4.png",
+                "./assets/health-icons-3d-v1.webp",
+                "./assets/food-photos-v2-1.webp",
+                "./assets/food-photos-v2-2.webp",
+                "./assets/food-photos-v2-3.webp",
+                "./assets/food-photos-v2-4.webp",
 
-                "./assets/meal-icons-3d-v1.png",
-                "./assets/food-atlas-v1.png",
+                "./assets/meal-icons-3d-v1.webp",
+                "./assets/food-atlas-v1.webp",
                 "./icons/ui/heart.svg",
                 "./icons/ui/trash.svg",
                 "./icons/ui/image.svg",

@@ -52,7 +52,7 @@ const server = createServer(async (req, res) => {
     const file = resolve(root, '.' + (pathname === '/' ? '/index.html' : pathname));
     if (!file.startsWith(root + sep)) { res.writeHead(403).end(); return; }
     const body = await readFile(file);
-    res.writeHead(200, { 'Content-Type':({ '.html':'text/html', '.js':'text/javascript', '.png':'image/png', '.webmanifest':'application/manifest+json' })[extname(file)] || 'application/octet-stream', 'Cache-Control':'no-store' });
+    res.writeHead(200, { 'Content-Type':({ '.html':'text/html', '.js':'text/javascript', '.png':'image/png','.webp':'image/webp', '.webmanifest':'application/manifest+json' })[extname(file)] || 'application/octet-stream', 'Cache-Control':'no-store' });
     res.end(body);
   } catch { res.writeHead(404).end(); }
 });
@@ -95,7 +95,7 @@ async function page({ mock = githubMock(), sync = false, realSync = false, realA
           await cdp.send('Fetch.fulfillRequest',{requestId,responseCode:200,responseHeaders:[{name:'Content-Type',value:'text/html'}],body:Buffer.from('<html><body>Isolated legacy fixture</body></html>').toString('base64')});return;
         }
         const file=resolve(root,relative);assert.ok(file.startsWith(root+sep));
-        try{const body=await readFile(file);await cdp.send('Fetch.fulfillRequest',{requestId,responseCode:200,responseHeaders:[{name:'Content-Type',value:({'.html':'text/html','.js':'text/javascript','.png':'image/png','.svg':'image/svg+xml','.webmanifest':'application/manifest+json'})[extname(file)]||'application/octet-stream'}],body:body.toString('base64')});}
+        try{const body=await readFile(file);await cdp.send('Fetch.fulfillRequest',{requestId,responseCode:200,responseHeaders:[{name:'Content-Type',value:({'.html':'text/html','.js':'text/javascript','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.webmanifest':'application/manifest+json'})[extname(file)]||'application/octet-stream'}],body:body.toString('base64')});}
         catch{await cdp.send('Fetch.fulfillRequest',{requestId,responseCode:404,body:''});}return;
       }
       const github = url.hostname === 'api.github.com';
