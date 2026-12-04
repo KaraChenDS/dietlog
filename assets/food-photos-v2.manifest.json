@@ -1,0 +1,294 @@
+{
+  "tool": "built-in image_gen",
+  "style": "photorealistic food product photography, warm ivory background, soft studio daylight; four by four square atlas, no text or logos",
+  "files": [
+    {
+      "file": "food-photos-v2-1.png",
+      "columns": 4,
+      "rows": 4,
+      "prompt": "Use case: product-mockup. Create ONE production sprite atlas for a Chinese food tracking app: exactly 4 columns x 4 rows, 16 equally sized square cells, 2048x2048 square image. STRICT row-major cell order specified below. Each cell is a separate premium PHOTOREALISTIC FOOD PHOTOGRAPH with real edible textures, not emoji, not clay, not illustration, not 3D render. Neutral warm ivory seamless background in every cell, consistent soft daylight studio lighting from upper left, very soft natural shadow. Food dishes centered on plain white ceramic plates/bowls; drinks in clear unbranded glasses. Three-quarter slightly top-down product camera angle, food fully contained in each cell with about 12% clear margin. Cropping each square must yield a complete useful thumbnail. No grid lines, gutters, frames, text, labels, numbers, hands, utensils, logos or watermark. Natural appetizing food colors, restrained oil, no garnish not listed. Every cell must contain its requested subject and MUST NOT blend into neighboring cells.\nCell order row 1 left-to-right is items 1-4, row 2 items 5-8, row 3 items 9-12, row 4 items 13-16:\n1. brown rice in white bowl\n2. mixed multigrain rice in white bowl\n3. cooked quinoa in white bowl\n4. steamed orange sweet potato split open\n5. steamed potato chunks\n6. millet congee yellow in white bowl\n7. white rice congee in white bowl\n8. two wholewheat bread slices\n9. plain bagel without filling\n10. clear broth soba noodles\n11. plain cooked oatmeal\n12. steamed orange pumpkin wedges\n13. steamed Chinese yam cylindrical white segments\n14. sliced pan-seared chicken breast with light browning\n15. Chinese tea egg cut in half, marbled brown whites\n16. Chinese steamed egg custard, smooth pale yellow surface",
+      "tiles": [
+        {
+          "tile": 0,
+          "name": "糙米饭"
+        },
+        {
+          "tile": 1,
+          "name": "杂粮饭"
+        },
+        {
+          "tile": 2,
+          "name": "藜麦饭"
+        },
+        {
+          "tile": 3,
+          "name": "蒸红薯"
+        },
+        {
+          "tile": 4,
+          "name": "蒸土豆"
+        },
+        {
+          "tile": 5,
+          "name": "小米粥"
+        },
+        {
+          "tile": 6,
+          "name": "白粥"
+        },
+        {
+          "tile": 7,
+          "name": "全麦面包"
+        },
+        {
+          "tile": 8,
+          "name": "原味贝果"
+        },
+        {
+          "tile": 9,
+          "name": "清汤荞麦面"
+        },
+        {
+          "tile": 10,
+          "name": "原味燕麦粥"
+        },
+        {
+          "tile": 11,
+          "name": "蒸南瓜"
+        },
+        {
+          "tile": 12,
+          "name": "清蒸山药"
+        },
+        {
+          "tile": 13,
+          "name": "嫩煎鸡胸肉"
+        },
+        {
+          "tile": 14,
+          "name": "茶叶蛋"
+        },
+        {
+          "tile": 15,
+          "name": "鸡蛋羹"
+        }
+      ]
+    },
+    {
+      "file": "food-photos-v2-2.png",
+      "columns": 4,
+      "rows": 4,
+      "prompt": "Use case: product-mockup. Create ONE production sprite atlas for a Chinese food tracking app: exactly 4 columns x 4 rows, 16 equally sized square cells, 2048x2048 square image. STRICT row-major cell order specified below. Each cell is a separate premium PHOTOREALISTIC FOOD PHOTOGRAPH with real edible textures, not emoji, not clay, not illustration, not 3D render. Neutral warm ivory seamless background in every cell, consistent soft daylight studio lighting from upper left, very soft natural shadow. Food dishes centered on plain white ceramic plates/bowls; drinks in clear unbranded glasses. Three-quarter slightly top-down product camera angle, food fully contained in each cell with about 12% clear margin. Cropping each square must yield a complete useful thumbnail. No grid lines, gutters, frames, text, labels, numbers, hands, utensils, logos or watermark. Natural appetizing food colors, restrained oil, no garnish not listed. Every cell must contain its requested subject and MUST NOT blend into neighboring cells.\nCell order row 1 left-to-right is items 1-4, row 2 items 5-8, row 3 items 9-12, row 4 items 13-16:\n1. chicken breast lettuce salad, cherry tomato, no dressing\n2. wholewheat chicken breast sandwich cut diagonally\n3. Chinese tomato scrambled eggs, red tomato and yellow egg\n4. stir-fried chicken breast slices and broccoli\n5. stir-fried lean beef strips and red/yellow bell pepper\n6. stir-fried pork tenderloin strips and celery\n7. steamed sliced chicken breast and shiitake mushrooms\n8. sliced cucumber and cooked chicken breast cold salad\n9. boiled egg whites ONLY, no yellow yolk\n10. stir-fried bok choy\n11. blanched green asparagus spears\n12. boiled spinach leaves\n13. steamed baby napa cabbage\n14. lightly stir-fried king oyster mushroom slices\n15. stir-fried zucchini half-moon slices\n16. cold black wood ear mushroom salad",
+      "tiles": [
+        {
+          "tile": 0,
+          "name": "鸡胸轻食沙拉"
+        },
+        {
+          "tile": 1,
+          "name": "鸡胸三明治"
+        },
+        {
+          "tile": 2,
+          "name": "少油番茄炒蛋"
+        },
+        {
+          "tile": 3,
+          "name": "西兰花炒鸡胸"
+        },
+        {
+          "tile": 4,
+          "name": "彩椒炒牛肉"
+        },
+        {
+          "tile": 5,
+          "name": "芹菜炒里脊"
+        },
+        {
+          "tile": 6,
+          "name": "香菇蒸鸡胸"
+        },
+        {
+          "tile": 7,
+          "name": "黄瓜鸡胸沙拉"
+        },
+        {
+          "tile": 8,
+          "name": "水煮蛋白"
+        },
+        {
+          "tile": 9,
+          "name": "清炒油菜"
+        },
+        {
+          "tile": 10,
+          "name": "白灼芦笋"
+        },
+        {
+          "tile": 11,
+          "name": "水煮菠菜"
+        },
+        {
+          "tile": 12,
+          "name": "清蒸娃娃菜"
+        },
+        {
+          "tile": 13,
+          "name": "少油炒杏鲍菇"
+        },
+        {
+          "tile": 14,
+          "name": "清炒西葫芦"
+        },
+        {
+          "tile": 15,
+          "name": "凉拌木耳"
+        }
+      ]
+    },
+    {
+      "file": "food-photos-v2-3.png",
+      "columns": 4,
+      "rows": 4,
+      "prompt": "Use case: product-mockup. Create ONE production sprite atlas for a Chinese food tracking app: exactly 4 columns x 4 rows, 16 equally sized square cells, 2048x2048 square image. STRICT row-major cell order specified below. Each cell is a separate premium PHOTOREALISTIC FOOD PHOTOGRAPH with real edible textures, not emoji, not clay, not illustration, not 3D render. Neutral warm ivory seamless background in every cell, consistent soft daylight studio lighting from upper left, very soft natural shadow. Food dishes centered on plain white ceramic plates/bowls; drinks in clear unbranded glasses. Three-quarter slightly top-down product camera angle, food fully contained in each cell with about 12% clear margin. Cropping each square must yield a complete useful thumbnail. No grid lines, gutters, frames, text, labels, numbers, hands, utensils, logos or watermark. Natural appetizing food colors, restrained oil, no garnish not listed. Every cell must contain its requested subject and MUST NOT blend into neighboring cells.\nCell order row 1 left-to-right is items 1-4, row 2 items 5-8, row 3 items 9-12, row 4 items 13-16:\n1. stir-fried snow peas\n2. steamed green okra cut to show seeds\n3. Chinese smashed cucumber salad\n4. orange fruit, one half and segments\n5. fresh blueberries\n6. fresh strawberries\n7. kiwifruit cut in half showing green center\n8. fresh red cherry tomatoes\n9. peeled pomelo wedges\n10. steamed cod fillet, bright white flaky meat\n11. pan-seared salmon fillet with pink flesh\n12. stir-fried broccoli and peeled shrimp\n13. white fish fillet with tomatoes\n14. blanched squid rings and tentacles\n15. steamed scallop meat on shell\n16. clear clam and winter melon soup in white bowl",
+      "tiles": [
+        {
+          "tile": 0,
+          "name": "清炒荷兰豆"
+        },
+        {
+          "tile": 1,
+          "name": "清蒸秋葵"
+        },
+        {
+          "tile": 2,
+          "name": "凉拌黄瓜"
+        },
+        {
+          "tile": 3,
+          "name": "橙子"
+        },
+        {
+          "tile": 4,
+          "name": "蓝莓"
+        },
+        {
+          "tile": 5,
+          "name": "草莓"
+        },
+        {
+          "tile": 6,
+          "name": "猕猴桃"
+        },
+        {
+          "tile": 7,
+          "name": "圣女果"
+        },
+        {
+          "tile": 8,
+          "name": "柚子"
+        },
+        {
+          "tile": 9,
+          "name": "清蒸鳕鱼"
+        },
+        {
+          "tile": 10,
+          "name": "香煎三文鱼"
+        },
+        {
+          "tile": 11,
+          "name": "西兰花炒虾仁"
+        },
+        {
+          "tile": 12,
+          "name": "番茄龙利鱼"
+        },
+        {
+          "tile": 13,
+          "name": "白灼鱿鱼"
+        },
+        {
+          "tile": 14,
+          "name": "清蒸扇贝"
+        },
+        {
+          "tile": 15,
+          "name": "蛤蜊冬瓜汤"
+        }
+      ]
+    },
+    {
+      "file": "food-photos-v2-4.png",
+      "columns": 4,
+      "rows": 4,
+      "prompt": "Use case: product-mockup. Create ONE production sprite atlas for a Chinese food tracking app: exactly 4 columns x 4 rows, 16 equally sized square cells, 2048x2048 square image. STRICT row-major cell order specified below. Each cell is a separate premium PHOTOREALISTIC FOOD PHOTOGRAPH with real edible textures, not emoji, not clay, not illustration, not 3D render. Neutral warm ivory seamless background in every cell, consistent soft daylight studio lighting from upper left, very soft natural shadow. Food dishes centered on plain white ceramic plates/bowls; drinks in clear unbranded glasses. Three-quarter slightly top-down product camera angle, food fully contained in each cell with about 12% clear margin. Cropping each square must yield a complete useful thumbnail. No grid lines, gutters, frames, text, labels, numbers, hands, utensils, logos or watermark. Natural appetizing food colors, restrained oil, no garnish not listed. Every cell must contain its requested subject and MUST NOT blend into neighboring cells.\nCell order row 1 left-to-right is items 1-4, row 2 items 5-8, row 3 items 9-12, row 4 items 13-16:\n1. tuna lettuce tomato salad\n2. steamed tofu cubes with shiitake mushrooms\n3. silken tofu cold dish with a small drizzle of soy sauce\n4. stir-fried firm tofu strips and green pepper\n5. tofu cubes stewed in tomato sauce\n6. walnut kernels on small white dish\n7. cashew nuts on small white dish\n8. pistachios, some shelled on small white dish\n9. unsweetened soy milk in clear glass\n10. skim milk in clear glass\n11. thick plain Greek yogurt in white bowl\n12. sugar-free cola in clear glass with ice, no branding\n13. clear coconut water in clear glass, small coconut piece beside it\n14. clear electrolyte water in unbranded clear bottle\n15. small pieces of dark chocolate 85 percent cacao, no text\n16. small protein snack bar cut open showing oats and protein filling, unbranded",
+      "tiles": [
+        {
+          "tile": 0,
+          "name": "金枪鱼生菜沙拉"
+        },
+        {
+          "tile": 1,
+          "name": "香菇蒸豆腐"
+        },
+        {
+          "tile": 2,
+          "name": "凉拌豆腐"
+        },
+        {
+          "tile": 3,
+          "name": "青椒炒豆干"
+        },
+        {
+          "tile": 4,
+          "name": "番茄炖豆腐"
+        },
+        {
+          "tile": 5,
+          "name": "核桃"
+        },
+        {
+          "tile": 6,
+          "name": "腰果"
+        },
+        {
+          "tile": 7,
+          "name": "开心果"
+        },
+        {
+          "tile": 8,
+          "name": "无糖豆浆"
+        },
+        {
+          "tile": 9,
+          "name": "脱脂牛奶"
+        },
+        {
+          "tile": 10,
+          "name": "无糖希腊酸奶"
+        },
+        {
+          "tile": 11,
+          "name": "无糖可乐"
+        },
+        {
+          "tile": 12,
+          "name": "椰子水"
+        },
+        {
+          "tile": 13,
+          "name": "零糖电解质水"
+        },
+        {
+          "tile": 14,
+          "name": "黑巧克力85%"
+        },
+        {
+          "tile": 15,
+          "name": "小份蛋白棒"
+        }
+      ]
+    }
+  ]
+}

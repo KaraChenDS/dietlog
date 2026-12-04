@@ -1,3 +1,9 @@
+> Current release: v9.0 (2026-12-04). The existing app URL remains https://karachends.github.io/dietlog/ .
+>
+> This release adds the redesigned Today, Monitoring, meal entry and ingredient-based saved-combination editor. The production URL reuses the existing fitdiary database, local settings, stored photos and configured sync connection. Local previews use isolated storage. No personal records or credentials are bundled with the public app.
+>
+> Validation: 59 offline browser suites and 1416 assertions passed; 3 credential-dependent live suites skipped. Earlier documentation below describes previous releases.
+
 # 饮食记录
 
 一个给自己用的单文件 PWA：拍照记录三餐营养，晨晚双称推导**实测 TDEE** 与热量缺口，追踪体脂与去脂体重。
