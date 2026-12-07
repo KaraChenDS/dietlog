@@ -134,9 +134,53 @@ suite('back-one-level-retains-drafts-and-ignores-inputs',async p=>p.check(async(
  testSwipe($('#recordPage .rd-content'),8,200,120,0);ok(!REC.open);
  switchView('data');switchView('settings');testSwipe($('#settingsBody'),8,250,120,0);eq(S.view,'data');
 })),
+suite('content-back-all-subpages-and-sheet-parents',async p=>p.check(async()=>{
+ const date=today();getDay(date,true);const records=JSON.stringify([S.days,S.bcs,S.presets,S.customFoods]);
+ for(const kind of ['exercise','weight','waist','period']){
+  recOpen(kind,date);const target=kind==='exercise'?$('#recExerciseList .rd-exercise-item'):kind==='period'?$('.rd-status-options span'):$('.rd-metric');
+  const result=testSwipe(target,160,400,150,0);ok(!result.start,'content touchstart must not swallow taps');ok(!REC.open,kind+' must return from content');ok(!$('.shell').inert);
+ }
+ recOpen('exercise',date);REC.pending=[{id:'draft-only',label:'练背',met:3.5,min:30}];testSwipe($('.rd-exercise-item'),160,400,150,0);eq(REC.pendingDrafts[date][0].id,'draft-only');recOpen('exercise',date);eq(REC.pending.length,1);
+ recExerciseOpen('custom');testSwipe($('#recordSheetBody .rd-caption'),160,300,150,0);ok(!$('.sheet.on'));ok(REC.open);eq(REC.pending.length,1);recClose();
+ for(const kind of ['weight','waist']){recOpen(kind,date);recMetricOpen(kind==='weight'?'weight':'waist');testSwipe($('#recordSheetBody'),160,300,150,0);ok(!$('.sheet.on'));ok(REC.open);recClose();}
+ recOpen('period',date);recCycleOpen();testSwipe($('#recCycleForm h3'),160,300,150,0);ok(!$('.sheet.on'));ok(REC.open);recClose();
+ openMeal('dinner',date);addFoodToDraft('水煮蛋',50,false);renderFoodSheet();foodCat='protein';renderFoodSheet();openSheet('sheetFood');
+ const items=JSON.stringify(S.mealDraft.items);testSwipe($('#foodList .food-pick'),160,400,150,0);ok($('#sheetMeal').classList.contains('on'));eq(JSON.stringify(S.mealDraft.items),items);
+ renderFoodSheet();openSheet('sheetFood');$('#btnCustomFood').click();testSwipe($('#sheetCustom h3'),160,300,150,0);ok($('#sheetFood').classList.contains('on'));eq(JSON.stringify(S.mealDraft.items),items);
+ testSwipe($('#foodList .food-pick'),160,400,150,0);testSwipe($('#sheetMeal .meal-section-head'),160,300,150,0);ok(!$('.sheet.on'));eq(JSON.stringify(S.mealDraft.items),items);
+ for(const id of ['sheetWeight','sheetBc','sheetQuick','sheetImport','sheetLite']){openSheet(id);testSwipe($('#'+id+' .sheet-h h3'),160,300,150,0);ok(!$('.sheet.on'),id+' must dismiss');}
+ S.liteMonth='2026-12';switchView('data');liteOpenDatePicker('month');testSwipe($('#datePickerForm .date-picker-actions'),160,300,150,0);ok(!$('.sheet.on'));eq(S.liteMonth,'2026-12');
+ for(const view of ['today','data','meals']){switchView(view);switchView('settings');testSwipe($('#settingsBody .card-h h2'),160,300,150,0);eq(S.view,view);}
+ switchView('meals');recipeOpen();testSwipe($('#recipeIngredientList .recipe-ingredient'),160,400,150,0);eq(RECIPE.draft,null);eq(S.view,'meals');
+ eq(JSON.stringify([S.days,S.bcs,S.presets,S.customFoods]),records);eq(await IDB.get('days',date),null);ok(!document.documentElement.classList.contains('gesture-active'));ok(!$('.gesture-preview'));
+})),
+suite('content-back-native-controls-scroll-and-direction',async p=>p.check(async()=>{
+ recOpen('exercise',today());const initial=REC.date,button=$('.rd-exercise-item');
+ testSwipe(button,160,400,0,-150);ok(REC.open);eq(REC.date,initial);
+ testSwipe(button,160,400,-150,0);ok(REC.open);const click=new MouseEvent('click',{bubbles:true,cancelable:true,detail:1});button.dispatchEvent(click);ok(click.defaultPrevented);ok(!$('.sheet.on'));
+ testSwipe($('#recExerciseSearch'),160,300,150,0);ok(REC.open);
+ const scroller=document.createElement('div');scroller.style.cssText='width:100px;overflow-x:auto';scroller.innerHTML='<button style="width:600px">horizontal scrolling</button>';$('.rd-content').append(scroller);
+ const result=testSwipe(scroller.firstChild,160,400,150,0);ok(!result.move);ok(REC.open);scroller.remove();
+ recClose();recOpen('weight',today());recMetricOpen('weight');testSwipe($('#recMetricRange'),160,400,150,0);ok($('#sheetRecord').classList.contains('on'));
+ testSwipe($('#recMetricValue'),160,400,150,0);ok($('#sheetRecord').classList.contains('on'));
+ testSwipe($('#recordSheetBody'),160,400,0,150);ok($('#sheetRecord').classList.contains('on'));$('#recMetricValue').focus();const focused=$('#recMetricValue');testSwipe($('#recordSheetBody'),160,400,150,0);ok(!$('.sheet.on'));ok(document.activeElement!==focused);recMetricOpen('weight');
+ testSwipe($('#sheetRecord .sheet-h h3'),160,200,0,120);ok(!$('.sheet.on'));ok(REC.open);recClose();
+})),
+suite('content-back-motion-previews-and-cleanup',async p=>{
+ await p.cdp.send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
+ await p.check(async()=>{
+  const wait=async()=>{for(let i=0;i<3;i++){await Promise.all(document.getAnimations().map(a=>a.finished.catch(()=>{})));await new Promise(requestAnimationFrame);}};
+  recOpen('exercise',today());await wait();testSwipe($('.rd-exercise-item'),160,400,150,0);ok(REC.open);await wait();ok(!REC.open);eq($('#recordPage').style.transform,'');ok(!$('.shell').inert);
+  openMeal('dinner',today());renderFoodSheet();foodCat='protein';renderFoodSheet();openSheet('sheetFood');await wait();testSwipe($('#foodList .food-pick'),160,400,150,0);await wait();ok($('#sheetMeal').classList.contains('on'));eq($('#sheetFood').style.transform,'');eq(getComputedStyle($('#sheetFood')).visibility,'hidden');closeSheets();await wait();
+  switchView('data');switchView('settings');await wait();testSwipe($('#settingsBody .card-h h2'),160,400,150,0);ok($('.gesture-preview'));eq($('.gesture-preview h1').textContent,'健身日历');await wait();eq(S.view,'data');ok(!$('.gesture-preview'));
+  switchView('meals');recipeOpen();await wait();testSwipe($('#recipeIngredientList .recipe-ingredient'),160,400,150,0);ok($('.gesture-preview .recipe-page-head'));ok(!$('.gesture-preview .recipe-editor-head'));const ids=$$('[id]').map(x=>x.id);eq(new Set(ids).size,ids.length);await wait();eq(RECIPE.draft,null);ok(!$('.gesture-preview'));eq($('.shell').style.transform,'');
+  recOpen('exercise',today());await wait();testSwipe($('.rd-exercise-item'),160,400,30,0);await wait();ok(REC.open);eq($('#recordPage').style.transform,'');testSwipe($('.rd-exercise-item'),160,400,150,0,'cancel');await wait();ok(REC.open);testSwipe($('.rd-exercise-item'),160,400,150,0);window.dispatchEvent(new Event('resize'));await wait();ok(REC.open);ok(!document.documentElement.classList.contains('gesture-active'));recClose();
+ });
+}),
 suite('calendar-three-character-labels-and-navigation-safe-area',async p=>{for(const width of [320,390,490]){await p.cdp.send('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:true});await p.check(async()=>{
- const date='2026-12-07';liteSetSessions(getDay(date,true),[{id:'label',label:'功能性训练',met:5,min:30}]);S.liteMonth='2026-12';S.liteCalView='exercise';switchView('data');
+ const date='2026-12-07';liteSetSessions(getDay(date,true),[{id:'label',label:'功能性训练',met:5,min:30},{id:'long',label:'自定义超长运动项目',met:4,min:20}]);S.liteMonth='2026-12';S.liteCalView='exercise';switchView('data');
  const label=$('[data-lite-date="'+date+'"] .training');eq(label.textContent,'功能性');eq(label.title,'功能性训练');ok($('[data-lite-date="'+date+'"]').getAttribute('aria-label').includes('功能性训练'));
+ for(const tag of $$('[data-lite-date="'+date+'"] .training')){ok(tag.getBoundingClientRect().height>=17);eq(getComputedStyle(tag).flexShrink,'0');eq(Array.from(tag.textContent).length,3);eq(tag.getAttribute('aria-label'),tag.title);}
  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d'),style=getComputedStyle(label);ctx.font=style.font;ok(ctx.measureText(label.textContent).width<=label.getBoundingClientRect().width,'three characters must fit without clipping');
  document.documentElement.style.setProperty('--safe-area-bottom','34px');switchView('meals');
  const nav=$('.nav'),r=nav.getBoundingClientRect();eq(Math.round(r.bottom),innerHeight);eq(getComputedStyle(nav).paddingBottom,'34px');eq(Math.round(r.height),102);
@@ -171,6 +215,8 @@ suite('real-touch-back-month-and-native-scroll',async(p,poll)=>{
  await p.check(async()=>{eq(S.liteMonth,'2027-01');S.date=today();switchView('today',{scrollBehavior:'auto'});renderToday();});
  await swipe(170,300,140,0);await poll(()=>p.cdp.ev('S.date===addDays(today(),-1)'),{label:'real today card previous day'});
  await swipe(220,300,-140,0);await poll(()=>p.cdp.ev('S.date===today()'),{label:'real today card next day'});
- await p.check(async()=>{ok(!REC.open);ok(!$('.sheet.on'));});
+ await p.check(async()=>{ok(!REC.open);ok(!$('.sheet.on'));recOpen('exercise',today());});
+ const item=await p.cdp.ev("(()=>{const el=document.querySelector('.rd-exercise-item');el.scrollIntoView({block:'center'});const r=el.getBoundingClientRect();return {x:r.left+r.width*.35,y:r.top+r.height/2};})()");
+ await swipe(item.x,item.y,140,0);await poll(()=>p.cdp.ev('!REC.open'),{label:'real content swipe from exercise row'});
 })
 ];

@@ -634,6 +634,11 @@ html.gesture-active{overflow-x:hidden;overflow-x:clip}
 .cloud-sync[data-sync-state="ok"] .cloud-sync-dot{background:var(--ok)}.cloud-sync[data-sync-state="error"]{color:var(--danger)}.cloud-sync[data-sync-state="error"] .cloud-sync-dot{background:currentColor}
 .cloud-sync[data-sync-state="busy"]{color:var(--brand)}.cloud-sync[data-sync-state="busy"] .cloud-sync-dot{display:none}.cloud-sync[data-sync-state="busy"] .cloud-upload{animation:cloud-upload 1s ease-in-out infinite}
 @keyframes cloud-upload{50%{transform:translateY(-2px);opacity:.45}}@media(prefers-reduced-motion:reduce){.cloud-sync .cloud-upload{animation:none!important}}
+
+/* Calendar badges must retain their line box inside Safari flex buttons. */
+.lite-calendar .lite-day{height:auto;min-width:0;justify-content:flex-start}.lite-calendar .lite-day>b{flex-shrink:0}
+.lite-calendar .lite-day>span{flex-shrink:0;min-height:18px;line-height:18px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.lite-calendar .lite-day>.training{display:block;letter-spacing:0;word-spacing:0;font-weight:var(--weight-regular);text-overflow:clip}
 </style>
 </head>
 <body>
@@ -1400,7 +1405,7 @@ const MEALS = {
 const KCAL_PER_KG = 7700;   // 脂肪组织能量密度
 /* 版本号：每次发版手动改这两行。桌面版 App 是网络优先加载的，
    所以这里显示的就是你实际在跑的版本；改了没变说明还是旧缓存。 */
-const APP_VER = APP_STORAGE.published ? "v9.3" : "v1.12-lite";
+const APP_VER = APP_STORAGE.published ? "v9.4" : "v1.13-lite";
 const APP_BUILD = "2026-12-07";
 const MAGIC = { tdeeWin:21, minDays:7, minKcal:600, ema:0.3 };
 
@@ -5623,7 +5628,8 @@ renderToday=function(){
 };
 function liteMonthDates(month){const first=month+'-01',end=dk(new Date(parseDk(first).getFullYear(),parseDk(first).getMonth()+1,0));return Array.from({length:daysBetween(first,end)+1},(_,i)=>addDays(first,i));}
 function liteMoveMonth(step){const date=parseDk((S.liteMonth||today().slice(0,7))+'-01');date.setMonth(date.getMonth()+step);S.liteMonth=dk(date).slice(0,7);S.liteCalDate=S.liteMonth===today().slice(0,7)?today():S.liteMonth+'-01';renderData();}
-function liteCalendarTraining(label){label=String(label||'运动');return '<span class="training" title="'+esc(label)+'">'+esc(Array.from(label).slice(0,3).join(''))+'</span>';}
+function liteTrainingLabel(label){label=String(label||'运动').trim()||'运动';return label==='室内爬坡'?'爬坡':label;}
+function liteCalendarTraining(label){label=liteTrainingLabel(label);return '<span class="training" title="'+esc(label)+'" aria-label="'+esc(label)+'" data-full-label="'+esc(label)+'">'+esc(Array.from(label).slice(0,3).join(''))+'</span>';}
 function liteCalendarHeat(value){return '<span class="heat" title="'+Math.round(value)+' 千卡">'+Math.round(value)+'<small class="cal-unit"> 千卡</small></span>';}
 function liteMetric(value,label){return '<div><b>'+value+'</b><small>'+label+'</small></div>';}
 renderData=function(){
@@ -5647,12 +5653,12 @@ renderData=function(){
       if(d.waist!=null||bc?.waist!=null)tags+='<span>腰 '+(d.waist??bc.waist)+'</span>';
     }
     if(view==='kcal'&&(d.meals||[]).some(m=>m.items.length)){const kcal=dayKcal(d),gap=computeTargets(date).kcal-kcal;tags+=liteCalendarHeat(kcal)+'<span class="'+(gap>=0?'kcal-remaining':'kcal-over')+'">'+(gap>=0?'余 ':'超 ')+Math.round(Math.abs(gap))+'</span>';}
-    h+='<button class="lite-day '+(date===today()?'today ':'')+(date===selected?'selected ':'')+(d.period?.status==='active'?'period-day ':'')+(date>today()?'future':'')+'" data-lite-date="'+date+'" aria-label="'+date+(d.period?.status==='active'?' 经期已记录':'')+(tags||d.period?.status==='active'?' 有记录':' 未记录')+(view==='exercise'&&sessions.length?' '+esc(sessions.map(x=>x.label).join('、')):'')+'" aria-pressed="'+(date===selected)+'"><b>'+Number(date.slice(-2))+'</b>'+tags+'</button>';
+    h+='<button class="lite-day '+(date===today()?'today ':'')+(date===selected?'selected ':'')+(d.period?.status==='active'?'period-day ':'')+(date>today()?'future':'')+'" data-lite-date="'+date+'" aria-label="'+date+(d.period?.status==='active'?' 经期已记录':'')+(tags||d.period?.status==='active'?' 有记录':' 未记录')+(view==='exercise'&&sessions.length?' '+esc(sessions.map(x=>liteTrainingLabel(x.label)).join('、')):'')+'" aria-pressed="'+(date===selected)+'"><b>'+Number(date.slice(-2))+'</b>'+tags+'</button>';
   }h+='</div></div>';
   h+=liteDateDetail(selected,view);$('#calendarBody').innerHTML=h;
 };
 function liteTrainingRows(date,editable){
-  return liteSessions(S.days[date]).map(x=>'<div class="lite-detail-row"><div><b>'+esc(x.label)+'</b><small>'+x.min+' 分钟 · '+Math.round(exNetKcal(x.met,x.min))+' 千卡</small></div>'+(editable?'<div class="lite-row-actions"><button data-lite-exercise="'+date+'" data-session="'+x.id+'">编辑</button><button data-lite-remove="session" data-date="'+date+'" data-id="'+x.id+'">删除</button></div>':'')+'</div>').join('');
+  return liteSessions(S.days[date]).map(x=>'<div class="lite-detail-row"><div><b>'+esc(liteTrainingLabel(x.label))+'</b><small>'+x.min+' 分钟 · '+Math.round(exNetKcal(x.met,x.min))+' 千卡</small></div>'+(editable?'<div class="lite-row-actions"><button data-lite-exercise="'+date+'" data-session="'+x.id+'">编辑</button><button data-lite-remove="session" data-date="'+date+'" data-id="'+x.id+'">删除</button></div>':'')+'</div>').join('');
 }
 function liteMonthBodySeries(month,key){
  return liteMonthDates(month).map(date=>{
@@ -5771,16 +5777,17 @@ function recipeRenderIngredients(){
  const q=normName(RECIPE.query);
  el.innerHTML=names.filter(name=>(RECIPE.group==='all'||groups[FOOD_IX[name].cat]===RECIPE.group)&&(!q||normName(name).includes(q))).map(name=>{const food=FOOD_IX[name],icon={staple:'bread',meat:'fork-knife',fish:'fork-knife',veg:'carrot',fruit:'apple',soy:'drop'}[food.cat]||'bowl-food';return '<button class="recipe-ingredient" data-recipe-add="'+esc(name)+'"><span>'+liteIcon(icon)+'</span><div><b>'+esc(name)+'</b><small>'+Math.round(food.kcal)+' 千卡 / 100'+(food.u==='ml'?'ml':'g')+'</small></div><em>+</em></button>';}).join('')||'<div class="lite-empty">没有匹配的食材</div>';
 }
-renderMeals=function(){
- const draft=RECIPE.draft;
- if(!draft){
+function recipeListHTML(){
   let h='<div class="recipe-page-head"><span>'+activePresets().length+' 个组合</span><button class="btn primary" data-recipe-new>＋ 新建组合</button></div>';
   if(!activePresets().length)h+='<section class="card recipe-empty">'+liteMealArt('lunch')+'<h2>暂无常吃组合</h2></section>';
   for(const p of activePresets()){
    let t=null;try{t=recipeTotals(p);}catch{}
    h+='<section class="card recipe-card"><div class="recipe-card-head">'+liteFoodThumb({presetId:p.id},p.name)+'<div><h2>'+esc(p.name)+'</h2><span>'+(p.items||[]).length+' 种食材</span></div><strong>'+(t?Math.round(t.kcal):'—')+'<small> 千卡</small></strong></div><div class="recipe-composition">'+'<b class="recipe-plate-method">'+esc(RECIPE_METHODS.find(x=>x[0]===p.method)?.[1]||(new Set((p.items||[]).map(x=>x.method||'direct')).size>1?'待统一烹饪方式':RECIPE_METHODS.find(x=>x[0]===(p.items?.[0]?.method||'direct'))?.[1]||'原样 / 即食'))+' · 用油 '+r1(p.cookingVersion===2?Number(p.oilGrams||0):(p.items||[]).reduce((n,x)=>n+Number(x.oilGrams||0),0))+'g</b>'+(p.items||[]).map(row=>'<span>'+esc(row.displayName||row.name)+' '+esc(row.grams)+(row.u==='ml'?'ml':'g')+'</span>').join('')+'</div><div class="recipe-card-actions"><button class="btn sm" data-recipe-edit="'+esc(p.id)+'">编辑</button><button class="btn sm" data-recipe-delete="'+esc(p.id)+'">'+(RECIPE.deleteId===p.id?'确认删除':'删除')+'</button><button class="btn sm primary" data-recipe-log="'+esc(p.id)+'">记入一餐</button></div></section>';
-  }$('#mealsBody').innerHTML=h;return;
- }
+  }return h;
+}
+renderMeals=function(){
+ const draft=RECIPE.draft;
+ if(!draft){$('#mealsBody').innerHTML=recipeListHTML();return;}
  let h='<div class="recipe-editor-head"><button class="icon-btn" data-recipe-cancel aria-label="返回组合列表">'+liteIcon('arrow-left')+'</button><h2>'+(draft.id?'编辑组合':'新建组合')+'</h2></div><section class="card recipe-name"><label>组合名称<input id="recipeName" value="'+esc(draft.name||'')+'" maxlength="40" placeholder="例如：鸡胸肉配西蓝花"></label></section>';
  h+='<section class="recipe-selected"><h3>已选食材 <small>'+draft.items.length+'</small></h3>';
  if(!draft.items.length)h+='<div class="card lite-empty">暂无食材</div>';
@@ -5944,7 +5951,7 @@ const REC_TRAINING=[
  {id:'lower',label:'臀腿',cat:'strength',met:3.5,code:'02054',note:'常规抗阻 · 每组 8–15 次',icon:'barbell'},
  {id:'functional',label:'功能性训练',cat:'functional',met:5,code:'02035',note:'循环训练 · 中等强度',icon:'person-arms-spread'},
  {id:'run',label:'户外跑步',cat:'run',met:7.5,code:'12020',note:'一般慢跑 · 自选配速',icon:'person-simple-run'},
- {id:'incline',label:'室内爬坡',cat:'incline',met:5.3,code:'17034',note:'坡度 1–5% · 中等至快走',icon:'stairs'},
+ {id:'incline',label:'爬坡',aliases:['室内爬坡'],cat:'incline',met:5.3,code:'17034',note:'坡度 1–5% · 中等至快走',icon:'stairs'},
  {id:'swim',label:'游泳',cat:'swim',met:5.8,code:'18240',note:'休闲自由泳 · 慢速',icon:'person-simple-swim'}
 ];
 const REC={open:false,kind:'weight',date:today(),metric:'weight',slot:'morning',query:'',cat:'all',pending:[],pendingDrafts:{},metricSpec:null,exerciseDraft:null};
@@ -5990,11 +5997,11 @@ function recRender(){
   h+='<button class="rd-primary" data-rec-record="'+spec[0]+'">记录'+spec[1]+'</button></section>';
  }else if(REC.kind==='exercise'){
   h+='<label class="rd-search">'+liteIcon('magnifying-glass')+'<input id="recExerciseSearch" value="'+esc(REC.query)+'" placeholder="搜索运动名称"></label><div class="rd-exercise-browser"><aside>';
-  for(const [cat,label]of [['all','常见'],['ball','球类'],['strength','力量训练'],['functional','功能训练'],['run','跑步'],['incline','室内爬坡'],['swim','游泳'],['custom','自定义']])h+='<button data-rec-cat="'+cat+'" class="'+(REC.cat===cat?'on':'')+'">'+label+'</button>';
+  for(const [cat,label]of [['all','常见'],['ball','球类'],['strength','力量训练'],['functional','功能训练'],['run','跑步'],['incline','爬坡'],['swim','游泳'],['custom','自定义']])h+='<button data-rec-cat="'+cat+'" class="'+(REC.cat===cat?'on':'')+'">'+label+'</button>';
   h+='</aside><div><div id="recExerciseList"></div></div></div>';
   const sessions=liteSessions(S.days[REC.date]);
-  if(sessions.length)h+='<section class="rd-recorded"><h3>这一天的运动</h3>'+sessions.map(x=>'<div class="rd-record-row"><div><b>'+esc(x.label)+'</b><small>'+x.min+' 分钟 · '+Math.round(exNetKcal(x.met,x.min))+' 千卡</small></div><button data-rec-edit-session="'+x.id+'">编辑</button><button data-rec-delete-session="'+x.id+'">删除</button></div>').join('')+'</section>';
-  h+='<div class="rd-pending">'+REC.pending.map((x,i)=>'<span>'+esc(x.label)+' · '+x.min+'分钟<button data-rec-remove-pending="'+i+'" aria-label="移除'+esc(x.label)+'">移除</button></span>').join('')+'</div>';
+  if(sessions.length)h+='<section class="rd-recorded"><h3>这一天的运动</h3>'+sessions.map(x=>'<div class="rd-record-row"><div><b>'+esc(liteTrainingLabel(x.label))+'</b><small>'+x.min+' 分钟 · '+Math.round(exNetKcal(x.met,x.min))+' 千卡</small></div><button data-rec-edit-session="'+x.id+'">编辑</button><button data-rec-delete-session="'+x.id+'">删除</button></div>').join('')+'</section>';
+  h+='<div class="rd-pending">'+REC.pending.map((x,i)=>'<span>'+esc(liteTrainingLabel(x.label))+' · '+x.min+'分钟<button data-rec-remove-pending="'+i+'" aria-label="移除'+esc(liteTrainingLabel(x.label))+'">移除</button></span>').join('')+'</div>';
  }else{
   const p=S.days[REC.date]?.period;
   h+='<div class="rd-period-summary"><span>'+liteIcon('drop')+'</span><h3>'+(p?LITE_HEALTH_LABELS[p.status]:'记录今天的状态')+'</h3></div><form id="recPeriodForm"><section class="rd-form-card"><h3>当天状态</h3><div class="rd-status-options">'+[['active','经期中'],['inactive','非经期'],['','未记录']].map(([v,n])=>'<label><input type="radio" name="status" value="'+v+'" '+((p?.status||'')===v?'checked':'')+'><span>'+n+'</span></label>').join('')+'</div><label class="rd-field">流量（选填）<select name="flow"><option value="">未填写</option>'+[['light','量少'],['medium','适中'],['heavy','量多']].map(([v,n])=>'<option value="'+v+'" '+(p?.flow===v?'selected':'')+'>'+n+'</option>').join('')+'</select></label><label class="rd-field">备注（选填）<textarea name="note" maxlength="200" rows="2" placeholder="记录当日感受">'+esc(p?.note||'')+'</textarea></label></section><button class="rd-primary" type="submit">保存当天状态</button></form>';
@@ -6005,9 +6012,9 @@ function recRender(){
  if(REC.kind==='exercise')recRenderExerciseList();
 }
 function recRenderExerciseList(){
- let list=REC_TRAINING.filter(x=>(REC.cat==='all'||x.cat===REC.cat)&&(!REC.query||x.label.includes(REC.query)));
+ let list=REC_TRAINING.filter(x=>(REC.cat==='all'||x.cat===REC.cat)&&(!REC.query||x.label.includes(REC.query)||(x.aliases||[]).some(label=>label.includes(REC.query))));
  const el=$('#recExerciseList');if(!el)return;
- el.innerHTML=REC.cat==='custom'?'<div class="rd-custom-training"><button class="rd-primary" data-rec-pick-exercise="custom">新建自定义运动</button></div>':list.map(x=>'<button class="rd-exercise-item" data-rec-pick-exercise="'+REC_TRAINING.indexOf(x)+'"><span class="rd-sport-icon">'+liteIcon(x.icon)+'</span><div><b>'+esc(x.label)+'</b><small>'+Math.round(exNetKcal(x.met,60))+' 千卡 / 60分钟</small><small class="rd-intensity">'+esc(x.note)+'</small></div></button>').join('')||'<div class="rd-empty"><p>没有找到运动，可在「自定义」中添加。</p></div>';
+ el.innerHTML=REC.cat==='custom'?'<div class="rd-custom-training"><button class="rd-primary" data-rec-pick-exercise="custom">新建自定义运动</button></div>':list.map(x=>'<button class="rd-exercise-item" data-rec-pick-exercise="'+REC_TRAINING.indexOf(x)+'"><span class="rd-sport-icon">'+liteIcon(x.icon)+'</span><div><b>'+esc(liteTrainingLabel(x.label))+'</b><small>'+Math.round(exNetKcal(x.met,60))+' 千卡 / 60分钟</small><small class="rd-intensity">'+esc(x.note)+'</small></div></button>').join('')||'<div class="rd-empty"><p>没有找到运动，可在「自定义」中添加。</p></div>';
 }
 function recMetricOpen(key){
  const spec=REC_METRICS[REC.kind].find(x=>x[0]===key);if(!spec)return;REC.metricSpec=spec;const v=recValue(REC.kind,key,REC.date);
@@ -6038,9 +6045,9 @@ async function recSaveMetric(raw){
 function recExerciseOpen(index,id){
  const existing=id?liteSessions(S.days[REC.date]).find(x=>x.id===id):null;
  const choice=existing||REC_TRAINING[index]||{label:'',met:3.5};REC.exerciseDraft={...choice,id:existing?.id||null};
- const selected=existing?REC_TRAINING.find(x=>x.label===existing.label&&x.met===existing.met):REC_TRAINING[index]||REC_TRAINING.find(x=>x.met===choice.met);
- const options=(existing&&!selected?'<option value="legacy" selected>保留原记录强度</option>':'')+REC_TRAINING.map(x=>'<option value="'+x.id+'" '+(x===selected?'selected':'')+'>'+esc(x.label)+' · '+esc(x.note)+'</option>').join('');
- $('#recordSheetTitle').textContent=existing?'编辑运动':'记录运动';$('#recordSheetBody').innerHTML='<form id="recExerciseForm"><p class="rd-caption">'+fullDate(REC.date)+'</p><label class="rd-field">运动名称<input name="label" value="'+esc(choice.label)+'" required maxlength="40" placeholder="例如：臀腿训练"></label><label class="rd-field">运动类型<select name="activity">'+options+'</select></label><div class="rd-duration"><input name="min" type="number" min="1" max="600" value="'+(choice.min||30)+'" required aria-label="时长"> <span>分钟</span></div><div class="rd-duration-picks">'+[15,30,45,60].map(n=>'<button type="button" data-rec-min="'+n+'">'+n+'分钟</button>').join('')+'</div><p id="recExerciseError" class="rd-form-error" role="alert"></p><button class="rd-primary" type="submit">'+(existing?'保存修改':'加入待添加')+'</button></form>';openSheet('sheetRecord');
+ const selected=existing?REC_TRAINING.find(x=>liteTrainingLabel(x.label)===liteTrainingLabel(existing.label)&&x.met===existing.met):REC_TRAINING[index]||REC_TRAINING.find(x=>x.met===choice.met);
+ const options=(existing&&!selected?'<option value="legacy" selected>保留原记录强度</option>':'')+REC_TRAINING.map(x=>'<option value="'+x.id+'" '+(x===selected?'selected':'')+'>'+esc(liteTrainingLabel(x.label))+' · '+esc(x.note)+'</option>').join('');
+ $('#recordSheetTitle').textContent=existing?'编辑运动':'记录运动';$('#recordSheetBody').innerHTML='<form id="recExerciseForm"><p class="rd-caption">'+fullDate(REC.date)+'</p><label class="rd-field">运动名称<input name="label" value="'+esc(choice.label?liteTrainingLabel(choice.label):'')+'" required maxlength="40" placeholder="例如：臀腿训练"></label><label class="rd-field">运动类型<select name="activity">'+options+'</select></label><div class="rd-duration"><input name="min" type="number" min="1" max="600" value="'+(choice.min||30)+'" required aria-label="时长"> <span>分钟</span></div><div class="rd-duration-picks">'+[15,30,45,60].map(n=>'<button type="button" data-rec-min="'+n+'">'+n+'分钟</button>').join('')+'</div><p id="recExerciseError" class="rd-form-error" role="alert"></p><button class="rd-primary" type="submit">'+(existing?'保存修改':'加入待添加')+'</button></form>';openSheet('sheetRecord');
 }
 async function recSaveExercise(form){
  const f=new FormData(form),label=String(f.get('label')||'').trim(),min=Number(f.get('min')),activity=String(f.get('activity')||''),met=activity==='legacy'&&REC.exerciseDraft.id?REC.exerciseDraft.met:REC_TRAINING.find(x=>x.id===activity)?.met;
@@ -6057,12 +6064,12 @@ function recCycleOpen(){
  const c=S.settings.periodCycle||{};$('#recordSheetTitle').textContent='周期设置';$('#recordSheetBody').innerHTML='<form id="recCycleForm">'+[['cycleDays','周期天数',c.cycleDays??28,1,90],['periodDays','月经天数',c.periodDays??5,1,30]].map(([key,title,v,min,max])=>'<section class="rd-cycle-card"><h3>'+title+'</h3><div class="rd-number-picker"><button type="button" data-rec-number="'+key+'" data-step="-1" aria-label="减少'+title+'">'+(v-1)+'</button><label><input type="number" name="'+key+'" min="'+min+'" max="'+max+'" value="'+v+'" required><span>天</span></label><button type="button" data-rec-number="'+key+'" data-step="1" aria-label="增加'+title+'">'+(v+1)+'</button></div></section>').join('')+'<p id="recCycleError" class="rd-form-error" role="alert"></p><button type="submit" class="rd-primary">保存设置</button></form>';openSheet('sheetRecord');
 }
 function recStats(dates){
- const map=new Map();for(const date of dates)for(const x of liteSessions(S.days[date])){const key=x.label||'运动',r=map.get(key)||{label:key,min:0,count:0,kcal:0,icon:(REC_TRAINING.find(t=>t.label===x.label)||REC_TRAINING.find(t=>t.met===x.met))?.icon||'barbell'};r.min+=x.min;r.count++;r.kcal+=exNetKcal(x.met,x.min);map.set(key,r);}
+ const map=new Map();for(const date of dates)for(const x of liteSessions(S.days[date])){const key=liteTrainingLabel(x.label),r=map.get(key)||{label:key,min:0,count:0,kcal:0,icon:(REC_TRAINING.find(t=>t.label===key)||REC_TRAINING.find(t=>t.met===x.met))?.icon||'barbell'};r.min+=x.min;r.count++;r.kcal+=exNetKcal(x.met,x.min);map.set(key,r);}
  return [...map.values()].sort((a,b)=>b.min-a.min||a.label.localeCompare(b.label)).slice(0,5);
 }
 function recBars(rows){
  if(!rows.length)return '<div class="rd-empty"><p>暂无训练记录</p></div>';
- const max=Math.max(...rows.map(x=>x.min),1);return '<div class="rd-bars">'+rows.map((x,i)=>'<div class="rd-bar-row"><div class="rd-bar-track"><div class="rd-bar-fill rd-bar-color-'+i+'" style="width:'+Math.max(8,x.min/max*100)+'%">'+liteIcon(x.icon||'barbell')+'<span>×'+x.count+'</span></div></div><div class="rd-bar-value"><b>'+x.min+'分钟</b><span>'+esc(x.label)+'</span></div></div>').join('')+'</div>';
+ const max=Math.max(...rows.map(x=>x.min),1);return '<div class="rd-bars">'+rows.map((x,i)=>'<div class="rd-bar-row"><div class="rd-bar-track"><div class="rd-bar-fill rd-bar-color-'+i+'" style="width:'+Math.max(8,x.min/max*100)+'%">'+liteIcon(x.icon||'barbell')+'<span>×'+x.count+'</span></div></div><div class="rd-bar-value"><b>'+x.min+'分钟</b><span>'+esc(liteTrainingLabel(x.label))+'</span></div></div>').join('')+'</div>';
 }
 const recBaseRenderData=renderData;
 renderData=function(){recBaseRenderData();if((S.liteCalView||'exercise')==='exercise')$('#calendarBody').insertAdjacentHTML('beforeend','<section class="card"><div class="card-h"><h2>统计</h2></div><p class="rd-stat-scope">本月训练时长前5名</p>'+recBars(recStats(liteMonthDates(S.liteMonth||today().slice(0,7))))+'</section>');};
@@ -6183,8 +6190,8 @@ function liteBackDestination(){
   else closeSheets();
  }};
  if(REC.open)return {key:'record:'+REC.kind+':'+REC.date,surface:$('#recordPage'),run:recClose};
- if(S.view==='meals'&&RECIPE.draft)return {key:'recipe',surface:$('.shell'),run(){RECIPE.draft=null;renderMeals();}};
- if(S.view==='settings')return {key:'settings',surface:$('.shell'),run(){switchView(S.settingsReturnView||'today',{scrollBehavior:'auto'});}};
+ if(S.view==='meals'&&RECIPE.draft)return {key:'recipe',next:'meals',direction:1,previewHTML:recipeListHTML,surface:$('.shell'),run(){RECIPE.draft=null;renderMeals();}};
+ if(S.view==='settings')return {key:'settings',next:S.settingsReturnView||'today',direction:1,surface:$('.shell'),run(){switchView(S.settingsReturnView||'today',{scrollBehavior:'auto'});}};
  return null;
 }
 function liteRootDestination(x){
@@ -6202,7 +6209,7 @@ function wireLiteGestures(){
  const pose=(g,offset)=>'translate3d('+(g.kind==='down'?0:offset)+'px,'+(g.kind==='down'?offset:0)+'px,0) '+g.visual.base;
  function cleanup(g){
   if(!g)return;if(frame){cancelAnimationFrame(frame);frame=0;}
-  if(g.visual){const {surface,saved}=g.visual;for(const [key,value]of Object.entries(saved))surface.style[key]=value;}
+  if(g.visual){const {surface,saved}=g.visual;surface.style.transition='none';for(const [key,value]of Object.entries(saved))if(key!=='transition')surface.style[key]=value;surface.getBoundingClientRect();surface.style.transition=saved.transition;}
   if(g.backdrop)for(const [key,value]of Object.entries(g.backdrop.saved))g.backdrop.el.style[key]=value;
   g.preview?.remove();document.documentElement.classList.remove('gesture-active');
  }
@@ -6218,7 +6225,7 @@ function wireLiteGestures(){
   const preview=document.createElement('div');preview.className='gesture-preview';preview.inert=true;preview.setAttribute('aria-hidden','true');preview.style.background=getComputedStyle(document.body).backgroundColor;
   const shell=document.createElement('div');shell.className='gesture-preview-shell';shell.style.maxWidth=getComputedStyle(g.context.surface).maxWidth;
   const header=$('.topbar').cloneNode(true);header.querySelector('h1').textContent={today:'今日行动',data:'健身日历',meals:'常吃组合'}[g.context.next];
-  const main=document.createElement('main'),view=source.cloneNode(true);view.classList.remove('view');view.classList.add('gesture-preview-view');view.style.display='block';view.style.animation='none';
+  const main=document.createElement('main'),view=source.cloneNode(!g.context.previewHTML);if(g.context.previewHTML)view.innerHTML=g.context.previewHTML();view.classList.remove('view');view.classList.add('gesture-preview-view');view.style.display='block';view.style.animation='none';
   main.append(view);shell.append(header,main);preview.append(shell);
   for(const el of preview.querySelectorAll('[id]'))el.removeAttribute('id');
   preview.style.transform='translate3d('+(g.context.direction<0?g.width:-g.width)+'px,0,0)';document.body.append(preview);g.preview=preview;
@@ -6229,7 +6236,7 @@ function wireLiteGestures(){
   surface.style.transition='none';surface.style.willChange='transform';document.documentElement.classList.add('gesture-active');
   const sheet=surface.closest('.sheet.on');
   if(sheet){const bgId=SHEETS.find(p=>p[0]===sheet.id)?.[1],el=bgId&&$('#'+bgId);if(el){g.backdrop={el,saved:{opacity:el.style.opacity,transition:el.style.transition},base:Number(getComputedStyle(el).opacity)};el.style.transition='none';}}
-  if(g.kind==='tab')previewFor(g);
+  if(g.kind==='tab'||g.kind==='back'&&g.context.next)previewFor(g);
  }
  function paint(g){
   if(!g.visual||!stillCurrent(g))return;
@@ -6240,6 +6247,7 @@ function wireLiteGestures(){
  }
  function queuePaint(g){if(!frame)frame=requestAnimationFrame(()=>{frame=0;if(active===g)paint(g);});}
  function runDestination(g){
+  const focused=document.activeElement;if((g.kind==='back'||g.kind==='down')&&g.context.surface.contains(focused)&&focused.matches('input,textarea,select,[contenteditable]'))focused.blur();
   const arrival=g.context.arrival,transition=arrival?.style.transition;
   if(arrival)arrival.style.transition='none';
   try{g.context.run(g.dx<0?1:-1);if(g.context.surface===$('.shell')){renderTop();for(const animation of $('.view.active').getAnimations())if(animation.animationName==='fade')animation.finish();}}
@@ -6261,7 +6269,7 @@ function wireLiteGestures(){
   const job={g,commit,animations,timer:null,finish(apply){
    if(settling!==job)return;settling=null;clearTimeout(job.timer);
    try{if(apply&&commit&&stillCurrent(g))runDestination(g);}
-   finally{cleanup(g);for(const animation of animations)animation.cancel();}
+   finally{for(const animation of animations)animation.cancel();cleanup(g);}
   }};
   settling=job;suppressClickUntil=Date.now()+duration+100;
   Promise.all(animations.map(a=>a.finished.catch(()=>{}))).then(()=>job.finish(true));
@@ -6279,16 +6287,18 @@ function wireLiteGestures(){
   const target=e.target,touch=e.touches[0],back=liteBackDestination(),control=target.closest('input,textarea,select,button,a,[contenteditable]:not([contenteditable="false"]),[role="slider"]');
   if(target.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"]),[role="slider"],.rd-ruler,.nav'))return;
   const sheet=target.closest('.sheet.on'),root=liteRootDestination(touch.clientX);let kind,context;
-  if(back&&touch.clientX<=28&&!control){kind='back';context=back;}
-  else if(sheet&&sheet.id!=='sheetFood'&&target.closest('.sheet-h')&&!control){kind='down';context=back;}
+  let horizontalOwner=null;
+  if(touch.clientX>28){for(let node=target;node&&node!==document.body;node=node.parentElement){if(node.scrollWidth>node.clientWidth+2&&/(auto|scroll)/.test(getComputedStyle(node).overflowX)){horizontalOwner=node;break;}}}
+  const backArea=back&&(back.surface.contains(target)||target.closest('.sheet-bg.on'));
+  if(backArea&&!horizontalOwner){kind='back';context=back;}
   else if(root&&(!control||control.matches('[data-lite-date]')||control.matches('button')&&target.closest('#todayBody'))){kind='tab';context=root;}
   else if(!back&&S.view==='data'&&target.closest('.lite-cal-card')&&touch.clientX>28&&touch.clientX<innerWidth-28&&(!control||control.matches('[data-lite-date]'))){kind='month';context={surface:target.closest('.lite-cal-card'),run:step=>liteMoveMonth(step)};}
   else if(!back&&S.view==='today'&&target.closest('#todayBody')&&touch.clientX>28&&touch.clientX<innerWidth-28&&(!control||control.matches('button'))){
    kind='day';const date=S.date;context={date,surface:$('#todayBody'),run:step=>{const next=addDays(date,step);if(next<=today()){S.date=next;renderToday();}}};
   }
   if(!kind||!context)return;
-  active={kind,context,target,id:touch.identifier,x:touch.clientX,y:touch.clientY,dx:0,dy:0,vx:0,vy:0,time:performance.now(),width:innerWidth,locked:false,month:S.liteMonth||today().slice(0,7)};
-  if((kind==='back'||kind==='tab')&&e.cancelable)e.preventDefault();
+  active={kind,context,target,id:touch.identifier,x:touch.clientX,y:touch.clientY,dx:0,dy:0,vx:0,vy:0,time:performance.now(),width:innerWidth,locked:false,canDown:!!(sheet&&sheet.id!=='sheetFood'&&target.closest('.sheet-h')&&!control),month:S.liteMonth||today().slice(0,7)};
+  if((kind==='tab'||kind==='back'&&touch.clientX<=28&&!control)&&e.cancelable)e.preventDefault();
  },{capture:true,passive:false});
  document.addEventListener('touchmove',e=>{
   if(!active)return;if(e.touches.length!==1||!stillCurrent(active)){cancel();return;}
@@ -6298,8 +6308,9 @@ function wireLiteGestures(){
   const x=Math.abs(dx),y=Math.abs(dy);
   if(!active.locked){
    if(Math.max(x,y)<10)return;
+   if(active.canDown&&dy>0&&y>x*1.4)active.kind='down';
    const horizontal=active.kind!=='down',wrongDirection=active.kind==='back'&&dx<0||active.kind==='tab'&&dx*active.context.direction<0;
-   if(horizontal?(y>x||wrongDirection):(x>y||dy<0)){cancel();return;}
+   if(horizontal?(y>x||wrongDirection):(x>y||dy<0)){if(wrongDirection&&x>y*1.4){suppressClickUntil=Date.now()+400;if(e.cancelable)e.preventDefault();}cancel();return;}
    if(horizontal?x<y*1.4:y<x*1.4)return;
    active.locked=true;if(!reduced())beginVisual(active);
   }

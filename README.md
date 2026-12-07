@@ -1,6 +1,8 @@
-> Current release: v9.3 (2026-12-07). The existing app URL remains https://karachends.github.io/dietlog/ .
+> Current release: v9.4 (2026-12-07). The existing app URL remains https://karachends.github.io/dietlog/ .
 >
 > This release adds the redesigned Today, Monitoring, meal entry and ingredient-based saved-combination editor. The production URL reuses the existing fitdiary database, local settings, stored photos and configured sync connection. Local previews use isolated storage. No personal records or credentials are bundled with the public app.
+>
+> v9.4 extends right-swipe back across child-page content and buttons, respects native form and horizontal scroll controls, improves parent previews and canceled-motion cleanup, renames the incline activity, and keeps compact calendar labels visible.
 >
 > v9.3 adds day paging inside Today cards while preserving edge module navigation. A compact upload-cloud control beside Settings replaces the sync banner, with setup, progress and retry states.
 >
@@ -14,7 +16,7 @@
 >
 > Patch v9.0.1 restores iOS safe-area spacing for page headers and reduces runtime image transfer by 88% using WebP. Original PNG source art is retained.
 >
-> Validation: 68 offline browser suites passed; additional motion checks passed; 3 credential-dependent live suites skipped. Earlier documentation below describes previous releases.
+> Validation: 72 core browser suites passed, covering gestures, drafts, storage, calendar layout and image loading. No production repository writes. Earlier documentation below describes previous releases.
 
 # 饮食记录
 

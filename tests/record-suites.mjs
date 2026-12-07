@@ -54,9 +54,18 @@ core('statistics-aggregation-and-readonly',async()=>{
  const before=JSON.stringify(S.days);S.liteCalView='exercise';S.liteCalDate=date;renderData();eq($('#calendarBody').querySelectorAll('.rd-bars').length,1);
  ok($('#calendarBody').textContent.includes('本月训练时长前5名'));ok(!$('#calendarBody').querySelector('input,select,textarea,[data-record-kind],[data-rec-record],[data-rec-delete-session]'));eq(JSON.stringify(S.days),before);
 }),
+core('incline-rename-keeps-history-and-rates',async()=>{
+ const date=today(),day=getDay(date,true);liteSetSessions(day,[{id:'old-incline',label:'室内爬坡',met:5.3,min:30},{id:'new-incline',label:'爬坡',met:5.3,min:20}]);
+ const before=JSON.stringify([S.days,S.bcs]);recOpen('exercise',date);REC.cat='incline';recRender();eq($('#recExerciseList').querySelectorAll('.rd-exercise-item').length,1);eq($('#recExerciseList b').textContent,'爬坡');eq($('[data-rec-cat="incline"]').textContent,'爬坡');
+ REC.query='室内爬坡';recRenderExerciseList();eq($('#recExerciseList').querySelectorAll('.rd-exercise-item').length,1);
+ recExerciseOpen(null,'old-incline');eq($('#recExerciseForm').elements.label.value,'爬坡');eq($('#recExerciseForm').elements.activity.value,'incline');closeSheets();recClose();
+ eq(REC_TRAINING.find(x=>x.id==='incline').met,5.3);const rows=recStats([date]);eq(rows.length,1);eq(rows[0].label,'爬坡');eq(rows[0].min,50);eq(rows[0].count,2);
+ eq(liteCalendarTraining('室内爬坡').includes('>爬坡<'),true);eq(JSON.stringify([S.days,S.bcs]),before);eq(liteSessions(day)[0].label,'室内爬坡');
+ recOpen('exercise',date);recExerciseOpen('custom');eq($('#recExerciseForm').elements.label.value,'');closeSheets();recClose();
+}),
 core('eleven-sports-rates-and-legacy-edit',async()=>{
  const date=today();S.settings.profile.startWeight=55;S.days={};S.bcs=[];
- eq(REC_TRAINING.map(x=>x.label),['网球','羽毛球','练肩','练胸','手臂','练背','臀腿','功能性训练','户外跑步','室内爬坡','游泳']);
+ eq(REC_TRAINING.map(x=>x.label),['网球','羽毛球','练肩','练胸','手臂','练背','臀腿','功能性训练','户外跑步','爬坡','游泳']);
  recOpen('exercise',date);eq($('#recExerciseList').querySelectorAll('[data-rec-pick-exercise]').length,11);
  eq([...$('#recExerciseList').querySelectorAll('.rd-exercise-item small:first-of-type')].map(x=>parseInt(x.textContent)),[335,260,144,144,144,144,144,231,375,248,277]);
  for(let i=0;i<REC_TRAINING.length;i++){
