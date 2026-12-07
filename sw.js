@@ -1,17 +1,17 @@
 /* 饮食记录 · 极简离线缓存：网络优先，跨域 API 不缓存 */
 const PUBLISHED = location.origin === "https://karachends.github.io" && /^\/dietlog(?:\/|$)/.test(location.pathname);
 const CACHE_PREFIX = PUBLISHED ? "dietlog-v" : "dietlog-lite-v";
-const CACHE = PUBLISHED ? "dietlog-v31" : "dietlog-lite-v16";
+const CACHE = PUBLISHED ? "dietlog-v32" : "dietlog-lite-v17";
 const ASSETS = [
-                "./assets/food-protein-powder-v1.webp",
-                "./assets/health-icons-3d-v1.webp",
-                "./assets/food-photos-v2-1.webp",
-                "./assets/food-photos-v2-2.webp",
-                "./assets/food-photos-v2-3.webp",
-                "./assets/food-photos-v2-4.webp",
+                "./assets/food-protein-powder-v1.webp?v=20261207a",
+                "./assets/health-icons-3d-v1.webp?v=20261207a",
+                "./assets/food-photos-v2-1.webp?v=20261207a",
+                "./assets/food-photos-v2-2.webp?v=20261207a",
+                "./assets/food-photos-v2-3.webp?v=20261207a",
+                "./assets/food-photos-v2-4.webp?v=20261207a",
 
-                "./assets/meal-icons-3d-v1.webp",
-                "./assets/food-atlas-v1.webp",
+                "./assets/meal-icons-3d-v1.webp?v=20261207a",
+                "./assets/food-atlas-v1.webp?v=20261207a",
                 "./icons/ui/heart.svg",
                 "./icons/ui/trash.svg",
                 "./icons/ui/image.svg",
@@ -62,14 +62,28 @@ self.addEventListener("fetch", e => {
   const url = new URL(req.url);
   // 不缓存跨域 API（识图 / 同步）—— 交给浏览器直连
   if (url.origin !== location.origin) return;
-  // HTML 导航必须绕开 HTTP 缓存：GitHub Pages 给 HTML 设了 max-age=600，
-  // 否则推送新版本后最长 10 分钟仍可能拿到旧页面。
   const isHTML = req.mode === "navigate" || (req.headers.get("accept") || "").includes("text/html");
-  e.respondWith(
-    fetch(req, isHTML ? { cache:"no-store" } : undefined).then(res => {
-      const copy = res.clone();
-      caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
-      return res;
-    }).catch(() => caches.match(req).then(r => r || caches.match("./index.html")))
-  );
+  const isImage = req.destination === "image" || /\.(?:webp|png|jpe?g|svg)$/i.test(url.pathname);
+  const usable = res => res && res.ok && (!isImage || /^image\//i.test(res.headers.get("content-type") || ""));
+  // Images must never receive the offline HTML shell or cache a failed deployment response.
+  const cached = async () => {
+    const cache = await caches.open(CACHE);
+    const hit = await cache.match(req);
+    if (usable(hit)) return hit;
+    if (hit) await cache.delete(req);
+    if (isHTML) return await cache.match("./index.html") || Response.error();
+    return Response.error();
+  };
+  e.respondWith((async () => {
+    let res;
+    try { res = await fetch(req, (isHTML || isImage) ? { cache:"no-store" } : undefined); }
+    catch { return cached(); }
+    if (!usable(res)) {
+      const hit = await cached();
+      return hit.type === "error" ? (isImage ? Response.error() : res) : hit;
+    }
+    const copy = res.clone();
+    e.waitUntil(caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {}));
+    return res;
+  })());
 });
