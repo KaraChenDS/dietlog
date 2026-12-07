@@ -1,6 +1,8 @@
-> Current release: v9.2.1 (2026-12-07). The existing app URL remains https://karachends.github.io/dietlog/ .
+> Current release: v9.2.2 (2026-12-07). The existing app URL remains https://karachends.github.io/dietlog/ .
 >
 > This release adds the redesigned Today, Monitoring, meal entry and ingredient-based saved-combination editor. The production URL reuses the existing fitdiary database, local settings, stored photos and configured sync connection. Local previews use isolated storage. No personal records or credentials are bundled with the public app.
+>
+> v9.2.2 embeds compact home icons directly in HTML, reduces food atlas sizes and serves valid image cache entries before the network. Service worker activation no longer waits for all image downloads.
 >
 > v9.2.1 versions image URLs and prevents failed/non-image responses from poisoning the offline image cache.
 >

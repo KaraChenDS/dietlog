@@ -192,7 +192,7 @@ core('food-photoreal-thumbnails-all-categories',async()=>{
  for(const [cat]of LITE_FOOD_GROUPS){foodCat=cat;renderFoodSheet();eq($('#foodList').querySelectorAll('.food-photo').length,$('#foodList').querySelectorAll('.sl-item').length);ok(!$('#foodList').querySelector('.food-emoji,.food-thumb-fallback,.lite-meal-art'));}
  foodCat='protein';renderFoodSheet();addFoodToDraft('嫩煎鸡胸肉',120,false);renderFoodSheet();ok($('#foodCart .food-photo'));ok(!$('#foodCart .food-emoji'));ok($('#foodMealIcon .food-photo'));
  renderMeals();ok($('#mealsBody .recipe-card-head .food-photo'));
- for(const file of ['food-atlas-v1.webp','food-photos-v2-1.webp','food-photos-v2-2.webp','food-photos-v2-3.webp','food-photos-v2-4.webp']){const pic=new Image();pic.src='./assets/'+file;await pic.decode();ok(pic.naturalWidth>1000);ok(pic.naturalHeight>1000);}
+ for(const file of ['food-atlas-v1.webp','food-photos-v2-1.webp','food-photos-v2-2.webp','food-photos-v2-3.webp','food-photos-v2-4.webp']){const pic=new Image();pic.src='./assets/'+file;await pic.decode();ok(pic.naturalWidth>=768);ok(pic.naturalHeight>=768);}
  closeSheets();
 })
 
