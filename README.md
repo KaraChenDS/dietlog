@@ -1,10 +1,12 @@
-> Current release: v9.0.2 (2026-12-07). The existing app URL remains https://karachends.github.io/dietlog/ .
+> Current release: v9.1 (2026-12-07). The existing app URL remains https://karachends.github.io/dietlog/ .
 >
 > This release adds the redesigned Today, Monitoring, meal entry and ingredient-based saved-combination editor. The production URL reuses the existing fitdiary database, local settings, stored photos and configured sync connection. Local previews use isolated storage. No personal records or credentials are bundled with the public app.
 >
+> v9.1 splits strength training into shoulders, chest, arms, back and lower body; uses compact three-character calendar labels; adds edge-swipe back, sheet-header swipe-down and horizontal month paging; adds a 30g whey protein entry; and makes the bottom navigation background extend through the safe area. Legacy training labels and intensities remain unchanged.
+>
 > Patch v9.0.1 restores iOS safe-area spacing for page headers and reduces runtime image transfer by 88% using WebP. Original PNG source art is retained.
 >
-> Validation: 59 offline browser suites and 1416 assertions passed; 3 credential-dependent live suites skipped. Earlier documentation below describes previous releases.
+> Validation: 65 offline browser suites and 1521 assertions passed; 3 credential-dependent live suites skipped. Earlier documentation below describes previous releases.
 
 # 饮食记录
 

@@ -54,11 +54,11 @@ core('statistics-aggregation-and-readonly',async()=>{
  const before=JSON.stringify(S.days);S.liteCalView='exercise';S.liteCalDate=date;renderData();eq($('#calendarBody').querySelectorAll('.rd-bars').length,1);
  ok($('#calendarBody').textContent.includes('本月训练时长前5名'));ok(!$('#calendarBody').querySelector('input,select,textarea,[data-record-kind],[data-rec-record],[data-rec-delete-session]'));eq(JSON.stringify(S.days),before);
 }),
-core('nine-sports-rates-and-legacy-edit',async()=>{
+core('eleven-sports-rates-and-legacy-edit',async()=>{
  const date=today();S.settings.profile.startWeight=55;S.days={};S.bcs=[];
- eq(REC_TRAINING.map(x=>x.label),['网球','羽毛球','臀腿训练','肩臂训练','胸肩训练','功能性训练','户外跑步','室内爬坡','游泳']);
- recOpen('exercise',date);eq($('#recExerciseList').querySelectorAll('[data-rec-pick-exercise]').length,9);
- eq([...$('#recExerciseList').querySelectorAll('.rd-exercise-item small:first-of-type')].map(x=>parseInt(x.textContent)),[335,260,144,144,144,231,375,248,277]);
+ eq(REC_TRAINING.map(x=>x.label),['网球','羽毛球','练肩','练胸','手臂','练背','臀腿','功能性训练','户外跑步','室内爬坡','游泳']);
+ recOpen('exercise',date);eq($('#recExerciseList').querySelectorAll('[data-rec-pick-exercise]').length,11);
+ eq([...$('#recExerciseList').querySelectorAll('.rd-exercise-item small:first-of-type')].map(x=>parseInt(x.textContent)),[335,260,144,144,144,144,144,231,375,248,277]);
  for(let i=0;i<REC_TRAINING.length;i++){
   recExerciseOpen(i);const f=$('#recExerciseForm');eq(f.elements.activity.value,REC_TRAINING[i].id);f.elements.min.value=60;await recSaveExercise(f);
  }
@@ -66,6 +66,9 @@ core('nine-sports-rates-and-legacy-edit',async()=>{
  const old=getDay(addDays(date,-1),true);liteSetSessions(old,[{id:'old-run',label:'旧版慢跑',met:7,min:25}]);
  REC.date=old.date;recExerciseOpen(null,'old-run');let f=$('#recExerciseForm');eq(f.elements.activity.value,'legacy');f.elements.min.value=30;await recSaveExercise(f);eq(liteSessions(old)[0].met,7);eq(liteSessions(old)[0].label,'旧版慢跑');
  recExerciseOpen(null,'old-run');f=$('#recExerciseForm');f.elements.activity.value='swim';await recSaveExercise(f);eq(liteSessions(old)[0].met,5.8);
+ for(const [id,label]of [['legacy-arms','肩臂训练'],['legacy-chest','胸肩训练']]){
+  const current=liteSessions(old);liteSetSessions(old,[...current,{id,label,met:3.5,min:30}]);recExerciseOpen(null,id);const form=$('#recExerciseForm');eq(form.elements.activity.value,'legacy');eq(form.elements.label.value,label);form.elements.min.value='35';await recSaveExercise(form);eq(liteSessions(old).find(x=>x.id===id).label,label);
+ }
  S.settings.profile.startWeight=110;REC.date=date;recRender();ok($('#recExerciseList').textContent.includes('670 千卡 / 60分钟'));recClose();
 }),
 core('period-background-all-views-actual-days-only',async()=>{
@@ -181,7 +184,7 @@ core('shared-date-navigation-icons-and-action-colors',async()=>{
 core('food-photoreal-thumbnails-all-categories',async()=>{
  const date=today();openMeal('dinner',date);foodQuery='';
  for(const entry of LITE_FOOD_CATALOG){
-  const photo=liteFoodPhotoEntry(entry,entry.name),html=liteFoodThumb(entry,entry.name);ok(Number.isInteger(photo.tile)||Number.isInteger(photo.photoTile));ok(html.includes('food-photo'));ok(!html.includes('food-emoji')&&!html.includes('<svg')&&!html.includes('lite-meal-art'));ok(html.includes('background-image:url(./assets/food-'));
+  const photo=liteFoodPhotoEntry(entry,entry.name),html=liteFoodThumb(entry,entry.name);ok(Number.isInteger(photo.tile)||Number.isInteger(photo.photoTile)||photo.photoFile);ok(html.includes('food-photo'));ok(!html.includes('food-emoji')&&!html.includes('<svg')&&!html.includes('lite-meal-art'));ok(html.includes('background-image:url(./assets/food-'));
  }
  eq(LITE_FOOD_CATALOG.filter(x=>x.photoSheet).length,64);for(let i=1;i<=4;i++)eq(LITE_FOOD_CATALOG.filter(x=>x.photoSheet===i).length,16);
  S.presets=[{id:'photo-combo',name:'鸡胸西兰花一盘',cookingVersion:2,method:'stir',oilGrams:5,items:[{name:'鸡胸肉(生)',grams:120},{name:'西兰花',grams:150}]}];

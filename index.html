@@ -613,6 +613,20 @@ input,select,textarea,.recipe-name input,.recipe-cooking-fields input,.recipe-co
 .topbar{padding-top:calc(30px + var(--safe-area-top));backdrop-filter:none;-webkit-backdrop-filter:none}
 #recordPage .rd-header,#sheetFood .sheet-h{padding-top:calc(22px + var(--safe-area-top))}
 @media(min-width:760px){#recordPage .rd-header,#sheetFood .sheet-h{padding-top:calc(30px + var(--safe-area-top))}}
+:root{--type-calendar:11px}
+.lite-calendar .lite-day span{font-size:var(--type-calendar)}
+.lite-calendar .lite-day .training{text-overflow:clip}
+.lite-cal-card{touch-action:pan-y pinch-zoom}
+.sheet:not(#sheetFood) .sheet-h{touch-action:pinch-zoom}
+:root{--safe-area-bottom:env(safe-area-inset-bottom,0px)}
+html[data-theme]{--nav-h:68px}
+html{background:var(--surface)}
+body{min-height:100vh;min-height:100dvh;height:auto}
+.shell{padding-bottom:calc(var(--nav-h) + var(--safe-area-bottom) + 22px)}
+.nav{bottom:0;background:var(--surface);padding-bottom:var(--safe-area-bottom);backdrop-filter:none;-webkit-backdrop-filter:none}
+.nav::after{content:"";position:absolute;left:0;right:0;top:100%;height:calc(var(--safe-area-bottom) + 16px);background:inherit;pointer-events:none}
+.nav-in{height:auto;min-height:var(--nav-h);padding:8px 16px;gap:8px;align-items:stretch}
+.nav button{width:auto;min-width:0;min-height:52px}
 </style>
 </head>
 <body>
@@ -1232,6 +1246,7 @@ function liteRecipeFood(name,ingredients,cookedGrams,unit='g'){
  return {name,cat:'dish',...Object.fromEntries(Object.entries(totals).map(([k,v])=>[k,v/cookedGrams*100])),per:100,u:unit};
 }
 const LITE_FOOD_CATALOG=[
+ {name:'蛋白粉（乳清）',base:'蛋白粉(乳清)',group:'protein',grams:30,portion:'1份30g',photoFile:'food-protein-powder-v1.webp',aliases:['蛋白粉','乳清蛋白粉','蛋白粉(乳清)']},
  {name:'白灼虾',base:'白灼虾',group:'seafood',grams:100,portion:'1份 · 可食部100g',tile:0,aliases:['虾仁','对虾(鲜)']},
  {name:'水煮西蓝花',base:'西兰花',group:'produce',grams:150,portion:'1份150g',tile:1,aliases:['西兰花','水煮西兰花'],estimate:true},
  {name:'口蘑炒牛肉',group:'protein',grams:220,portion:'1份220g',tile:2,aliases:['牛肉(瘦)','牛里脊'],estimate:true,recipe:[['牛肉(瘦)',120],['蘑菇(鲜)',120],['橄榄油',5],['生抽',5]]},
@@ -1371,7 +1386,7 @@ const MEALS = {
 const KCAL_PER_KG = 7700;   // 脂肪组织能量密度
 /* 版本号：每次发版手动改这两行。桌面版 App 是网络优先加载的，
    所以这里显示的就是你实际在跑的版本；改了没变说明还是旧缓存。 */
-const APP_VER = APP_STORAGE.published ? "v9.0.2" : "v1.9.2-lite";
+const APP_VER = APP_STORAGE.published ? "v9.1" : "v1.10-lite";
 const APP_BUILD = "2026-12-07";
 const MAGIC = { tdeeWin:21, minDays:7, minKcal:600, ema:0.3 };
 
@@ -5025,6 +5040,7 @@ async function delDayItem(type, idx){
   rollTDEE(); saveLocal(); renderAll();
 }
 function switchView(v){
+  if(v==='settings'&&S.view!=='settings')S.settingsReturnView=S.view;
   S.view = v;
   $$(".nav button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
   $$(".view").forEach(s => s.classList.toggle("active", s.id === "view-" + v));
@@ -5600,6 +5616,8 @@ renderToday=function(){
   $('#todayBody').innerHTML=h;
 };
 function liteMonthDates(month){const first=month+'-01',end=dk(new Date(parseDk(first).getFullYear(),parseDk(first).getMonth()+1,0));return Array.from({length:daysBetween(first,end)+1},(_,i)=>addDays(first,i));}
+function liteMoveMonth(step){const date=parseDk((S.liteMonth||today().slice(0,7))+'-01');date.setMonth(date.getMonth()+step);S.liteMonth=dk(date).slice(0,7);S.liteCalDate=S.liteMonth===today().slice(0,7)?today():S.liteMonth+'-01';renderData();}
+function liteCalendarTraining(label){label=String(label||'运动');return '<span class="training" title="'+esc(label)+'">'+esc(Array.from(label).slice(0,3).join(''))+'</span>';}
 function liteCalendarHeat(value){return '<span class="heat" title="'+Math.round(value)+' 千卡">'+Math.round(value)+'<small class="cal-unit"> 千卡</small></span>';}
 function liteMetric(value,label){return '<div><b>'+value+'</b><small>'+label+'</small></div>';}
 renderData=function(){
@@ -5616,14 +5634,14 @@ renderData=function(){
   h+='<div class="lite-cal-card"><div class="lite-month-stats">'+stats+'</div><div class="lite-week">'+['一','二','三','四','五','六','日'].map(x=>'<span>'+x+'</span>').join('')+'</div><div class="lite-calendar">';
   const offset=(parseDk(dates[0]).getDay()+6)%7;for(let i=0;i<offset;i++)h+='<div></div>';
   for(const date of dates){const d=S.days[date]||{},bc=S.bcs.filter(b=>b.date===date).at(-1),sessions=liteSessions(d);let tags='';
-    if(view==='exercise'&&sessions.length){tags=liteCalendarHeat(liteExerciseKcal(date))+'<span>'+sessions.reduce((a,x)=>a+x.min,0)+' 分钟</span>'+sessions.slice(0,2).map(x=>'<span class="training">'+esc(x.label)+'</span>').join('')+(sessions.length>2?'<span>另 '+(sessions.length-2)+' 项</span>':'');}
+    if(view==='exercise'&&sessions.length){tags=liteCalendarHeat(liteExerciseKcal(date))+'<span>'+sessions.reduce((a,x)=>a+x.min,0)+' 分钟</span>'+sessions.slice(0,2).map(x=>liteCalendarTraining(x.label)).join('')+(sessions.length>2?'<span>另 '+(sessions.length-2)+' 项</span>':'');}
     if(view==='body'){
       const weight=d.morning?.kg??d.evening?.kg??bc?.weight;if(weight!=null)tags+='<span class="body">'+fw(weight)+' kg</span>';
       if(bc?.fat!=null)tags+='<span class="training">'+bc.fat+'% 体脂</span>';
       if(d.waist!=null||bc?.waist!=null)tags+='<span>腰 '+(d.waist??bc.waist)+'</span>';
     }
     if(view==='kcal'&&(d.meals||[]).some(m=>m.items.length)){const kcal=dayKcal(d),gap=computeTargets(date).kcal-kcal;tags+=liteCalendarHeat(kcal)+'<span class="'+(gap>=0?'kcal-remaining':'kcal-over')+'">'+(gap>=0?'余 ':'超 ')+Math.round(Math.abs(gap))+'</span>';}
-    h+='<button class="lite-day '+(date===today()?'today ':'')+(date===selected?'selected ':'')+(d.period?.status==='active'?'period-day ':'')+(date>today()?'future':'')+'" data-lite-date="'+date+'" aria-label="'+date+(d.period?.status==='active'?' 经期已记录':'')+(tags||d.period?.status==='active'?' 有记录':' 未记录')+'" aria-pressed="'+(date===selected)+'"><b>'+Number(date.slice(-2))+'</b>'+tags+'</button>';
+    h+='<button class="lite-day '+(date===today()?'today ':'')+(date===selected?'selected ':'')+(d.period?.status==='active'?'period-day ':'')+(date>today()?'future':'')+'" data-lite-date="'+date+'" aria-label="'+date+(d.period?.status==='active'?' 经期已记录':'')+(tags||d.period?.status==='active'?' 有记录':' 未记录')+(view==='exercise'&&sessions.length?' '+esc(sessions.map(x=>x.label).join('、')):'')+'" aria-pressed="'+(date===selected)+'"><b>'+Number(date.slice(-2))+'</b>'+tags+'</button>';
   }h+='</div></div>';
   h+=liteDateDetail(selected,view);$('#calendarBody').innerHTML=h;
 };
@@ -5788,14 +5806,16 @@ function liteFoodPhotoEntry(entry,name){
   const first=(preset?.items||[]).find(x=>!['橄榄油','生抽','醋','食盐','蚝油'].includes(x.name));
   return liteFoodPhotoEntry(liteCatalogEntry(first?.name),first?.name||entry.name);
  }
- if(entry&&(Number.isInteger(entry.tile)||Number.isInteger(entry.photoTile)))return entry;
- const exact=liteCatalogEntry(name);if(exact&&(Number.isInteger(exact.tile)||Number.isInteger(exact.photoTile)))return exact;
+ if(entry&&(Number.isInteger(entry.tile)||Number.isInteger(entry.photoTile)||/^food-[a-z0-9-]+\.webp$/.test(entry.photoFile||'')))return entry;
+ const exact=liteCatalogEntry(name);if(exact&&(Number.isInteger(exact.tile)||Number.isInteger(exact.photoTile)||exact.photoFile))return exact;
  const aliases=[[/鸡胸|鸡腿/,'水煮鸡胸肉'],[/蛋清|蛋白/,'水煮蛋白'],[/蛋/,'水煮蛋'],[/牛肉|牛里脊/,'彩椒炒牛肉'],[/猪|里脊/,'芹菜炒里脊'],[/三文鱼/,'香煎三文鱼'],[/鱼/,'清蒸鳕鱼'],[/虾/,'白灼虾'],[/豆腐|豆干/,'清蒸豆腐'],[/米饭|杂粮|糙米/,'杂粮饭'],[/西兰花|西蓝花/,'水煮西蓝花'],[/生菜|菠菜|油菜|白菜/,'水煮生菜'],[/面|粉/,'清汤荞麦面'],[/牛奶|奶粉/,'低脂牛奶'],[/咖啡|美式/,'无糖美式咖啡'],[/拿铁/,'无糖低脂拿铁'],[/油|水|饮料/,'无糖气泡水']];
  for(const [pattern,target]of aliases)if(pattern.test(name||''))return liteCatalogEntry(target);
  return liteCatalogEntry('鸡胸轻食沙拉');
 }
 function liteFoodThumb(entry,name){
- const photo=liteFoodPhotoEntry(entry,name),modern=Number.isInteger(photo.photoTile),tile=modern?photo.photoTile:photo.tile,rows=modern?4:5,file=modern?'food-photos-v2-'+photo.photoSheet+'.png':'food-atlas-v1.webp';
+ const photo=liteFoodPhotoEntry(entry,name);
+ if(/^food-[a-z0-9-]+\.webp$/.test(photo.photoFile||''))return '<span class="food-thumb food-photo" role="img" aria-label="'+esc(name||entry?.name||'食物')+'示意图" style="background-image:url(./assets/'+photo.photoFile+');background-size:cover;background-position:center"></span>';
+ const modern=Number.isInteger(photo.photoTile),tile=modern?photo.photoTile:photo.tile,rows=modern?4:5,file=modern?'food-photos-v2-'+photo.photoSheet+'.webp':'food-atlas-v1.webp';
  return '<span class="food-thumb food-photo" role="img" aria-label="'+esc(name||entry?.name||'食物')+'示意图" style="background-image:url(./assets/'+file+');background-size:400% '+rows*100+'%;background-position:'+(tile%4)/3*100+'% '+Math.floor(tile/4)/(rows-1)*100+'%"></span>';
 }
 function liteFoodMealThumb(type){const name={breakfast:'原味贝果',lunch:'鸡胸轻食沙拉',dinner:'清蒸鲈鱼',snack:'苹果'}[type]||'鸡胸轻食沙拉';return liteFoodThumb(liteCatalogEntry(name),name);}
@@ -5875,7 +5895,7 @@ wireEvents=function(){
   document.addEventListener('submit',async e=>{if(e.target.id!=='liteForm')return;e.preventDefault();const button=e.target.querySelector('[type=submit]');button.disabled=true;try{await liteSaveForm(e.target);}catch(error){$('#liteFormError').textContent=error.message;}finally{button.disabled=false;}});
   document.addEventListener('click',async e=>{
     const hit=s=>e.target.closest(s);let el;
-    if((el=hit('[data-lite-month]'))){const date=parseDk((S.liteMonth||today().slice(0,7))+'-01');date.setMonth(date.getMonth()+Number(el.dataset.liteMonth));S.liteMonth=dk(date).slice(0,7);S.liteCalDate=S.liteMonth===today().slice(0,7)?today():S.liteMonth+'-01';renderData();return;}
+    if((el=hit('[data-lite-month]'))){liteMoveMonth(Number(el.dataset.liteMonth));return;}
     if((el=hit('[data-lite-view]'))){S.liteCalView=el.dataset.liteView;renderData();return;}
     if((el=hit('[data-lite-date]'))){S.liteCalDate=el.dataset.liteDate;renderData();return;}
     if(hit('[data-lite-current]')){S.liteCalDate=today();S.liteMonth=today().slice(0,7);renderData();return;}
@@ -5913,15 +5933,17 @@ const REC_METRICS={
 const REC_TRAINING=[
  {id:'tennis',label:'网球',cat:'ball',met:6.8,code:'15675',note:'一般打球 · 中等强度',icon:'tennis-ball'},
  {id:'badminton',label:'羽毛球',cat:'ball',met:5.5,code:'15030',note:'休闲单打 / 双打',icon:'racquet'},
- {id:'lower',label:'臀腿训练',cat:'strength',met:3.5,code:'02054',note:'常规抗阻 · 每组 8–15 次',icon:'barbell'},
- {id:'arms',label:'肩臂训练',cat:'strength',met:3.5,code:'02054',note:'常规抗阻 · 每组 8–15 次',icon:'barbell'},
- {id:'chest',label:'胸肩训练',cat:'strength',met:3.5,code:'02054',note:'常规抗阻 · 每组 8–15 次',icon:'barbell'},
+ {id:'shoulders',label:'练肩',cat:'strength',met:3.5,code:'02054',note:'常规抗阻 · 每组 8–15 次',icon:'barbell'},
+ {id:'chest',label:'练胸',cat:'strength',met:3.5,code:'02054',note:'常规抗阻 · 每组 8–15 次',icon:'barbell'},
+ {id:'arms',label:'手臂',cat:'strength',met:3.5,code:'02054',note:'常规抗阻 · 每组 8–15 次',icon:'barbell'},
+ {id:'back',label:'练背',cat:'strength',met:3.5,code:'02054',note:'常规抗阻 · 每组 8–15 次',icon:'barbell'},
+ {id:'lower',label:'臀腿',cat:'strength',met:3.5,code:'02054',note:'常规抗阻 · 每组 8–15 次',icon:'barbell'},
  {id:'functional',label:'功能性训练',cat:'functional',met:5,code:'02035',note:'循环训练 · 中等强度',icon:'person-arms-spread'},
  {id:'run',label:'户外跑步',cat:'run',met:7.5,code:'12020',note:'一般慢跑 · 自选配速',icon:'person-simple-run'},
  {id:'incline',label:'室内爬坡',cat:'incline',met:5.3,code:'17034',note:'坡度 1–5% · 中等至快走',icon:'stairs'},
  {id:'swim',label:'游泳',cat:'swim',met:5.8,code:'18240',note:'休闲自由泳 · 慢速',icon:'person-simple-swim'}
 ];
-const REC={open:false,kind:'weight',date:today(),metric:'weight',slot:'morning',query:'',cat:'all',pending:[],metricSpec:null,exerciseDraft:null};
+const REC={open:false,kind:'weight',date:today(),metric:'weight',slot:'morning',query:'',cat:'all',pending:[],pendingDrafts:{},metricSpec:null,exerciseDraft:null};
 function recBc(date){return S.bcs.filter(x=>x.date===date).at(-1)||null;}
 function recValue(kind,key,date){
  const d=S.days[date]||{},bc=recBc(date);
@@ -5936,10 +5958,12 @@ function recValue(kind,key,date){
 }
 function recOpen(kind,date){
  if(!['weight','waist','period','exercise'].includes(kind)||date>today())return;
- REC.open=true;REC.kind=kind;REC.date=date;REC.metric=kind==='waist'?'waist':'weight';REC.slot='morning';REC.query='';REC.cat='all';REC.pending=[];
+ if(REC.open&&REC.kind==='exercise')REC.pendingDrafts[REC.date]=REC.pending.slice();
+ REC.open=true;REC.kind=kind;REC.date=date;REC.metric=kind==='waist'?'waist':'weight';REC.slot='morning';REC.query='';REC.cat='all';REC.pending=kind==='exercise'?(REC.pendingDrafts[date]||[]).slice():[];
  document.body.classList.add('rd-active');$('.shell').inert=true;$('.nav').inert=true;recRender();$('#recordPage').hidden=false;$('#recordPage').scrollTop=0;
 }
-function recClose(){REC.open=false;REC.pending=[];$('#recordPage').hidden=true;document.body.classList.remove('rd-active');$('.shell').inert=false;$('.nav').inert=false;renderAll();}
+function recClose(){if(REC.kind==='exercise')REC.pendingDrafts[REC.date]=REC.pending.slice();REC.open=false;REC.pending=[];$('#recordPage').hidden=true;document.body.classList.remove('rd-active');$('.shell').inert=false;$('.nav').inert=false;renderAll();}
+function recChangeDate(date){if(REC.kind==='exercise')REC.pendingDrafts[REC.date]=REC.pending.slice();REC.date=date;REC.pending=REC.kind==='exercise'?(REC.pendingDrafts[date]||[]).slice():[];recRender();}
 function recWeek(){
  const start=weekStart(REC.date);return '<div class="rd-week">'+Array.from({length:7},(_,i)=>{const d=addDays(start,i);return '<button data-rec-date="'+d+'" '+(d>today()?'disabled':'')+' class="'+(d===REC.date?'on':'')+'"><span>'+['一','二','三','四','五','六','日'][i]+'</span><b>'+(d===today()?'今':Number(d.slice(-2)))+'</b></button>';}).join('')+'</div>';
 }
@@ -6023,7 +6047,7 @@ async function recSaveExercise(form){
  closeSheets();recRender();
 }
 async function recCommitExercises(){
- if(!REC.pending.length)return;const d=getDay(REC.date,true);liteSetSessions(d,[...liteSessions(d),...REC.pending]);stamp(REC.date,'exercise');await putDay(REC.date);REC.pending=[];renderAll();toast('运动已添加','ok');
+ if(!REC.pending.length)return;const d=getDay(REC.date,true);liteSetSessions(d,[...liteSessions(d),...REC.pending]);stamp(REC.date,'exercise');await putDay(REC.date);REC.pending=[];delete REC.pendingDrafts[REC.date];renderAll();toast('运动已添加','ok');
 }
 function recCycleOpen(){
  const c=S.settings.periodCycle||{};$('#recordSheetTitle').textContent='周期设置';$('#recordSheetBody').innerHTML='<form id="recCycleForm">'+[['cycleDays','周期天数',c.cycleDays??28,1,90],['periodDays','月经天数',c.periodDays??5,1,30]].map(([key,title,v,min,max])=>'<section class="rd-cycle-card"><h3>'+title+'</h3><div class="rd-number-picker"><button type="button" data-rec-number="'+key+'" data-step="-1" aria-label="减少'+title+'">'+(v-1)+'</button><label><input type="number" name="'+key+'" min="'+min+'" max="'+max+'" value="'+v+'" required><span>天</span></label><button type="button" data-rec-number="'+key+'" data-step="1" aria-label="增加'+title+'">'+(v+1)+'</button></div></section>').join('')+'<p id="recCycleError" class="rd-form-error" role="alert"></p><button type="submit" class="rd-primary">保存设置</button></form>';openSheet('sheetRecord');
@@ -6073,7 +6097,7 @@ wireEvents=function(){
   try{
    if(a.recordKind){recOpen(a.recordKind,a.date||S.date);return;}
    if('recBack'in a){recClose();return;}
-   if(a.recDate){REC.date=a.recDate;REC.pending=[];recRender();return;}
+   if(a.recDate){recChangeDate(a.recDate);return;}
    if(a.recSlot){REC.slot=a.recSlot;recRender();return;}
    if(a.recMetric){REC.metric=a.recMetric;recRender();return;}
    if(a.recRecord){recMetricOpen(a.recRecord);return;}
@@ -6089,7 +6113,7 @@ wireEvents=function(){
    if('recClearMetric'in a){if(!liteConfirmDelete(REC.date+REC.metricSpec[0]))return;await recSaveMetric(null);return;}
   }catch(error){toast(error.message,'err');}
  },true);
- document.addEventListener('change',e=>{if(e.target.id==='recDate'){const d=e.target.value;if(/^\d{4}-\d{2}-\d{2}$/.test(d)&&d<=today()){REC.date=d;REC.pending=[];recRender();}}});
+ document.addEventListener('change',e=>{if(e.target.id==='recDate'){const d=e.target.value;if(/^\d{4}-\d{2}-\d{2}$/.test(d)&&d<=today())recChangeDate(d);}});
  document.addEventListener('input',e=>{
   if(e.target.id==='recExerciseSearch'){REC.query=e.target.value;recRenderExerciseList();}
   if(e.target.id==='recMetricRange')$('#recMetricValue').value=e.target.value;
@@ -6116,6 +6140,87 @@ wireEvents=function(){
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&REC.open&&!document.querySelector('.sheet.on'))recClose();});
 };
 function recUpdatePicker(input){const box=input.closest('.rd-number-picker');if(!box)return;const buttons=box.querySelectorAll('button');buttons[0].textContent=Math.max(Number(input.min),Number(input.value)-1);buttons[1].textContent=Math.min(Number(input.max),Number(input.value)+1);}
+
+/* Touch navigation: internal back, sheet dismissal, and month paging. */
+function liteBackDestination(){
+ const sheet=$('.sheet.on');
+ if(sheet)return {key:'sheet:'+sheet.id,surface:sheet.querySelector('.sheet-in')||sheet,run(){
+  if(sheet.id==='sheetFood'){renderMealSheet();openSheet('sheetMeal');}
+  else if(sheet.id==='sheetCustom'&&S.mealDraft){renderFoodSheet();openSheet('sheetFood');}
+  else closeSheets();
+ }};
+ if(REC.open)return {key:'record:'+REC.kind+':'+REC.date,surface:$('#recordPage'),run:recClose};
+ if(S.view==='meals'&&RECIPE.draft)return {key:'recipe',surface:$('.shell'),run(){RECIPE.draft=null;renderMeals();}};
+ if(S.view==='settings')return {key:'settings',surface:$('.shell'),run(){switchView(S.settingsReturnView||'today');}};
+ return null;
+}
+let liteGesturesBound=false;
+function wireLiteGestures(){
+ if(liteGesturesBound)return;liteGesturesBound=true;
+ let active=null,suppressClickUntil=0,restoreTimer=null,restoreSurface=null;
+ function resetVisual(animate=false){
+  if(restoreTimer){clearTimeout(restoreTimer);restoreTimer=null;restoreSurface?.();restoreSurface=null;}
+  if(!active?.visual)return;
+  const {surface,transform,transition}=active.visual;
+  surface.style.transition=animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'transform 140ms ease-out':transition;
+  surface.style.transform=transform;
+  if(animate){restoreSurface=()=>{surface.style.transition=transition;};restoreTimer=setTimeout(()=>{restoreSurface?.();restoreSurface=null;restoreTimer=null;},150);}
+ }
+ function cancel(){resetVisual(true);active=null;}
+ function stillCurrent(){
+  if(!active?.target.isConnected||!active.context.surface.isConnected)return false;
+  if(active.kind==='month')return S.view==='data'&&!REC.open&&!$('.sheet.on')&&active.month===(S.liteMonth||today().slice(0,7));
+  return liteBackDestination()?.key===active.context.key;
+ }
+ document.addEventListener('click',e=>{if(Date.now()<suppressClickUntil&&e.detail>0){e.preventDefault();e.stopImmediatePropagation();}},true);
+ document.addEventListener('touchstart',e=>{
+  cancel();if(e.touches.length!==1||!(e.target instanceof Element))return;
+  const target=e.target,touch=e.touches[0],back=liteBackDestination(),control=target.closest('input,textarea,select,button,a,[contenteditable]:not([contenteditable="false"]),[role="slider"]');
+  if(target.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"]),[role="slider"],.rd-ruler'))return;
+  const sheet=target.closest('.sheet.on');let kind,context;
+  if(back&&touch.clientX<=28&&!control){kind='back';context=back;}
+  else if(sheet&&sheet.id!=='sheetFood'&&target.closest('.sheet-h')&&!control){kind='down';context=back;}
+  else if(!back&&S.view==='data'&&target.closest('.lite-cal-card')&&touch.clientX>28&&touch.clientX<innerWidth-20&&(!control||control.matches('[data-lite-date]'))){
+   kind='month';context={surface:target.closest('.lite-cal-card'),run:()=>liteMoveMonth(active.dx<0?1:-1)};
+  }
+  if(!kind||!context)return;
+  active={kind,context,target,id:touch.identifier,x:touch.clientX,y:touch.clientY,dx:0,dy:0,locked:false,month:S.liteMonth||today().slice(0,7)};
+  // iOS browser history owns the edge unless the app has an internal destination.
+  if(kind==='back'&&e.cancelable)e.preventDefault();
+ },{capture:true,passive:false});
+ document.addEventListener('touchmove',e=>{
+  if(!active)return;if(e.touches.length!==1||!stillCurrent()){cancel();return;}
+  const touch=Array.from(e.touches).find(t=>t.identifier===active.id);if(!touch){cancel();return;}
+  active.dx=touch.clientX-active.x;active.dy=touch.clientY-active.y;
+  const x=Math.abs(active.dx),y=Math.abs(active.dy);
+  if(!active.locked){
+   if(Math.max(x,y)<10)return;
+   const horizontal=active.kind!=='down';
+   if(horizontal?(y>x||active.kind==='back'&&active.dx<0):(x>y||active.dy<0)){cancel();return;}
+   if(horizontal?x<y*1.4:y<x*1.4)return;
+   active.locked=true;
+   const surface=active.context.surface;active.visual={surface,transform:surface.style.transform,transition:surface.style.transition};surface.style.transition='none';
+  }
+  if(e.cancelable)e.preventDefault();
+  const surface=active.context.surface,offset=active.kind==='down'?Math.min(100,Math.max(0,active.dy)*.65):Math.max(-60,Math.min(100,active.dx*.65));
+  surface.style.transform=active.kind==='down'?'translate3d(0,'+offset+'px,0)':'translate3d('+offset+'px,0,0)';
+ },{capture:true,passive:false});
+ document.addEventListener('touchend',e=>{
+  if(!active)return;
+  const touch=Array.from(e.changedTouches).find(t=>t.identifier===active.id);if(!touch||e.touches.length){cancel();return;}
+  active.dx=touch.clientX-active.x;active.dy=touch.clientY-active.y;
+  const threshold=active.kind==='down'?64:Math.max(64,Math.min(96,innerWidth*.2));
+  const distance=active.kind==='down'?active.dy:active.kind==='back'?active.dx:Math.abs(active.dx);
+  const cross=active.kind==='down'?Math.abs(active.dx):Math.abs(active.dy);
+  const commit=active.locked&&stillCurrent()&&distance>=threshold&&distance>cross*1.4;
+  if(active.locked){suppressClickUntil=Date.now()+400;if(e.cancelable)e.preventDefault();}
+  if(commit){const run=active.context.run;resetVisual();try{run();}finally{active=null;}}
+  else cancel();
+ },{capture:true,passive:false});
+ document.addEventListener('touchcancel',cancel,{passive:true});
+}
+const gestureBaseWire=wireEvents;
+wireEvents=function(){wireLiteGestures();gestureBaseWire();};
 
 /* ============================ J. 启动 ============================ */
 async function init(){

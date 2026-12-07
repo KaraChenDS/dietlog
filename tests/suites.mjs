@@ -1,5 +1,6 @@
 import { recordSuites } from './record-suites.mjs';
 import { liteSuites } from './lite-suites.mjs';
+import { gestureSuites } from './gesture-suites.mjs';
 import { githubMock } from './fixtures.mjs';
 const list = [];
 function core(name, fn) { list.push({ group:'core', name, async run({ page, assert }) {
@@ -216,4 +217,4 @@ list.push({group:'ai',name:'live-portion-normalization',live:true,async run({pag
     for(const it of r.items){ok(it.grams>=1);ok(['g','ml'].includes(it.u));it.ref=refFromItem(it);applyGrams(it,100);const kcal=it.kcal;applyGrams(it,200);near(it.kcal,kcal*2,2);}
   });
 }});
-export const suites=[...list,...liteSuites,...recordSuites];
+export const suites=[...list,...liteSuites,...recordSuites,...gestureSuites];

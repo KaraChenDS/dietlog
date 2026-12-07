@@ -289,6 +289,17 @@
           "name": "小份蛋白棒"
         }
       ]
+    },
+    {
+      "file": "food-protein-powder-v1.png",
+      "runtime_file": "food-protein-powder-v1.webp",
+      "name": "蛋白粉（乳清）",
+      "kind": "standalone",
+      "runtime_pixels": [
+        512,
+        512
+      ],
+      "prompt": "Use case: product-mockup. Generate one square photorealistic food-library thumbnail for unbranded whey protein powder, not an illustration or 3D icon. A small white ceramic bowl holding fine ivory whey protein powder and a plain measuring scoop resting beside the powder, approximately one scoop portion. Centered compact composition filling about 75 percent of the image. Warm very pale beige seamless studio background, soft natural side light, gentle grounded shadow, realistic powder texture, clean catalog food photography matching a healthy-meal food database. No words, logos, package labels, people, watermarks, or extra decorative ingredients. Single product image, not a collage."
     }
   ]
 }
