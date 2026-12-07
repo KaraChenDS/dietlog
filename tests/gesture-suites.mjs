@@ -29,6 +29,50 @@ suite('root-edge-modules-and-child-priority',async p=>p.check(async()=>{
  switchView('meals');recipeOpen();testSwipe($('#mealsBody'),8,250,150,0);eq(S.view,'meals');eq(RECIPE.draft,null);testSwipe($('#mealsBody'),8,250,150,0);eq(S.view,'data');
  eq(JSON.stringify([S.days,S.bcs,S.presets]),before);ok(!$('.gesture-preview'));ok(!document.documentElement.classList.contains('gesture-active'));
 })),
+suite('today-cards-day-paging-and-edge-priority',async p=>p.check(async()=>{
+ const current=today(),previous=addDays(current,-1);S.date=current;
+ S.days[current]={date:current,morning:{kg:54},meals:[{type:'breakfast',items:[{name:'today-food',kcal:400,p:25,c:30,f:10}]}]};
+ S.days[previous]={date:previous,morning:{kg:55},meals:[{type:'breakfast',items:[{name:'previous-food',kcal:100,p:10,c:10,f:2}]}]};
+ const before=JSON.stringify([S.days,S.bcs,S.presets]);switchView('today');renderToday();
+ testSwipe($('.lite-hero'),180,300,140,0);eq(S.date,previous);eq(S.view,'today');eq($('#dLabel').textContent,liteDateLabel(previous));ok($('#todayBody').textContent.includes('previous-food'));ok(!$('#todayBody').textContent.includes('today-food'));eq($('.lite-health-card.weight').dataset.date,previous);
+ testSwipe($('.lite-health-card.weight'),200,650,-140,0);eq(S.date,current);ok(!REC.open);ok($('#todayBody').textContent.includes('today-food'));
+ testSwipe($('.lite-hero'),200,300,-140,0);eq(S.date,current);ok($('#dNext').disabled);
+ for(const [dx,dy,mode] of [[30,0,'end'],[0,-130,'end'],[120,130,'end'],[140,0,'cancel'],[140,0,'multi']]){const r=testSwipe($('.lite-hero'),180,300,dx,dy,mode);eq(S.date,current);if(!dx)ok(!r.move,'vertical scroll remains native');}
+ testSwipe($('.lite-hero'),8,300,140,0);eq(S.date,current);eq(S.view,'today');
+ testSwipe($('.lite-health-card.exercise'),382,650,-150,0);eq(S.view,'data');eq(S.date,current);ok(!REC.open);
+ testSwipe($('#calendarBody'),8,300,150,0);eq(S.view,'today');eq(S.date,current);
+ openMeal('breakfast',current);testSwipe($('.lite-hero'),180,300,140,0);eq(S.date,current);closeSheets();
+ eq(JSON.stringify([S.days,S.bcs,S.presets]),before);ok(!$('.gesture-preview'));eq($('#todayBody').style.transform,'');
+})),
+suite('today-date-motion-rebound-and-interruption',async p=>{
+ await p.cdp.send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
+ await p.check(async()=>{
+  const wait=async()=>{for(let i=0;i<3;i++){await Promise.all(document.getAnimations().map(a=>a.finished.catch(()=>{})));await new Promise(requestAnimationFrame);}};
+  S.date=today();switchView('today');renderToday();await wait();const before=S.date;
+  testSwipe($('.lite-hero'),180,300,140,0);eq(S.date,before);await wait();eq(S.date,addDays(before,-1));eq(getComputedStyle($('#todayBody')).transform,'none');near(Number(getComputedStyle($('#todayBody')).opacity),1);eq($('#todayBody').style.willChange,'');
+  testSwipe($('.lite-health-card.weight'),200,650,-140,0);await wait();eq(S.date,before);ok(!REC.open);
+  testSwipe($('.lite-hero'),200,300,-140,0);await wait();eq(S.date,before);eq(getComputedStyle($('#todayBody')).transform,'none');
+  testSwipe($('.lite-hero'),180,300,140,0);window.dispatchEvent(new Event('resize'));await wait();eq(S.date,before);eq($('#todayBody').style.transform,'');ok(!document.documentElement.classList.contains('gesture-active'));
+ });
+}),
+suite('cloud-icon-states-and-header-placement',async p=>p.check(async()=>{
+ const button=$('#btnCloudSync'),settings=$('.topbar [data-v="settings"]');ok(!$('#syncBar'));ok(button.nextElementSibling===settings);ok(button.getBoundingClientRect().right<=settings.getBoundingClientRect().left);eq(button.getBoundingClientRect().width,44);eq(button.querySelector('.ui-icon').getAttribute('viewBox'),'0 0 24 24');
+ S.settings.sync.token='';renderSyncBar();eq(button.dataset.syncState,'off');ok(button.hasAttribute('data-syncsetup'));button.click();eq(S.view,'settings');switchView('today');
+ S.settings.sync.token='test-only';SY.lastErr='';SY.lastOk=0;SY.busy=false;renderSyncBar();eq(button.dataset.syncState,'waiting');ok(button.hasAttribute('data-syncrefresh'));
+ SY.busy=true;renderSyncBar();eq(button.dataset.syncState,'busy');ok(button.disabled);eq(button.getAttribute('aria-busy'),'true');
+ SY.busy=false;SY.lastOk=Date.now();SY.cloudDays=20;renderSyncBar();eq(button.dataset.syncState,'ok');ok(!button.disabled);ok(button.title.includes('云端 20 天'));eq($('#cloudSyncStatus').textContent,'云端数据已同步');
+ SY.lastErr='test network failure';SY.lastErrAt=Date.now();renderSyncBar();eq(button.dataset.syncState,'error');ok(button.title.includes('test network failure'));ok(button.getAttribute('aria-label').includes('重试'));ok(!button.disabled);
+ SY.lastErrAt=Date.now()-SYNC_ERR_TTL-1;renderSyncBar();eq(button.dataset.syncState,'ok');
+ S.settings.sync.token='';SY.lastErr='';SY.lastOk=0;renderSyncBar();
+})),
+{group:'net',name:'cloud-icon-manual-sync-and-retry',async run({page,poll}){
+ const p=await page({sync:true});await poll(()=>p.cdp.ev('SY.lastOk>0&&!SY.busy'),{label:'initial sync complete'});
+ let reads=0;const handle=p.mock.handle;p.mock.handle=function(request){if(request.method==='GET')reads++;return handle.call(this,request);};
+ await p.check(async()=>{$('#btnCloudSync').click();});await poll(()=>reads>0,{label:'cloud icon manual pull'});await poll(()=>p.cdp.ev('!SY.busy'),{label:'manual pull complete'});
+ p.mock.deny=401;await p.check(async()=>{$('#btnCloudSync').click();});await poll(()=>p.cdp.ev("document.querySelector('#btnCloudSync').dataset.syncState==='error'"),{label:'cloud icon error'});
+ await p.check(async()=>{ok($('#btnCloudSync').title.includes('401'));ok(!$('#syncBar'));});
+ p.mock.deny=0;await p.check(async()=>{$('#btnCloudSync').click();});await poll(()=>p.cdp.ev("document.querySelector('#btnCloudSync').dataset.syncState==='ok'"),{label:'cloud retry recovered'});
+}},
 suite('date-and-month-shortcuts-readonly-and-validation',async p=>p.check(async()=>{
  const before=JSON.stringify([S.days,S.bcs,S.presets]);switchView('today');
  $('#view-today [data-lite-date-picker]').click();ok($('#sheetDatePicker').classList.contains('on'));let input=$('#datePickerValue');eq(input.type,'date');eq(input.max,today());
@@ -124,6 +168,9 @@ suite('real-touch-back-month-and-native-scroll',async(p,poll)=>{
  const y=await p.cdp.ev("document.querySelector('.lite-calendar').getBoundingClientRect().top+35");await swipe(250,y,-150,0);
  await poll(()=>p.cdp.ev("S.liteMonth==='2027-01'"),{label:'real month swipe'});
  await swipe(200,550,0,-220);await poll(()=>p.cdp.ev('scrollY>0'),{label:'native calendar vertical scroll'});
- await p.check(async()=>{eq(S.liteMonth,'2027-01');});
+ await p.check(async()=>{eq(S.liteMonth,'2027-01');S.date=today();switchView('today',{scrollBehavior:'auto'});renderToday();});
+ await swipe(170,300,140,0);await poll(()=>p.cdp.ev('S.date===addDays(today(),-1)'),{label:'real today card previous day'});
+ await swipe(220,300,-140,0);await poll(()=>p.cdp.ev('S.date===today()'),{label:'real today card next day'});
+ await p.check(async()=>{ok(!REC.open);ok(!$('.sheet.on'));});
 })
 ];
