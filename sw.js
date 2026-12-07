@@ -1,7 +1,7 @@
 /* 饮食记录 · 极简离线缓存：网络优先，跨域 API 不缓存 */
 const PUBLISHED = location.origin === "https://karachends.github.io" && /^\/dietlog(?:\/|$)/.test(location.pathname);
 const CACHE_PREFIX = PUBLISHED ? "dietlog-v" : "dietlog-lite-v";
-const CACHE = PUBLISHED ? "dietlog-v28" : "dietlog-lite-v13";
+const CACHE = PUBLISHED ? "dietlog-v29" : "dietlog-lite-v14";
 const ASSETS = [
                 "./assets/health-icons-3d-v1.webp",
                 "./assets/food-photos-v2-1.webp",
