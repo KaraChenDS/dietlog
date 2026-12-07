@@ -12,10 +12,51 @@ function testSwipe(target,x,y,dx,dy,mode='end'){
  return {start,move};
 }
 const suite=(name,run)=>({group:'core',name:'gestures-'+name,async run({page,poll}){
- const p=await page();await p.cdp.send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+ const p=await page();await p.cdp.send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});await p.cdp.send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
  await p.cdp.ev('window.testSwipe='+testSwipe.toString());await run(p,poll);
 }});
 export const gestureSuites=[
+suite('root-edge-modules-and-child-priority',async p=>p.check(async()=>{
+ const before=JSON.stringify([S.days,S.bcs,S.presets]);switchView('today');
+ testSwipe($('#todayBody'),382,250,-150,0);eq(S.view,'data');eq($('.nav button.on').dataset.v,'data');eq($('.topbar h1').textContent,'健身日历');
+ testSwipe($('#calendarBody'),382,250,-150,0);eq(S.view,'meals');
+ testSwipe($('#mealsBody'),382,250,-150,0);eq(S.view,'meals');
+ testSwipe($('#mealsBody'),8,250,150,0);eq(S.view,'data');
+ const month=S.liteMonth||today().slice(0,7);testSwipe($('#calendarBody'),8,250,150,0);eq(S.view,'today');eq(S.liteMonth||today().slice(0,7),month);
+ testSwipe($('#todayBody'),8,250,150,0);eq(S.view,'today');testSwipe($('#todayBody'),200,250,-150,0);eq(S.view,'today');
+ testSwipe($('#todayBody'),382,250,-30,0);eq(S.view,'today');
+ recOpen('weight',today());testSwipe($('#recordPage'),382,250,-150,0);ok(REC.open);eq(S.view,'today');testSwipe($('#recordPage'),8,250,150,0);ok(!REC.open);eq(S.view,'today');
+ switchView('meals');recipeOpen();testSwipe($('#mealsBody'),8,250,150,0);eq(S.view,'meals');eq(RECIPE.draft,null);testSwipe($('#mealsBody'),8,250,150,0);eq(S.view,'data');
+ eq(JSON.stringify([S.days,S.bcs,S.presets]),before);ok(!$('.gesture-preview'));ok(!document.documentElement.classList.contains('gesture-active'));
+})),
+suite('date-and-month-shortcuts-readonly-and-validation',async p=>p.check(async()=>{
+ const before=JSON.stringify([S.days,S.bcs,S.presets]);switchView('today');
+ $('#view-today [data-lite-date-picker]').click();ok($('#sheetDatePicker').classList.contains('on'));let input=$('#datePickerValue');eq(input.type,'date');eq(input.max,today());
+ input.value='2024-02-29';input.dispatchEvent(new Event('change',{bubbles:true}));eq(S.date,'2024-02-29');eq($('#dLabel').textContent,liteDateLabel('2024-02-29'));ok(!$('.sheet.on'));ok(!$('#dNext').disabled);
+ $('#view-today [data-lite-date-picker]').click();input=$('#datePickerValue');input.value=addDays(today(),1);input.dispatchEvent(new Event('change',{bubbles:true}));eq(S.date,'2024-02-29');ok($('#datePickerError').textContent);ok($('#sheetDatePicker').classList.contains('on'));
+ $('#sheetDatePicker [data-date-picker-current]').click();eq(S.date,today());ok(!$('.sheet.on'));
+ S.liteCalView='body';switchView('data');$('#calendarBody [data-lite-date-picker]').click();input=$('#datePickerValue');eq(input.type,'month');input.value='2024-02';input.dispatchEvent(new Event('change',{bubbles:true}));eq(S.liteMonth,'2024-02');eq(S.liteCalDate,'2024-02-01');eq(S.liteCalView,'body');
+ $('#calendarBody [data-lite-date-picker]').click();ok(!liteApplyDatePicker('invalid'));eq(S.liteMonth,'2024-02');$('#sheetDatePicker [data-date-picker-current]').click();eq(S.liteMonth,today().slice(0,7));eq(S.liteCalDate,today());
+ eq(JSON.stringify([S.days,S.bcs,S.presets]),before);ok($('#calendarBody [data-lite-date-picker]').getBoundingClientRect().height>=44);
+})),
+suite('smooth-follow-through-rebound-and-cleanup',async p=>{
+ await p.cdp.send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
+ await p.check(async()=>{
+  const wait=async()=>{await Promise.all(document.getAnimations().map(a=>a.finished.catch(()=>{})));await new Promise(requestAnimationFrame);};
+  const emit=(type,x,y=250)=>{const target=$('#todayBody'),touch=new Touch({identifier:7,target,clientX:x,clientY:y});target.dispatchEvent(new TouchEvent(type,{bubbles:true,cancelable:true,touches:type==='touchend'?[]:[touch],targetTouches:type==='touchend'?[]:[touch],changedTouches:[touch]}));};
+  switchView('today');await wait();const before=JSON.stringify([S.days,S.bcs,S.presets]);
+  emit('touchstart',382);emit('touchmove',232);await new Promise(requestAnimationFrame);
+  near(new DOMMatrix(getComputedStyle($('.shell')).transform).m41,-150,1);ok($('.gesture-preview'));eq($('.gesture-preview').getAttribute('aria-hidden'),'true');eq($('.gesture-preview h1').textContent,'健身日历');
+  const ids=$$('[id]').map(x=>x.id);eq(new Set(ids).size,ids.length);
+  emit('touchend',232);eq(S.view,'today');ok($('.shell').getAnimations().length>0);testSwipe($('#todayBody'),382,250,-150,0);await wait();eq(S.view,'data');near(Number(getComputedStyle($('.view.active')).opacity),1);eq(getComputedStyle($('.view.active')).transform,'none');ok(!$('.gesture-preview'));eq($('.shell').style.transform,'');
+  testSwipe($('#calendarBody'),382,250,-30,0);eq(S.view,'data');await wait();eq(S.view,'data');ok(!$('.gesture-preview'));eq($('.shell').style.transform,'');
+  testSwipe($('#calendarBody'),382,250,-150,0,'cancel');await wait();eq(S.view,'data');ok(!$('.gesture-preview'));
+  testSwipe($('#calendarBody'),382,250,-150,0);window.dispatchEvent(new Event('resize'));await wait();eq(S.view,'data');ok(!$('.gesture-preview'));ok(!document.documentElement.classList.contains('gesture-active'));
+  S.liteMonth='2026-12';renderData();testSwipe($('#calendarBody .lite-calendar'),250,400,-150,0);await wait();eq(S.liteMonth,'2027-01');await wait();eq(getComputedStyle($('#calendarBody .lite-cal-card')).transform,'none');near(Number(getComputedStyle($('#calendarBody .lite-cal-card')).opacity),1);
+  recOpen('weight',today());testSwipe($('#recordPage'),8,250,150,0);ok(REC.open);await wait();ok(!REC.open);ok(!$('.shell').inert);
+  eq(JSON.stringify([S.days,S.bcs,S.presets]),before);
+ });
+}),
 suite('month-swipe-scroll-cancel-and-click',async p=>p.check(async()=>{
  S.liteMonth='2026-12';S.liteCalView='exercise';switchView('data');
  const records=JSON.stringify([S.days,S.bcs,S.presets]);

@@ -2,7 +2,7 @@ const core=(name,fn)=>({group:'core',name:'lite-'+name,async run({page}){const p
 export const liteSuites=[
 {group:'core',name:'published-legacy-storage-compatibility',async run({page}){
   const p=await page({production:true});await p.check(async()=>{
-    eq(APP_VER,'v9.1');eq(APP_STORAGE.db,'fitdiary');eq(LS.settings,'fd_settings_v1');
+    eq(APP_VER,'v9.2');eq(APP_STORAGE.db,'fitdiary');eq(LS.settings,'fd_settings_v1');
     eq(S.days['2026-10-01'].morning.kg,54);eq(S.days['2026-10-01'].meals[0].photo,'legacy-photo');
     eq(S.bcs[0].id,'legacy-bc');eq(S.presets[0].name,'Legacy test plate');eq(S.customFoods[0].name,'Legacy test food');
     eq(await IDB.get('photos','legacy-photo'),'data:image/png;base64,test-fixture');
@@ -27,7 +27,7 @@ core('monitor-readonly-today-manages-records',async()=>{
   for(const view of ['exercise','body','kcal']){
     S.liteCalView=view;renderData();
     const buttons=[...$('#calendarBody').querySelectorAll('button')];
-    ok(buttons.every(b=>b.hasAttribute('data-lite-current')||b.hasAttribute('data-lite-month')||b.hasAttribute('data-lite-view')||b.hasAttribute('data-lite-date')),'monitor contains a write control');
+    ok(buttons.every(b=>b.hasAttribute('data-lite-current')||b.hasAttribute('data-lite-month')||b.hasAttribute('data-lite-view')||b.hasAttribute('data-lite-date')||b.hasAttribute('data-lite-date-picker')),'monitor contains a write control');
     ok(!$('#calendarBody').querySelector('input,select,textarea,a'));
     ok(!$('#calendarBody').querySelector('.lite-note'));
     ok(!$('#calendarBody').textContent.includes('数据录入与修改'));

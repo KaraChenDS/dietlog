@@ -627,6 +627,15 @@ body{min-height:100vh;min-height:100dvh;height:auto}
 .nav::after{content:"";position:absolute;left:0;right:0;top:100%;height:calc(var(--safe-area-bottom) + 16px);background:inherit;pointer-events:none}
 .nav-in{height:auto;min-height:var(--nav-h);padding:8px 16px;gap:8px;align-items:stretch}
 .nav button{width:auto;min-width:0;min-height:52px}
+.lite-date-picker{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;padding:0 6px;border-radius:12px;color:var(--text)}
+.lite-date-picker .lite-date-primary{display:flex;align-items:center;justify-content:center;gap:5px}
+.lite-date-picker .ui-icon{width:13px;height:13px;color:var(--muted)}
+#sheetDatePicker .sheet-b{padding-bottom:calc(18px + var(--safe-area-bottom))}
+#datePickerForm{display:grid;gap:16px}#datePickerValue{width:100%;min-height:52px;font-size:var(--type-section)}
+.date-picker-actions{display:flex;gap:12px}.date-picker-actions button{flex:1}
+html.gesture-active{overflow-x:hidden;overflow-x:clip}
+.gesture-preview{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.gesture-preview-shell{width:100%;margin:0 auto;min-height:100%;padding-bottom:calc(var(--nav-h) + var(--safe-area-bottom) + 22px)}
 </style>
 </head>
 <body>
@@ -643,10 +652,10 @@ body{min-height:100vh;min-height:100dvh;height:auto}
       <div id="syncBar" class="syncbar"></div>
       <div class="lite-date-nav">
         <button class="icon-btn" id="dPrev" aria-label="前一天" data-ui-icon="arrow-left"></button>
-        <div class="lite-date-copy">
-          <div class="lite-date-primary" id="dLabel">—</div>
-          <div class="lite-date-secondary" id="dSub">—</div>
-        </div>
+        <button class="lite-date-copy lite-date-picker" data-lite-date-picker="day" aria-label="选择日期" aria-describedby="dLabel dSub" aria-haspopup="dialog">
+          <span class="lite-date-primary" id="dLabel">—</span>
+          <span class="lite-date-secondary" id="dSub">—</span>
+        </button>
         <button class="icon-btn" id="dNext" aria-label="后一天" data-ui-icon="arrow-right"></button>
       </div>
       <div id="todayAlerts"></div>
@@ -678,6 +687,7 @@ body{min-height:100vh;min-height:100dvh;height:auto}
 </div></nav>
 
 <section id="recordPage" hidden aria-label="身体记录"></section>
+<div class="sheet-bg" id="bgDatePicker"></div><div class="sheet" id="sheetDatePicker" role="dialog" aria-modal="true" aria-labelledby="datePickerTitle"><div class="sheet-in"><header class="sheet-h"><h3 id="datePickerTitle">选择日期</h3><button class="icon-btn" data-close aria-label="关闭日期选择">关闭</button></header><div class="sheet-b"><form id="datePickerForm"><label for="datePickerValue" id="datePickerLabel">日期</label><input id="datePickerValue" type="date" aria-label="日期"><p id="datePickerError" class="rd-form-error" role="alert"></p><div class="date-picker-actions"><button class="btn" type="button" data-date-picker-current>回到今天</button><button class="btn primary" type="submit">切换</button></div></form></div></div></div>
 <div class="sheet-bg" id="bgRecord"></div><div class="sheet" id="sheetRecord"><div class="sheet-in"><header class="sheet-h"><h3 id="recordSheetTitle"></h3><button class="icon-btn" data-close aria-label="关闭录入">关闭</button></header><div class="sheet-b" id="recordSheetBody"></div></div></div>
 <div class="sheet-bg" id="bgLite"></div>
 <div class="sheet" id="sheetLite"><div class="sheet-in"><div class="sheet-h"><h3 id="liteFormTitle"></h3><button class="icon-btn" data-close aria-label="关闭">关闭</button></div><form id="liteForm"><div class="sheet-b" id="liteFormBody"></div><div class="sheet-f"><button type="button" class="btn" data-close>取消</button><button class="btn primary" type="submit">保存记录</button></div></form></div></div>
@@ -1386,7 +1396,7 @@ const MEALS = {
 const KCAL_PER_KG = 7700;   // 脂肪组织能量密度
 /* 版本号：每次发版手动改这两行。桌面版 App 是网络优先加载的，
    所以这里显示的就是你实际在跑的版本；改了没变说明还是旧缓存。 */
-const APP_VER = APP_STORAGE.published ? "v9.1" : "v1.10-lite";
+const APP_VER = APP_STORAGE.published ? "v9.2" : "v1.11-lite";
 const APP_BUILD = "2026-12-07";
 const MAGIC = { tdeeWin:21, minDays:7, minKcal:600, ema:0.3 };
 
@@ -3655,8 +3665,10 @@ function openSheet(id){
   document.body.style.overflow = "hidden";
 }
 function closeSheets(){
+  const datePickerOpen=$('#sheetDatePicker')?.classList.contains('on');
   SHEETS.forEach(p => { const a = $("#" + p[0]), b = $("#" + p[1]); if (a) a.classList.remove("on"); if (b) b.classList.remove("on"); });
   document.body.style.overflow = "";
+  if(datePickerOpen)queueMicrotask(()=>{if(!$('.sheet.on'))$('#view-'+S.view+' [data-lite-date-picker]')?.focus({preventScroll:true});});
 }
 function toast(msg, kind){
   const d = document.createElement("div");
@@ -5039,12 +5051,12 @@ async function delDayItem(type, idx){
   await putDay(S.date);
   rollTDEE(); saveLocal(); renderAll();
 }
-function switchView(v){
+function switchView(v,{scrollBehavior='smooth'}={}){
   if(v==='settings'&&S.view!=='settings')S.settingsReturnView=S.view;
   S.view = v;
-  $$(".nav button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  $$(".nav button").forEach(b => {const on=b.dataset.v===v;b.classList.toggle("on",on);b.setAttribute('aria-current',on?'page':'false');});
   $$(".view").forEach(s => s.classList.toggle("active", s.id === "view-" + v));
-  window.scrollTo({ top:0, behavior:"smooth" });
+  window.scrollTo({ top:0, behavior:scrollBehavior });
   if (v === "data") renderData();
   if (v === "meals") renderMeals();
   if (v === "settings") renderSettings();
@@ -5593,7 +5605,7 @@ renderTop=function(){
 };
 renderToday=function(){
   const date=S.date,d=S.days[date]||{},tg=computeTargets(date),m=dayMacros(d),left=tg.kcal-m.kcal;
-  $('#dLabel').textContent=liteDateLabel(date);$('#dSub').textContent=liteDateContext(date);$('#dNext').disabled=date>=today();
+  $('#dLabel').innerHTML=esc(liteDateLabel(date))+liteDateChevron();$('#dSub').textContent=liteDateContext(date);$('#dNext').disabled=date>=today();
   $('#todayAlerts').innerHTML=warnings().filter(w=>w.level==='bad').slice(0,1).map(w=>'<div class="alert bad"><b>'+esc(w.title)+'</b></div>').join('');
   const pct=clamp(m.kcal/Math.max(tg.kcal,1),0,1);
   let h='<div class="lite-hero"><div class="lite-hero-head"><div><h2>'+(left>=0?'还可以吃':'已超出目标')+'</h2></div><div class="lite-energy">'+Math.abs(Math.round(left))+'<small>千卡</small></div></div>';
@@ -5622,7 +5634,7 @@ function liteCalendarHeat(value){return '<span class="heat" title="'+Math.round(
 function liteMetric(value,label){return '<div><b>'+value+'</b><small>'+label+'</small></div>';}
 renderData=function(){
   const month=S.liteMonth||today().slice(0,7),view=S.liteCalView||'exercise',selected=S.liteCalDate||today(),dates=liteMonthDates(month);
-  let stats='',h='<div class="lite-cal-head lite-date-nav"><button class="icon-btn" data-lite-month="-1" aria-label="上个月">'+liteIcon('arrow-left')+'</button><div class="lite-date-copy"><div class="lite-date-primary">'+liteDateLabel(month,true)+'</div><div class="lite-date-secondary">'+(month===today().slice(0,7)?'本月':'月度记录')+'</div></div><button class="icon-btn" data-lite-month="1" aria-label="下个月">'+liteIcon('arrow-right')+'</button></div><div class="lite-seg" role="tablist" aria-label="月历视图">';
+  let stats='',h='<div class="lite-cal-head lite-date-nav"><button class="icon-btn" data-lite-month="-1" aria-label="上个月">'+liteIcon('arrow-left')+'</button><button class="lite-date-copy lite-date-picker" data-lite-date-picker="month" aria-label="选择月份" aria-haspopup="dialog"><span class="lite-date-primary">'+liteDateLabel(month,true)+liteDateChevron()+'</span><span class="lite-date-secondary">'+(month===today().slice(0,7)?'本月':'月度记录')+'</span></button><button class="icon-btn" data-lite-month="1" aria-label="下个月">'+liteIcon('arrow-right')+'</button></div><div class="lite-seg" role="tablist" aria-label="月历视图">';
   for(const [id,label]of [['exercise','运动'],['body','体重与体成分'],['kcal','热量']])h+='<button role="tab" aria-selected="'+(view===id)+'" class="'+(view===id?'on':'')+'" data-lite-view="'+id+'">'+label+'</button>';h+='</div>';
   if(view==='exercise'){
     const recorded=dates.filter(x=>liteSessions(S.days[x]).length),sessions=recorded.flatMap(x=>liteSessions(S.days[x]));
@@ -6141,86 +6153,181 @@ wireEvents=function(){
 };
 function recUpdatePicker(input){const box=input.closest('.rd-number-picker');if(!box)return;const buttons=box.querySelectorAll('button');buttons[0].textContent=Math.max(Number(input.min),Number(input.value)-1);buttons[1].textContent=Math.min(Number(input.max),Number(input.value)+1);}
 
-/* Touch navigation: internal back, sheet dismissal, and month paging. */
+/* Date shortcuts share the same picker and preserve the selected monitoring view. */
+function liteDateChevron(){return '<svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';}
+SHEETS.push(['sheetDatePicker','bgDatePicker']);
+function liteOpenDatePicker(kind){
+ const month=kind==='month',input=$('#datePickerValue');$('#sheetDatePicker').dataset.kind=kind;
+ $('#datePickerTitle').textContent=month?'选择月份':'选择日期';$('#datePickerLabel').textContent=month?'月份':'日期';
+ input.type=month?'month':'date';input.setAttribute('aria-label',month?'月份':'日期');input.min=month?'1900-01':'1900-01-01';input.max=month?'2100-12':today();input.value=month?(S.liteMonth||today().slice(0,7)):S.date;
+ $('#sheetDatePicker [data-date-picker-current]').textContent=month?'回到本月':'回到今天';$('#datePickerError').textContent='';
+ openSheet('sheetDatePicker');input.focus({preventScroll:true});
+}
+function liteApplyDatePicker(value){
+ const month=$('#sheetDatePicker').dataset.kind==='month';
+ const valid=month?/^(19|20|21)\d{2}-(0[1-9]|1[0-2])$/.test(value)&&value<='2100-12':/^\d{4}-\d{2}-\d{2}$/.test(value)&&value>='1900-01-01'&&value<=today()&&dk(parseDk(value))===value;
+ if(!valid){$('#datePickerError').textContent=month?'请选择有效月份':'请选择今天或之前的日期';return false;}
+ closeSheets();
+ if(month){S.liteMonth=value;S.liteCalDate=value===today().slice(0,7)?today():value+'-01';renderData();}
+ else{S.date=value;renderAll();}
+ $('#view-'+S.view+' [data-lite-date-picker]')?.focus({preventScroll:true});return true;
+}
+let liteDatePickerBound=false;
+function wireLiteDatePicker(){
+ if(liteDatePickerBound)return;liteDatePickerBound=true;
+ document.addEventListener('click',e=>{const button=e.target.closest('[data-lite-date-picker]');if(button){liteOpenDatePicker(button.dataset.liteDatePicker);return;}if(e.target.closest('[data-date-picker-current]'))liteApplyDatePicker($('#sheetDatePicker').dataset.kind==='month'?today().slice(0,7):today());});
+ document.addEventListener('change',e=>{if(e.target.id==='datePickerValue'&&e.target.value)liteApplyDatePicker(e.target.value);});
+ document.addEventListener('submit',e=>{if(e.target.id==='datePickerForm'){e.preventDefault();liteApplyDatePicker($('#datePickerValue').value);}});
+ document.addEventListener('keydown',e=>{if(e.key!=='Tab'||!$('#sheetDatePicker').classList.contains('on'))return;const controls=[...$('#sheetDatePicker').querySelectorAll('button,input')].filter(el=>!el.disabled),first=controls[0],last=controls.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}});
+}
+
+/* Touch navigation: internal back takes precedence over root module paging. */
+const LITE_PRIMARY_VIEWS=['today','data','meals'];
 function liteBackDestination(){
  const sheet=$('.sheet.on');
- if(sheet)return {key:'sheet:'+sheet.id,surface:sheet.querySelector('.sheet-in')||sheet,run(){
+ if(sheet)return {key:'sheet:'+sheet.id,surface:sheet,arrival:sheet.id==='sheetFood'?$('#sheetMeal'):sheet.id==='sheetCustom'&&S.mealDraft?$('#sheetFood'):null,run(){
   if(sheet.id==='sheetFood'){renderMealSheet();openSheet('sheetMeal');}
   else if(sheet.id==='sheetCustom'&&S.mealDraft){renderFoodSheet();openSheet('sheetFood');}
   else closeSheets();
  }};
  if(REC.open)return {key:'record:'+REC.kind+':'+REC.date,surface:$('#recordPage'),run:recClose};
  if(S.view==='meals'&&RECIPE.draft)return {key:'recipe',surface:$('.shell'),run(){RECIPE.draft=null;renderMeals();}};
- if(S.view==='settings')return {key:'settings',surface:$('.shell'),run(){switchView(S.settingsReturnView||'today');}};
+ if(S.view==='settings')return {key:'settings',surface:$('.shell'),run(){switchView(S.settingsReturnView||'today',{scrollBehavior:'auto'});}};
  return null;
+}
+function liteRootDestination(x){
+ if(liteBackDestination())return null;
+ const index=LITE_PRIMARY_VIEWS.indexOf(S.view),step=x<=28?-1:x>=innerWidth-28?1:0,next=LITE_PRIMARY_VIEWS[index+step];
+ if(index<0||!step||!next)return null;
+ const from=S.view;
+ return {key:'tab:'+from+':'+next,from,next,direction:-step,surface:$('.shell'),run(){switchView(next,{scrollBehavior:'auto'});renderTop();}};
 }
 let liteGesturesBound=false;
 function wireLiteGestures(){
  if(liteGesturesBound)return;liteGesturesBound=true;
- let active=null,suppressClickUntil=0,restoreTimer=null,restoreSurface=null;
- function resetVisual(animate=false){
-  if(restoreTimer){clearTimeout(restoreTimer);restoreTimer=null;restoreSurface?.();restoreSurface=null;}
-  if(!active?.visual)return;
-  const {surface,transform,transition}=active.visual;
-  surface.style.transition=animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'transform 140ms ease-out':transition;
-  surface.style.transform=transform;
-  if(animate){restoreSurface=()=>{surface.style.transition=transition;};restoreTimer=setTimeout(()=>{restoreSurface?.();restoreSurface=null;restoreTimer=null;},150);}
+ let active=null,settling=null,arrivalAnimation=null,suppressClickUntil=0,frame=0;
+ const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const pose=(g,offset)=>'translate3d('+(g.kind==='down'?0:offset)+'px,'+(g.kind==='down'?offset:0)+'px,0) '+g.visual.base;
+ function cleanup(g){
+  if(!g)return;if(frame){cancelAnimationFrame(frame);frame=0;}
+  if(g.visual){const {surface,saved}=g.visual;for(const [key,value]of Object.entries(saved))surface.style[key]=value;}
+  if(g.backdrop)for(const [key,value]of Object.entries(g.backdrop.saved))g.backdrop.el.style[key]=value;
+  g.preview?.remove();document.documentElement.classList.remove('gesture-active');
  }
- function cancel(){resetVisual(true);active=null;}
- function stillCurrent(){
-  if(!active?.target.isConnected||!active.context.surface.isConnected)return false;
-  if(active.kind==='month')return S.view==='data'&&!REC.open&&!$('.sheet.on')&&active.month===(S.liteMonth||today().slice(0,7));
-  return liteBackDestination()?.key===active.context.key;
+ function stillCurrent(g){
+  if(!g?.target.isConnected||!g.context.surface.isConnected)return false;
+  if(g.kind==='tab')return !liteBackDestination()&&S.view===g.context.from;
+  if(g.kind==='month')return S.view==='data'&&!REC.open&&!$('.sheet.on')&&g.month===(S.liteMonth||today().slice(0,7));
+  return liteBackDestination()?.key===g.context.key;
  }
- document.addEventListener('click',e=>{if(Date.now()<suppressClickUntil&&e.detail>0){e.preventDefault();e.stopImmediatePropagation();}},true);
+ function previewFor(g){
+  const source=$('#view-'+g.context.next);if(!source)return;
+  const preview=document.createElement('div');preview.className='gesture-preview';preview.inert=true;preview.setAttribute('aria-hidden','true');preview.style.background=getComputedStyle(document.body).backgroundColor;
+  const shell=document.createElement('div');shell.className='gesture-preview-shell';shell.style.maxWidth=getComputedStyle(g.context.surface).maxWidth;
+  const header=$('.topbar').cloneNode(true);header.querySelector('h1').textContent={today:'今日行动',data:'健身日历',meals:'常吃组合'}[g.context.next];
+  const main=document.createElement('main'),view=source.cloneNode(true);view.classList.remove('view');view.classList.add('gesture-preview-view');view.style.display='block';view.style.animation='none';
+  main.append(view);shell.append(header,main);preview.append(shell);
+  for(const el of preview.querySelectorAll('[id]'))el.removeAttribute('id');
+  preview.style.transform='translate3d('+(g.context.direction<0?g.width:-g.width)+'px,0,0)';document.body.append(preview);g.preview=preview;
+ }
+ function beginVisual(g){
+  const surface=g.context.surface,saved={transform:surface.style.transform,transition:surface.style.transition,willChange:surface.style.willChange};
+  g.rect=surface.getBoundingClientRect();g.visual={surface,saved,base:getComputedStyle(surface).transform==='none'?'':getComputedStyle(surface).transform};
+  surface.style.transition='none';surface.style.willChange='transform';document.documentElement.classList.add('gesture-active');
+  const sheet=surface.closest('.sheet.on');
+  if(sheet){const bgId=SHEETS.find(p=>p[0]===sheet.id)?.[1],el=bgId&&$('#'+bgId);if(el){g.backdrop={el,saved:{opacity:el.style.opacity,transition:el.style.transition},base:Number(getComputedStyle(el).opacity)};el.style.transition='none';}}
+  if(g.kind==='tab')previewFor(g);
+ }
+ function paint(g){
+  if(!g.visual||!stillCurrent(g))return;
+  const offset=g.kind==='down'?Math.min(innerHeight,Math.max(0,g.dy)):g.kind==='month'?Math.max(-g.width*.35,Math.min(g.width*.35,g.dx*.5)):g.kind==='back'?Math.min(g.width,Math.max(0,g.dx)):Math.max(-g.width,Math.min(g.width,g.dx));
+  g.offset=offset;g.context.surface.style.transform=pose(g,offset);
+  if(g.preview)g.preview.style.transform='translate3d('+(g.context.direction<0?g.width+offset:-g.width+offset)+'px,0,0)';
+  if(g.backdrop)g.backdrop.el.style.opacity=String(g.backdrop.base*(1-Math.min(1,Math.abs(offset)/(g.kind==='down'?Math.max(200,g.rect.height):g.width))*.85));
+ }
+ function queuePaint(g){if(!frame)frame=requestAnimationFrame(()=>{frame=0;if(active===g)paint(g);});}
+ function runDestination(g){
+  const arrival=g.context.arrival,transition=arrival?.style.transition;
+  if(arrival)arrival.style.transition='none';
+  try{g.context.run(g.dx<0?1:-1);if(g.context.surface===$('.shell')){renderTop();for(const animation of $('.view.active').getAnimations())if(animation.animationName==='fade')animation.finish();}}
+  finally{if(arrival){arrival.getBoundingClientRect();arrival.style.transition=transition;}}
+  if(g.kind==='tab'){const heading=$('.topbar h1');heading.tabIndex=-1;heading.focus({preventScroll:true});}
+  if(g.kind==='month'&&!reduced()){const card=$('#calendarBody .lite-cal-card');arrivalAnimation=card.animate([{transform:'translate3d('+(g.dx<0?1:-1)*Math.min(44,g.width*.12)+'px,0,0)',opacity:.85},{transform:'translate3d(0,0,0)',opacity:1}],{duration:180,easing:'cubic-bezier(.22,.8,.24,1)'});arrivalAnimation.finished.catch(()=>{});}
+  if(arrival&&!reduced()){const inner=arrival.querySelector('.sheet-in');arrivalAnimation=inner.animate([{transform:'translate3d(-24px,0,0)',opacity:.94},{transform:'translate3d(0,0,0)',opacity:1}],{duration:180,easing:'cubic-bezier(.22,.8,.24,1)'});arrivalAnimation.finished.catch(()=>{});}
+ }
+ function settle(g,commit){
+  if(frame){cancelAnimationFrame(frame);frame=0;}if(g.visual)paint(g);
+  if(reduced()||!g.visual||!g.context.surface.animate){try{if(commit&&stillCurrent(g))runDestination(g);}finally{cleanup(g);}return;}
+  const velocity=g.kind==='down'?Math.abs(g.vy):Math.abs(g.vx),duration=commit?Math.round(Math.max(210,Math.min(300,280-velocity*35))):220;
+  const end=commit?(g.kind==='down'?innerHeight-g.rect.top+32:g.kind==='back'?g.width:g.kind==='month'?(g.dx<0?-1:1)*g.width*.3:g.context.direction*g.width):0;
+  const animations=[],options={duration,easing:'cubic-bezier(.22,.8,.24,1)',fill:'forwards'};
+  const fade=g.kind==='month'&&commit;
+  animations.push(g.context.surface.animate([{transform:g.context.surface.style.transform,...(fade?{opacity:1}:{})},{transform:pose(g,end),...(fade?{opacity:.35}:{})}],options));
+  if(g.preview)animations.push(g.preview.animate([{transform:g.preview.style.transform},{transform:'translate3d('+(commit?0:g.context.direction<0?g.width:-g.width)+'px,0,0)'}],options));
+  if(g.backdrop)animations.push(g.backdrop.el.animate([{opacity:getComputedStyle(g.backdrop.el).opacity},{opacity:commit?0:g.backdrop.base}],options));
+  const job={g,commit,animations,timer:null,finish(apply){
+   if(settling!==job)return;settling=null;clearTimeout(job.timer);
+   try{if(apply&&commit&&stillCurrent(g))runDestination(g);}
+   finally{cleanup(g);for(const animation of animations)animation.cancel();}
+  }};
+  settling=job;suppressClickUntil=Date.now()+duration+100;
+  Promise.all(animations.map(a=>a.finished.catch(()=>{}))).then(()=>job.finish(true));
+  job.timer=setTimeout(()=>job.finish(true),duration+180);
+ }
+ function cancel(animate=true){const g=active;active=null;if(g){if(animate&&g.locked)settle(g,false);else cleanup(g);}}
+ document.addEventListener('click',e=>{
+  if(settling&&e.detail===0)settling.finish(false);
+  if(Date.now()<suppressClickUntil&&e.detail>0){e.preventDefault();e.stopImmediatePropagation();}
+ },true);
  document.addEventListener('touchstart',e=>{
-  cancel();if(e.touches.length!==1||!(e.target instanceof Element))return;
+  if(settling){if(e.cancelable)e.preventDefault();return;}
+  arrivalAnimation?.cancel();arrivalAnimation=null;cancel(false);
+  if(e.touches.length!==1||!(e.target instanceof Element))return;
   const target=e.target,touch=e.touches[0],back=liteBackDestination(),control=target.closest('input,textarea,select,button,a,[contenteditable]:not([contenteditable="false"]),[role="slider"]');
-  if(target.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"]),[role="slider"],.rd-ruler'))return;
-  const sheet=target.closest('.sheet.on');let kind,context;
+  if(target.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"]),[role="slider"],.rd-ruler,.nav'))return;
+  const sheet=target.closest('.sheet.on'),root=liteRootDestination(touch.clientX);let kind,context;
   if(back&&touch.clientX<=28&&!control){kind='back';context=back;}
   else if(sheet&&sheet.id!=='sheetFood'&&target.closest('.sheet-h')&&!control){kind='down';context=back;}
-  else if(!back&&S.view==='data'&&target.closest('.lite-cal-card')&&touch.clientX>28&&touch.clientX<innerWidth-20&&(!control||control.matches('[data-lite-date]'))){
-   kind='month';context={surface:target.closest('.lite-cal-card'),run:()=>liteMoveMonth(active.dx<0?1:-1)};
-  }
+  else if(root&&(!control||control.matches('[data-lite-date]'))){kind='tab';context=root;}
+  else if(!back&&S.view==='data'&&target.closest('.lite-cal-card')&&touch.clientX>28&&touch.clientX<innerWidth-28&&(!control||control.matches('[data-lite-date]'))){kind='month';context={surface:target.closest('.lite-cal-card'),run:step=>liteMoveMonth(step)};}
   if(!kind||!context)return;
-  active={kind,context,target,id:touch.identifier,x:touch.clientX,y:touch.clientY,dx:0,dy:0,locked:false,month:S.liteMonth||today().slice(0,7)};
-  // iOS browser history owns the edge unless the app has an internal destination.
-  if(kind==='back'&&e.cancelable)e.preventDefault();
+  active={kind,context,target,id:touch.identifier,x:touch.clientX,y:touch.clientY,dx:0,dy:0,vx:0,vy:0,time:performance.now(),width:innerWidth,locked:false,month:S.liteMonth||today().slice(0,7)};
+  if((kind==='back'||kind==='tab')&&e.cancelable)e.preventDefault();
  },{capture:true,passive:false});
  document.addEventListener('touchmove',e=>{
-  if(!active)return;if(e.touches.length!==1||!stillCurrent()){cancel();return;}
+  if(!active)return;if(e.touches.length!==1||!stillCurrent(active)){cancel();return;}
   const touch=Array.from(e.touches).find(t=>t.identifier===active.id);if(!touch){cancel();return;}
-  active.dx=touch.clientX-active.x;active.dy=touch.clientY-active.y;
-  const x=Math.abs(active.dx),y=Math.abs(active.dy);
+  const now=performance.now(),dx=touch.clientX-active.x,dy=touch.clientY-active.y,dt=Math.max(16,now-active.time);
+  active.vx=active.vx*.5+(dx-active.dx)/dt*.5;active.vy=active.vy*.5+(dy-active.dy)/dt*.5;active.time=now;active.dx=dx;active.dy=dy;
+  const x=Math.abs(dx),y=Math.abs(dy);
   if(!active.locked){
    if(Math.max(x,y)<10)return;
-   const horizontal=active.kind!=='down';
-   if(horizontal?(y>x||active.kind==='back'&&active.dx<0):(x>y||active.dy<0)){cancel();return;}
+   const horizontal=active.kind!=='down',wrongDirection=active.kind==='back'&&dx<0||active.kind==='tab'&&dx*active.context.direction<0;
+   if(horizontal?(y>x||wrongDirection):(x>y||dy<0)){cancel();return;}
    if(horizontal?x<y*1.4:y<x*1.4)return;
-   active.locked=true;
-   const surface=active.context.surface;active.visual={surface,transform:surface.style.transform,transition:surface.style.transition};surface.style.transition='none';
+   active.locked=true;if(!reduced())beginVisual(active);
   }
-  if(e.cancelable)e.preventDefault();
-  const surface=active.context.surface,offset=active.kind==='down'?Math.min(100,Math.max(0,active.dy)*.65):Math.max(-60,Math.min(100,active.dx*.65));
-  surface.style.transform=active.kind==='down'?'translate3d(0,'+offset+'px,0)':'translate3d('+offset+'px,0,0)';
+  if(e.cancelable)e.preventDefault();if(!reduced())queuePaint(active);
  },{capture:true,passive:false});
  document.addEventListener('touchend',e=>{
-  if(!active)return;
-  const touch=Array.from(e.changedTouches).find(t=>t.identifier===active.id);if(!touch||e.touches.length){cancel();return;}
-  active.dx=touch.clientX-active.x;active.dy=touch.clientY-active.y;
-  const threshold=active.kind==='down'?64:Math.max(64,Math.min(96,innerWidth*.2));
-  const distance=active.kind==='down'?active.dy:active.kind==='back'?active.dx:Math.abs(active.dx);
-  const cross=active.kind==='down'?Math.abs(active.dx):Math.abs(active.dy);
-  const commit=active.locked&&stillCurrent()&&distance>=threshold&&distance>cross*1.4;
-  if(active.locked){suppressClickUntil=Date.now()+400;if(e.cancelable)e.preventDefault();}
-  if(commit){const run=active.context.run;resetVisual();try{run();}finally{active=null;}}
-  else cancel();
+  if(!active)return;const g=active,touch=Array.from(e.changedTouches).find(t=>t.identifier===g.id);
+  if(!touch||e.touches.length){cancel();return;}
+  g.dx=touch.clientX-g.x;g.dy=touch.clientY-g.y;
+  const freshness=Math.max(0,1-(performance.now()-g.time)/120);g.vx*=freshness;g.vy*=freshness;
+  const threshold=g.kind==='down'?64:Math.max(64,Math.min(96,g.width*.2)),direction=g.kind==='tab'?g.context.direction:1;
+  const distance=g.kind==='down'?g.dy:g.kind==='month'?Math.abs(g.dx):g.dx*direction,cross=g.kind==='down'?Math.abs(g.dx):Math.abs(g.dy),velocity=g.kind==='down'?g.vy:g.kind==='month'?Math.sign(g.dx)*g.vx:g.vx*direction;
+  const commit=g.locked&&stillCurrent(g)&&distance>cross*1.4&&velocity>-.65&&(distance>=threshold||distance>=40&&velocity>=.65);
+  if(g.locked){suppressClickUntil=Date.now()+400;if(e.cancelable)e.preventDefault();}
+  active=null;settle(g,commit);
  },{capture:true,passive:false});
- document.addEventListener('touchcancel',cancel,{passive:true});
+ document.addEventListener('touchcancel',()=>cancel(),{passive:true});
+ const abort=()=>{cancel(false);settling?.finish(false);arrivalAnimation?.cancel();arrivalAnimation=null;};
+ window.addEventListener('resize',abort);window.addEventListener('pagehide',abort);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){cancel(false);settling?.finish(true);}});
+ matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',abort);
 }
 const gestureBaseWire=wireEvents;
-wireEvents=function(){wireLiteGestures();gestureBaseWire();};
+wireEvents=function(){wireLiteGestures();wireLiteDatePicker();gestureBaseWire();};
 
 /* ============================ J. 启动 ============================ */
 async function init(){
