@@ -1,0 +1,30 @@
+{
+  "icons/brand-32-v1.png": {
+    "sha256": "bc9214d16bd509e15f2350377d390ebba7353aad21968b70664d04ee3abc004b",
+    "bytes": 1813
+  },
+  "icons/brand-192-v1.png": {
+    "sha256": "b997809e8e706f31830af4465e51db3f0f4a156b3067a1146c4db4d1b3a15444",
+    "bytes": 39877
+  },
+  "icons/brand-180-v1.png": {
+    "sha256": "a58a15dee2d3e7c75e2aea707fe9b811745014a6ba2fb99a04ee90bbe07fe276",
+    "bytes": 35437
+  },
+  "icons/brand-64-v1.png": {
+    "sha256": "6a1e81c3c6ded3730d9d897f267a3c7991db4cf9dfd22db5c3fee14e4caaae2b",
+    "bytes": 5602
+  },
+  "icons/brand-512-v1.png": {
+    "sha256": "30ce233345f94a5bbe50f7fc7528b63d41c8c784733d401c40ca807e81de0908",
+    "bytes": 268728
+  },
+  "assets/brand/app-icon-master-v1.png": {
+    "sha256": "cf47b747a550ec4b43773bfcf7b9d445b52af4ab9379486523603ec146c754ef",
+    "bytes": 1486773
+  },
+  "assets/brand/logo-lockup-v1.png": {
+    "sha256": "f4a619016dd3abe72b56b6a0c0a9153ab66c8f2c80499bb3a438b07d2ecc6917",
+    "bytes": 1396430
+  }
+}

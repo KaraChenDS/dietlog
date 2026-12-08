@@ -37,4 +37,13 @@ export const uiReleaseSuites=[{group:'core',name:'r02-custom-pickers-details-set
    switchView('today',{scrollBehavior:'instant'});ok(getComputedStyle(header).display!=='none');
   });
  }
+}},{group:'core',name:'brand-identity-icons-and-offline-header',async run({page}){
+ const p=await page();await p.check(async()=>{
+  eq(document.title,'练吧吃吧');eq(document.querySelector('meta[name="apple-mobile-web-app-title"]').content,'练吧吃吧');
+  eq($('.lite-eyebrow').textContent.trim(),'练吧吃吧');const headerImage=$('.ui-brand-mark');ok(headerImage.src.startsWith('data:image/png;base64,'));await headerImage.decode();eq(headerImage.naturalWidth,64);
+  const manifest=await (await fetch('manifest.webmanifest')).json();eq(manifest.name,'练吧吃吧');eq(manifest.short_name,'练吧吃吧');eq(manifest.start_url,'./');eq(manifest.scope,'./');
+  for(const icon of manifest.icons){ok(icon.src.includes('brand-'));const im=new Image();im.src=icon.src;await im.decode();eq(im.naturalWidth,Number(icon.sizes.split('x')[0]));eq(im.naturalHeight,im.naturalWidth);}
+  switchView('settings');uiOpenSettings('about');const image=$('.ui-about-brand img');await image.decode();eq(image.naturalWidth,192);eq($('.ui-about-brand h2').textContent,'练吧吃吧');
+  eq(APP_STORAGE.db,'fitdiary-lite');eq(SYNC_DEFAULTS.repo,'dietlog-lite-data');
+ });
 }}];

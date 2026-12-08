@@ -1,7 +1,7 @@
 {
-  "name": "饮食日常",
-  "short_name": "饮食日常",
-  "description": "记录三餐、训练、体重与身体变化，用月历回看每一天。",
+  "name": "练吧吃吧",
+  "short_name": "练吧吃吧",
+  "description": "记录饮食、运动与身体变化，用月历回看每一天。",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -16,19 +16,19 @@
   ],
   "icons": [
     {
-      "src": "icons/icon-192.png",
+      "src": "icons/brand-192-v1.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/icon-512.png",
+      "src": "icons/brand-512-v1.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/icon-512.png",
+      "src": "icons/brand-512-v1.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
