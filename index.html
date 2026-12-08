@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="description" content="拍照记录三餐营养，晨晚双称推导实测 TDEE 与热量缺口，追踪体脂与去脂体重。" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="饮食日常" />
 <meta name="theme-color" content="#ffffff" />
 <title>饮食日常</title>
@@ -640,7 +640,7 @@ html.gesture-active{overflow-x:hidden;overflow-x:clip}
 .lite-calendar .lite-day>span{flex-shrink:0;min-height:18px;line-height:18px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .lite-calendar .lite-day>.training{display:block;letter-spacing:0;word-spacing:0;font-weight:var(--weight-regular);text-overflow:clip}
 </style>
-<link rel="stylesheet" href="./ui-v1.css?v=1.0.3" />
+<link rel="stylesheet" href="./ui-v1.css?v=1.0.4" />
 </head>
 <body>
 <div class="shell">
@@ -1410,7 +1410,7 @@ const MEALS = {
 const KCAL_PER_KG = 7700;   // 脂肪组织能量密度
 /* 版本号：每次发版手动改这两行。桌面版 App 是网络优先加载的，
    所以这里显示的就是你实际在跑的版本；改了没变说明还是旧缓存。 */
-const APP_VER = "v1.0.3";
+const APP_VER = "v1.0.4";
 const APP_BUILD = "2026-12-08";
 const MAGIC = { tdeeWin:21, minDays:7, minKcal:600, ema:0.3 };
 

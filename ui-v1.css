@@ -54,7 +54,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--brand);outline-offs
 /* v1.0.3 / approved R02. Component-owned surfaces and custom date sheets. */
 :root,html[data-theme]{--bg:#fff;--surface:#fff;--surface-2:#fcfaf7;--surface-3:#f3efe9;--muted:#817b74;--border:#eee8e1;--line:#eee8e1;--control-bg:#fcf8f3;--period-soft:#faedf1;--page-gutter:clamp(18px,6.1vw,24px);--content-width:600px;--safe-area-left:env(safe-area-inset-left,0px);--safe-area-right:env(safe-area-inset-right,0px)}
 html,body{background:var(--bg)}.shell,.nav-in,.rd-header,.rd-content{max-width:var(--content-width)}
-.topbar{position:sticky;top:0;z-index:40;isolation:isolate;overflow:visible;min-height:calc(64px + var(--safe-area-top));padding:calc(8px + var(--safe-area-top)) max(var(--page-gutter),var(--safe-area-right)) 8px max(var(--page-gutter),var(--safe-area-left));background:#fff}
+.topbar{position:sticky;top:0;z-index:40;isolation:isolate;overflow:visible;min-height:calc(76px + var(--safe-area-top));padding:calc(16px + var(--safe-area-top)) max(var(--page-gutter),var(--safe-area-right)) 8px max(var(--page-gutter),var(--safe-area-left));background:#fff}
 .lite-eyebrow{display:block;font-size:12px;line-height:18px;font-weight:400;color:#756f67;opacity:1;filter:none;letter-spacing:.6px;white-space:nowrap}.topbar h1{line-height:27px;margin-top:3px}.topbar-actions{gap:6px;align-self:center}
 main{padding:12px max(var(--page-gutter),var(--safe-area-right)) 0 max(var(--page-gutter),var(--safe-area-left));min-width:0}
 .nav-in{padding-left:max(var(--page-gutter),var(--safe-area-left));padding-right:max(var(--page-gutter),var(--safe-area-right))}

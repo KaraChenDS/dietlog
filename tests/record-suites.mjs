@@ -3,9 +3,19 @@ export const recordSuites=[
 {group:'core',name:'records-ios-safe-area-headers',async run({page}){
  const p=await page();await p.cdp.send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
  await p.check(async()=>{
-  document.documentElement.style.setProperty('--safe-area-top','59px');
-  const header=$('.topbar'),style=getComputedStyle(header);eq(parseFloat(style.paddingTop),67);eq(style.backdropFilter,'none');
-  ok(header.querySelector('h1').getBoundingClientRect().top>=59,'home title enters status bar');
+  eq(document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]').content,'default');
+  for(const inset of [0,47,59]){
+   document.documentElement.style.setProperty('--safe-area-top',inset+'px');
+   for(const view of ['today','data','meals']){
+    switchView(view,{scrollBehavior:'instant'});const header=$('.topbar'),style=getComputedStyle(header);
+    eq(parseFloat(style.paddingTop),inset+16);eq(parseFloat(style.minHeight),inset+76);eq(style.backdropFilter,'none');
+    ok($('.lite-eyebrow').getBoundingClientRect().top>=inset+16,'brand must clear status bar and retain approved spacing');
+    window.scrollTo(0,500);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+    ok($('.lite-eyebrow').getBoundingClientRect().top>=inset+16,'sticky brand must remain below status bar while scrolling');
+    window.scrollTo(0,0);
+   }
+  }
+  document.documentElement.style.setProperty('--safe-area-top','59px');switchView('today',{scrollBehavior:'instant'});
   recOpen('weight',today());ok(parseFloat(getComputedStyle($('#recordPage .rd-header')).paddingTop)>=67);recClose();
   openMeal('dinner',today());$('#btnAddManual').click();ok(parseFloat(getComputedStyle($('#sheetFood .sheet-h')).paddingTop)>=67);
   ok(document.documentElement.scrollWidth<=innerWidth+1);closeSheets();

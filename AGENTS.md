@@ -5,3 +5,5 @@
 - Use the approved gallery as the visual and interaction source of truth. Do not substitute native controls or invent backgrounds, borders or spacing absent from the approved design.
 - Before deployment, compare production and the approved gallery with identical viewport, content and state. Check all screens, sheets, long/multiple records, empty/error states, safe areas, keyboard and footer clearance. Record discrepancies; resolve or obtain approval before publishing.
 - Preserve real data, storage, sync, calculations and migration behavior when implementing UI changes. Never publish the gallery or mock data over this product.
+
+- R03 top safe-area revision approved on 2026-12-08: "直接更新线上吧，我再复核". Scope:76px root toolbar with16px top clearance, default non-overlay iOS status bar. Device safe-area values are not hardcoded; physical iPhone verification remains required.
