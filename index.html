@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="饮食日常" />
-<meta name="theme-color" content="#ffffff" />
+<meta name="theme-color" content="#faf7f2" />
 <title>饮食日常</title>
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png" />
 <link rel="apple-touch-icon" href="icons/icon-180.png" />
@@ -640,7 +640,7 @@ html.gesture-active{overflow-x:hidden;overflow-x:clip}
 .lite-calendar .lite-day>span{flex-shrink:0;min-height:18px;line-height:18px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .lite-calendar .lite-day>.training{display:block;letter-spacing:0;word-spacing:0;font-weight:var(--weight-regular);text-overflow:clip}
 </style>
-<link rel="stylesheet" href="./ui-v1.css?v=1.0.1" />
+<link rel="stylesheet" href="./ui-v1.css?v=1.0.2" />
 </head>
 <body>
 <div class="shell">
@@ -1406,7 +1406,7 @@ const MEALS = {
 const KCAL_PER_KG = 7700;   // 脂肪组织能量密度
 /* 版本号：每次发版手动改这两行。桌面版 App 是网络优先加载的，
    所以这里显示的就是你实际在跑的版本；改了没变说明还是旧缓存。 */
-const APP_VER = "v1.0.1";
+const APP_VER = "v1.0.2";
 const APP_BUILD = "2026-12-08";
 const MAGIC = { tdeeWin:21, minDays:7, minKcal:600, ema:0.3 };
 
@@ -5637,7 +5637,7 @@ renderData=function(){
     }
     if(view==='kcal'&&(d.meals||[]).some(m=>m.items.length)){const kcal=dayKcal(d),gap=computeTargets(date).kcal-kcal;tags+=liteCalendarHeat(kcal)+'<span class="'+(gap>=0?'kcal-remaining':'kcal-over')+'">'+(gap>=0?'余 ':'超 ')+Math.round(Math.abs(gap))+'</span>';}
     h+='<button class="lite-day '+(date===today()?'today ':'')+(date===selected?'selected ':'')+(d.period?.status==='active'?'period-day ':'')+(date>today()?'future':'')+'" data-lite-date="'+date+'" aria-label="'+date+(d.period?.status==='active'?' 经期已记录':'')+(tags||d.period?.status==='active'?' 有记录':' 未记录')+(view==='exercise'&&sessions.length?' '+esc(sessions.map(x=>liteTrainingLabel(x.label)).join('、')):'')+'" aria-pressed="'+(date===selected)+'"><b>'+Number(date.slice(-2))+'</b>'+tags+'</button>';
-  }h+='</div></div>';
+  }for(let i=0,n=(7-(offset+dates.length)%7)%7;i<n;i++)h+='<div class="lite-day-empty" aria-hidden="true"></div>';h+='</div></div>';
   h+=liteDateDetail(selected,view);$('#calendarBody').innerHTML=h;
 };
 function liteTrainingRows(date,editable){

@@ -1,9 +1,9 @@
 /* 饮食记录 · 极简离线缓存：网络优先，跨域 API 不缓存 */
 const PUBLISHED = location.origin === "https://karachends.github.io" && /^\/dietlog(?:\/|$)/.test(location.pathname);
 const CACHE_PREFIX = PUBLISHED ? "dietlog-v" : "dietlog-lite-v";
-const CACHE = PUBLISHED ? "dietlog-v34" : "dietlog-lite-v19";
+const CACHE = PUBLISHED ? "dietlog-v35" : "dietlog-lite-v20";
 // Essential icons are embedded in HTML; large food atlases are cached on demand.
-const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./ui-v1.css?v=1.0.1"];
+const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./ui-v1.css?v=1.0.2"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
