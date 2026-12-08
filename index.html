@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="饮食日常" />
-<meta name="theme-color" content="#faf7f2" />
+<meta name="theme-color" content="#ffffff" />
 <title>饮食日常</title>
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png" />
 <link rel="apple-touch-icon" href="icons/icon-180.png" />
@@ -640,7 +640,7 @@ html.gesture-active{overflow-x:hidden;overflow-x:clip}
 .lite-calendar .lite-day>span{flex-shrink:0;min-height:18px;line-height:18px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .lite-calendar .lite-day>.training{display:block;letter-spacing:0;word-spacing:0;font-weight:var(--weight-regular);text-overflow:clip}
 </style>
-<link rel="stylesheet" href="./ui-v1.css?v=1.0.2" />
+<link rel="stylesheet" href="./ui-v1.css?v=1.0.3" />
 </head>
 <body>
 <div class="shell">
@@ -697,7 +697,11 @@ html.gesture-active{overflow-x:hidden;overflow-x:clip}
 </div></nav>
 
 <section id="recordPage" hidden aria-label="身体记录"></section>
-<div class="sheet-bg" id="bgDatePicker"></div><div class="sheet" id="sheetDatePicker" role="dialog" aria-modal="true" aria-labelledby="datePickerTitle"><div class="sheet-in"><header class="sheet-h"><h3 id="datePickerTitle">选择日期</h3><button class="icon-btn" data-close aria-label="关闭日期选择">关闭</button></header><div class="sheet-b"><form id="datePickerForm"><label for="datePickerValue" id="datePickerLabel">日期</label><input id="datePickerValue" type="date" aria-label="日期"><p id="datePickerError" class="rd-form-error" role="alert"></p><div class="date-picker-actions"><button class="btn" type="button" data-date-picker-current>回到今天</button><button class="btn primary" type="submit">切换</button></div></form></div></div></div>
+<div class="sheet-bg" id="bgDatePicker"></div><div class="sheet" id="sheetDatePicker" role="dialog" aria-modal="true" aria-labelledby="datePickerTitle"><div class="sheet-in"><header class="sheet-h"><h3 id="datePickerTitle">选择日期</h3><button class="icon-btn" data-close aria-label="关闭日期选择">×</button></header><div class="sheet-b"><form id="datePickerForm"><input id="datePickerValue" type="hidden"><div id="datePickerGrid"></div><p id="datePickerError" class="rd-form-error" role="alert"></p><div class="date-picker-actions"><button class="btn" type="button" data-date-picker-current>回到今天</button><button class="btn primary" type="submit">确认切换</button></div></form></div></div></div>
+<div class="sheet-bg" id="bgUiActions"></div><div class="sheet" id="sheetUiActions" role="dialog" aria-modal="true" aria-labelledby="uiActionsTitle"><div class="sheet-in"><header class="sheet-h"><h3 id="uiActionsTitle"></h3><button class="icon-btn" data-close aria-label="关闭操作">×</button></header><div class="sheet-b ui-action-list" id="uiActionsBody"></div></div></div>
+<div class="sheet-bg" id="bgUiConfirm"></div><div class="sheet" id="sheetUiConfirm" role="dialog" aria-modal="true" aria-labelledby="uiConfirmTitle"><div class="sheet-in"><header class="sheet-h"><h3 id="uiConfirmTitle">确认删除</h3><button class="icon-btn" data-close aria-label="关闭确认">×</button></header><div class="sheet-b"><div class="ui-confirm-copy"><h2 id="uiConfirmQuestion"></h2><p id="uiConfirmDescription"></p></div><div class="date-picker-actions"><button type="button" class="btn" data-ui-confirm="cancel">取消</button><button type="button" class="btn ui-danger-fill" data-ui-confirm="yes">确认删除</button></div></div></div></div>
+<div class="sheet-bg" id="bgBackupPreview"></div><div class="sheet" id="sheetBackupPreview" role="dialog" aria-modal="true" aria-labelledby="backupPreviewTitle"><div class="sheet-in"><header class="sheet-h"><h3 id="backupPreviewTitle">备份预览</h3><button class="icon-btn" data-close aria-label="关闭备份预览">×</button></header><div class="sheet-b" id="backupPreviewBody"></div></div></div>
+<div class="sheet-bg" id="bgCalendarDetail"></div><div class="sheet" id="sheetCalendarDetail" role="dialog" aria-modal="true" aria-labelledby="calendarDetailTitle"><div class="sheet-in"><header class="sheet-h"><h3 id="calendarDetailTitle"></h3><button class="icon-btn" data-close aria-label="关闭明细">×</button></header><div class="sheet-b" id="calendarDetailBody"></div></div></div>
 <div class="sheet-bg" id="bgRecord"></div><div class="sheet" id="sheetRecord"><div class="sheet-in"><header class="sheet-h"><h3 id="recordSheetTitle"></h3><button class="icon-btn" data-close aria-label="关闭录入">关闭</button></header><div class="sheet-b" id="recordSheetBody"></div></div></div>
 <div class="sheet-bg" id="bgLite"></div>
 <div class="sheet" id="sheetLite"><div class="sheet-in"><div class="sheet-h"><h3 id="liteFormTitle"></h3><button class="icon-btn" data-close aria-label="关闭">关闭</button></div><form id="liteForm"><div class="sheet-b" id="liteFormBody"></div><div class="sheet-f"><button type="button" class="btn" data-close>取消</button><button class="btn primary" type="submit">保存记录</button></div></form></div></div>
@@ -751,7 +755,7 @@ html.gesture-active{overflow-x:hidden;overflow-x:clip}
 <div class="sheet-bg" id="bgFood"></div>
 <div class="sheet" id="sheetFood">
  <div class="sheet-in">
-  <div class="sheet-h food-header"><button class="icon-btn" data-lite-food-back aria-label="返回餐食" data-ui-icon="arrow-left"></button><label class="food-meal-picker"><span id="foodMealIcon"></span><span class="sr-only">选择餐次</span><select id="liteFoodMeal" aria-label="选择餐次"><option value="breakfast">早餐</option><option value="lunch">午餐</option><option value="dinner">晚餐</option><option value="snack">加餐</option></select></label><button class="food-quick-add" id="btnCustomFood">快速添加</button></div>
+  <div class="sheet-h food-header"><button class="icon-btn" data-lite-food-back aria-label="返回餐食" data-ui-icon="arrow-left"></button><label class="food-meal-picker"><span id="foodMealIcon"></span><span class="sr-only">选择餐次</span><button type="button" class="ui-meal-select" id="uiFoodMeal" data-ui-meal-switch aria-label="选择餐次">晚餐</button><select id="liteFoodMeal" aria-label="选择餐次" hidden><option value="breakfast">早餐</option><option value="lunch">午餐</option><option value="dinner">晚餐</option><option value="snack">加餐</option></select></label><button class="food-quick-add" id="btnCustomFood">快速添加</button></div>
   <div class="sheet-b"><label class="food-search"><span aria-hidden="true">⌕</span><input id="foodQ" placeholder="搜索成品菜、零食或饮品" aria-label="搜索食物" autocomplete="off"></label><div class="lite-food-layout"><div id="foodCats" aria-label="食物分类"></div><div class="search-list" id="foodList"></div></div></div>
   <div id="foodCart" hidden></div><div class="sheet-f food-footer"><button id="foodSelection" data-lite-food-cart aria-expanded="false"></button><button class="btn primary" id="liteFoodDone">查看已选</button></div>
  </div>
@@ -1406,7 +1410,7 @@ const MEALS = {
 const KCAL_PER_KG = 7700;   // 脂肪组织能量密度
 /* 版本号：每次发版手动改这两行。桌面版 App 是网络优先加载的，
    所以这里显示的就是你实际在跑的版本；改了没变说明还是旧缓存。 */
-const APP_VER = "v1.0.2";
+const APP_VER = "v1.0.3";
 const APP_BUILD = "2026-12-08";
 const MAGIC = { tdeeWin:21, minDays:7, minKcal:600, ema:0.3 };
 
@@ -3646,7 +3650,7 @@ function renderSettings(){
     '</div>',
     false);
 
-  $('#settingsBody').innerHTML = h;
+  $('#settingsBody').innerHTML = h;uiSettingsLayout();
 }
 
 /* ============================ I. 面板与事件 ============================ */
@@ -3660,6 +3664,7 @@ function openSheet(id){
   document.body.style.overflow = "hidden";
 }
 function closeSheets(){
+  if(typeof UI_CONFIRM!=='undefined'&&UI_CONFIRM&&$('#sheetUiConfirm')?.classList.contains('on')){const current=UI_CONFIRM;UI_CONFIRM=null;current.resolve(false);}
   const datePickerOpen=$('#sheetDatePicker')?.classList.contains('on');
   SHEETS.forEach(p => { const a = $("#" + p[0]), b = $("#" + p[1]); if (a) a.classList.remove("on"); if (b) b.classList.remove("on"); });
   document.body.style.overflow = "";
@@ -5038,7 +5043,7 @@ async function delDayItem(type, idx){
   rollTDEE(); saveLocal(); renderAll();
 }
 function switchView(v,{scrollBehavior='smooth'}={}){
-  if(v==='settings'&&S.view!=='settings')S.settingsReturnView=S.view;
+  if(v==='settings'&&S.view!=='settings'){S.settingsReturnView=S.view;S.uiSettingsPage=null;}
   S.view = v;
   $$(".nav button").forEach(b => {const on=b.dataset.v===v;b.classList.toggle("on",on);b.setAttribute('aria-current',on?'page':'false');});
   $$(".view").forEach(s => s.classList.toggle("active", s.id === "view-" + v));
@@ -5402,7 +5407,7 @@ function wireEvents(){
       return;
     }
     if ((el = hit("[data-syncsetup]"))){
-      switchView("settings");
+      switchView("settings");uiOpenSettings("sync");
       setTimeout(() => { const t = $("#view-settings"); if (t) t.scrollIntoView({ block:"start", behavior:"smooth" }); }, 60);
       return;
     }
@@ -5438,8 +5443,7 @@ function wireEvents(){
     if ((el = hit("#btnExportCsv"))){ exportCsv(); return; }
     if ((el = hit("#btnImportFile"))){ $("#fileImport").click(); return; }
     if ((el = hit("#btnReset"))){
-      if (!confirm("会清空这台设备上的全部饮食、体重、体成分数据，确定？")) return;
-      if (!confirm("再确认一次：不可撤销。建议先导出 JSON 备份。")) return;
+      if (!await uiConfirm("清空全部数据？","将移除这台设备上的全部饮食、体重、体成分及照片，无法撤销。请先导出备份。")) return;
       await IDB.clear("days"); await IDB.clear("bc"); await IDB.clear("photos");
       localStorage.removeItem(LS.settings); localStorage.removeItem(LS.presets); localStorage.removeItem(LS.customFoods);
       location.reload(); return;
@@ -5564,6 +5568,7 @@ const LITE_MEAL_ICONS={breakfast:'bread',lunch:'carrot',dinner:'cooking-pot',sna
 const LITE_HEALTH_LABELS={active:'经期中',inactive:'非经期'};
 function liteMealArt(type){const positions={breakfast:'0% 0%',lunch:'100% 0%',dinner:'0% 100%',snack:'100% 100%'};return '<span class="lite-meal-art" aria-hidden="true" style="background-position:'+positions[type]+'"></span>';}
 const LITE_ICONS={"tennis-ball":"<svg class=\"ui-icon\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M60.12,60.09A95.74,95.74,0,0,1,127.83,32h0A95.94,95.94,0,0,1,32,127.75,95.64,95.64,0,0,1,60.12,60.09ZM32,127.92v-.17h0Zm124.28,28.26a95.54,95.54,0,0,0-28.11,67.65A96,96,0,0,0,224,128.08h0A95.79,95.79,0,0,0,156.28,156.18ZM128.17,224v-.17h0Z\" opacity=\"0.2\"/><path d=\"M201.57,54.46a104,104,0,1,0,0,147.08A103.4,103.4,0,0,0,201.57,54.46ZM65.75,65.77a87.63,87.63,0,0,1,53.66-25.31A87.31,87.31,0,0,1,94,94.06a87.42,87.42,0,0,1-53.62,25.35A87.58,87.58,0,0,1,65.75,65.77ZM40.33,135.48a103.29,103.29,0,0,0,65-30.11,103.24,103.24,0,0,0,30.13-65,87.78,87.78,0,0,1,80.18,80.14,104,104,0,0,0-95.16,95.1,87.78,87.78,0,0,1-80.18-80.14Zm149.92,54.75a87.69,87.69,0,0,1-53.66,25.31,88,88,0,0,1,79-78.95A87.58,87.58,0,0,1,190.25,190.23Z\"/></svg>","cooking-pot":"<svg class=\"ui-icon\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M216,80V184a24,24,0,0,1-24,24H64a24,24,0,0,1-24-24V80Z\" opacity=\"0.2\"/><path d=\"M88,48V16a8,8,0,0,1,16,0V48a8,8,0,0,1-16,0Zm40,8a8,8,0,0,0,8-8V16a8,8,0,0,0-16,0V48A8,8,0,0,0,128,56Zm32,0a8,8,0,0,0,8-8V16a8,8,0,0,0-16,0V48A8,8,0,0,0,160,56Zm92.8,46.4L224,124v60a32,32,0,0,1-32,32H64a32,32,0,0,1-32-32V124L3.2,102.4a8,8,0,0,1,9.6-12.8L32,104V80a8,8,0,0,1,8-8H216a8,8,0,0,1,8,8v24l19.2-14.4a8,8,0,0,1,9.6,12.8ZM208,88H48v96a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16Z\"/></svg>","calendar-dots":"<svg class=\"ui-icon\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M216,48V88H40V48a8,8,0,0,1,8-8H208A8,8,0,0,1,216,48Z\" opacity=\"0.2\"/><path d=\"M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-68-76a12,12,0,1,1-12-12A12,12,0,0,1,140,132Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,132ZM96,172a12,12,0,1,1-12-12A12,12,0,0,1,96,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,140,172Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,172Z\"/></svg>","carrot":"<svg class=\"ui-icon\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M183.6,151.6C144,192,43.81,223,43.81,223A8,8,0,0,1,33,212.19S64,112,104.4,72.4a56,56,0,0,1,79.2,79.2Z\" opacity=\"0.2\"/><path d=\"M232,64H203.31l26.35-26.34a8,8,0,0,0-11.32-11.32L192,52.69V24a8,8,0,0,0-16,0V56.57a64,64,0,0,0-77.2,10.12l0,0,0,0,0,0c-40.1,39.39-70.25,133.08-73.19,142.45a16,16,0,0,0,21.26,21.26c9.37-2.94,103.18-33.13,142.47-73.21A64,64,0,0,0,199.43,80H232a8,8,0,0,0,0-16Zm-54.12,82c-8.94,9.12-21.25,17.8-34.85,25.73l-25.38-25.39a8,8,0,0,0-11.32,11.32l22.09,22.09c-40.87,21.19-86.32,35.42-87,35.63A7.93,7.93,0,0,0,40,216a7.93,7.93,0,0,0,.59-1.41c.29-.93,28-89.58,64-130.67l33.77,33.77a8,8,0,0,0,11.32-11.32L116.18,72.88A48,48,0,0,1,177.88,146Z\"/></svg>","person-simple-walk":"<svg class=\"ui-icon\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M176,48a24,24,0,1,1-24-24A24,24,0,0,1,176,48Z\" opacity=\"0.2\"/><path d=\"M152,80a32,32,0,1,0-32-32A32,32,0,0,0,152,80Zm0-48a16,16,0,1,1-16,16A16,16,0,0,1,152,32Zm64,112a8,8,0,0,1-8,8c-35.31,0-52.95-17.81-67.12-32.12-2.74-2.77-5.36-5.4-8-7.84l-13.43,30.88,37.2,26.57A8,8,0,0,1,160,176v56a8,8,0,0,1-16,0V180.12l-31.07-22.2L79.34,235.19A8,8,0,0,1,72,240a7.84,7.84,0,0,1-3.19-.67,8,8,0,0,1-4.15-10.52l54.08-124.37c-9.31-1.65-20.92,1.2-34.7,8.58a163.88,163.88,0,0,0-30.57,21.77,8,8,0,0,1-10.95-11.66c2.5-2.35,61.69-57.22,98.72-25.08,3.83,3.32,7.48,7,11,10.58C166.19,122.7,179.36,136,208,136A8,8,0,0,1,216,144Z\"/></svg>","x":"<svg class=\"ui-icon\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M216,56V200a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V56A16,16,0,0,1,56,40H200A16,16,0,0,1,216,56Z\" opacity=\"0.2\"/><path d=\"M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z\"/></svg>","arrow-right":"<svg class=\"ui-icon\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"8 0 256 256\" fill=\"currentColor\"><path d=\"M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z\"/></svg>","bread":"<svg class=\"ui-icon\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M208,111v89a8,8,0,0,1-8,8H144a8,8,0,0,0,8-8V111a32,32,0,0,0-8-63h56a32,32,0,0,1,8,63Z\" opacity=\"0.2\"/><path d=\"M240,80a40,40,0,0,0-40-40H48a40,40,0,0,0-16,76.65V200a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V116.65A40.06,40.06,0,0,0,240,80ZM48,120a8,8,0,0,0,0-16,24,24,0,0,1,0-48h96a24,24,0,0,1,0,48,8,8,0,0,0,0,16v80H48Zm152-16a8,8,0,0,0,0,16v80H160V116.65A40,40,0,0,0,176,56h24a24,24,0,0,1,0,48Z\"/></svg>","scales":"<svg class=\"ui-icon\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M56,88l32,80c0,17.67-20,24-32,24s-32-6.33-32-24ZM200,56l-32,80c0,17.67,20,24,32,24s32-6.33,32-24Z\" opacity=\"0.2\"/><path d=\"M239.43,133l-32-80h0a8,8,0,0,0-9.16-4.84L136,62V40a8,8,0,0,0-16,0V65.58L54.26,80.19A8,8,0,0,0,48.57,85h0v.06L16.57,165a7.92,7.92,0,0,0-.57,3c0,23.31,24.54,32,40,32s40-8.69,40-32a7.92,7.92,0,0,0-.57-3L66.92,93.77,120,82V208H104a8,8,0,0,0,0,16h48a8,8,0,0,0,0-16H136V78.42L187,67.1,160.57,133a7.92,7.92,0,0,0-.57,3c0,23.31,24.54,32,40,32s40-8.69,40-32A7.92,7.92,0,0,0,239.43,133ZM56,184c-7.53,0-22.76-3.61-23.93-14.64L56,109.54l23.93,59.82C78.76,180.39,63.53,184,56,184Zm144-32c-7.53,0-22.76-3.61-23.93-14.64L200,77.54l23.93,59.82C222.76,148.39,207.53,152,200,152Z\"/></svg>","ruler":"<svg class=\"ui-icon\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M229.66,90.34,90.34,229.66a8,8,0,0,1-11.31,0L26.34,177a8,8,0,0,1,0-11.31L165.66,26.34a8,8,0,0,1,11.31,0L229.66,79A8,8,0,0,1,229.66,90.34Z\" opacity=\"0.2\"/><path d=\"M235.32,73.37,182.63,20.69a16,16,0,0,0-22.63,0L20.68,160a16,16,0,0,0,0,22.63l52.69,52.68a16,16,0,0,0,22.63,0L235.32,96A16,16,0,0,0,235.32,73.37ZM84.68,224,32,171.31l32-32,26.34,26.35a8,8,0,0,0,11.32-11.32L75.31,128,96,107.31l26.34,26.35a8,8,0,0,0,11.32-11.32L107.31,96,128,75.31l26.34,26.35a8,8,0,0,0,11.32-11.32L139.31,64l32-32L224,84.69Z\"/></svg>","plus":"<svg class=\"ui-icon\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M12 4v16M4 12h16\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\"/></svg>","check":"<svg class=\"ui-icon\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M232,56V200a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56Z\" opacity=\"0.2\"/><path d=\"M205.66,85.66l-96,96a8,8,0,0,1-11.32,0l-40-40a8,8,0,0,1,11.32-11.32L104,164.69l90.34-90.35a8,8,0,0,1,11.32,11.32Z\"/></svg>","person-simple-swim":"<svg class=\"ui-icon\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M132.14,108.12l57.45,57.46C147.85,178.63,119.12,134.49,80,136l38.94-38.95A96,96,0,0,1,132.14,108.12ZM176,48a24,24,0,1,0,24,24A24,24,0,0,0,176,48Z\" opacity=\"0.2\"/><path d=\"M176,104a32,32,0,1,0-32-32A32,32,0,0,0,176,104Zm0-48a16,16,0,1,1-16,16A16,16,0,0,1,176,56Zm46.16,129.24a8,8,0,0,1-1,11.26c-17.36,14.39-32.86,19.5-47,19.5-18.58,0-34.82-8.82-49.93-17-25.35-13.76-47.24-25.65-79.07.74a8,8,0,1,1-10.22-12.31c40.17-33.29,70.32-16.93,96.93-2.49,25.35,13.77,47.24,25.65,79.07-.74A8,8,0,0,1,222.16,185.24ZM34.89,147.42a8,8,0,1,0,10.22,12.31c31.83-26.38,53.72-14.5,79.07-.74,15.11,8.2,31.35,17,49.93,17,14.14,0,29.64-5.11,47-19.5a8,8,0,1,0-10.22-12.31,75.79,75.79,0,0,1-19.28,12.06l-53.84-53.82A103.34,103.34,0,0,0,64.24,72H40a8,8,0,0,0,0,16H64.24a87.66,87.66,0,0,1,41.88,10.56L76.49,128.17C63.82,129.35,50.07,134.84,34.89,147.42Zm91.57-33.67,46.13,46.12c-14-.43-26.88-7.39-40.77-14.93-10.75-5.84-22.09-12-34.42-15.05l22.26-22.26A87.14,87.14,0,0,1,126.46,113.75Z\"/></svg>","bowl-food":"<svg class=\"ui-icon\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M224,112a96,96,0,0,1-56,87.3V208a8,8,0,0,1-8,8H96a8,8,0,0,1-8-8v-8.7A96,96,0,0,1,32,112Z\" opacity=\"0.2\"/><path d=\"M224,104h-8.37a88,88,0,0,0-175.26,0H32a8,8,0,0,0-8,8,104.35,104.35,0,0,0,56,92.28V208a16,16,0,0,0,16,16h64a16,16,0,0,0,16-16v-3.72A104.35,104.35,0,0,0,232,112,8,8,0,0,0,224,104ZM173.48,56.23q2.75,2.25,5.27,4.75a87.92,87.92,0,0,0-49.15,43H100.1A72.26,72.26,0,0,1,168,56C169.83,56,171.66,56.09,173.48,56.23Zm15.91,18.2A71.45,71.45,0,0,1,199.54,104H148.12A71.84,71.84,0,0,1,189.39,74.43ZM128,40a71.87,71.87,0,0,1,19,2.57A88.36,88.36,0,0,0,83.33,104H56.46A72.08,72.08,0,0,1,128,40Zm36.66,152A8,8,0,0,0,160,199.3V208H96v-8.7A8,8,0,0,0,91.34,192a88.29,88.29,0,0,1-51-72H215.63A88.29,88.29,0,0,1,164.66,192Z\"/></svg>","gear":"<svg class=\"ui-icon\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M207.86,123.18l16.78-21a99.14,99.14,0,0,0-10.07-24.29l-26.7-3a81,81,0,0,0-6.81-6.81l-3-26.71a99.43,99.43,0,0,0-24.3-10l-21,16.77a81.59,81.59,0,0,0-9.64,0l-21-16.78A99.14,99.14,0,0,0,77.91,41.43l-3,26.7a81,81,0,0,0-6.81,6.81l-26.71,3a99.43,99.43,0,0,0-10,24.3l16.77,21a81.59,81.59,0,0,0,0,9.64l-16.78,21a99.14,99.14,0,0,0,10.07,24.29l26.7,3a81,81,0,0,0,6.81,6.81l3,26.71a99.43,99.43,0,0,0,24.3,10l21-16.77a81.59,81.59,0,0,0,9.64,0l21,16.78a99.14,99.14,0,0,0,24.29-10.07l3-26.7a81,81,0,0,0,6.81-6.81l26.71-3a99.43,99.43,0,0,0,10-24.3l-16.77-21A81.59,81.59,0,0,0,207.86,123.18ZM128,168a40,40,0,1,1,40-40A40,40,0,0,1,128,168Z\" opacity=\"0.2\"/><path d=\"M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Zm88-29.84q.06-2.16,0-4.32l14.92-18.64a8,8,0,0,0,1.48-7.06,107.6,107.6,0,0,0-10.88-26.25,8,8,0,0,0-6-3.93l-23.72-2.64q-1.48-1.56-3-3L186,40.54a8,8,0,0,0-3.94-6,107.29,107.29,0,0,0-26.25-10.86,8,8,0,0,0-7.06,1.48L130.16,40Q128,40,125.84,40L107.2,25.11a8,8,0,0,0-7.06-1.48A107.6,107.6,0,0,0,73.89,34.51a8,8,0,0,0-3.93,6L67.32,64.27q-1.56,1.49-3,3L40.54,70a8,8,0,0,0-6,3.94,107.71,107.71,0,0,0-10.87,26.25,8,8,0,0,0,1.49,7.06L40,125.84Q40,128,40,130.16L25.11,148.8a8,8,0,0,0-1.48,7.06,107.6,107.6,0,0,0,10.88,26.25,8,8,0,0,0,6,3.93l23.72,2.64q1.49,1.56,3,3L70,215.46a8,8,0,0,0,3.94,6,107.71,107.71,0,0,0,26.25,10.87,8,8,0,0,0,7.06-1.49L125.84,216q2.16.06,4.32,0l18.64,14.92a8,8,0,0,0,7.06,1.48,107.21,107.21,0,0,0,26.25-10.88,8,8,0,0,0,3.93-6l2.64-23.72q1.56-1.48,3-3L215.46,186a8,8,0,0,0,6-3.94,107.71,107.71,0,0,0,10.87-26.25,8,8,0,0,0-1.49-7.06Zm-16.1-6.5a73.93,73.93,0,0,1,0,8.68,8,8,0,0,0,1.74,5.48l14.19,17.73a91.57,91.57,0,0,1-6.23,15L187,173.11a8,8,0,0,0-5.1,2.64,74.11,74.11,0,0,1-6.14,6.14,8,8,0,0,0-2.64,5.1l-2.51,22.58a91.32,91.32,0,0,1-15,6.23l-17.74-14.19a8,8,0,0,0-5-1.75h-.48a73.93,73.93,0,0,1-8.68,0,8.06,8.06,0,0,0-5.48,1.74L100.45,215.8a91.57,91.57,0,0,1-15-6.23L82.89,187a8,8,0,0,0-2.64-5.1,74.11,74.11,0,0,1-6.14-6.14,8,8,0,0,0-5.1-2.64L46.43,170.6a91.32,91.32,0,0,1-6.23-15l14.19-17.74a8,8,0,0,0,1.74-5.48,73.93,73.93,0,0,1,0-8.68,8,8,0,0,0-1.74-5.48L40.2,100.45a91.57,91.57,0,0,1,6.23-15L69,82.89a8,8,0,0,0,5.1-2.64,74.11,74.11,0,0,1,6.14-6.14A8,8,0,0,0,82.89,69L85.4,46.43a91.32,91.32,0,0,1,15-6.23l17.74,14.19a8,8,0,0,0,5.48,1.74,73.93,73.93,0,0,1,8.68,0,8.06,8.06,0,0,0,5.48-1.74L155.55,40.2a91.57,91.57,0,0,1,15,6.23L173.11,69a8,8,0,0,0,2.64,5.1,74.11,74.11,0,0,1,6.14,6.14,8,8,0,0,0,5.1,2.64l22.58,2.51a91.32,91.32,0,0,1,6.23,15l-14.19,17.74A8,8,0,0,0,199.87,123.66Z\"/></svg>","bookmark-simple":"<svg class=\"ui-icon\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M192,48V224l-64-40L64,224V48a8,8,0,0,1,8-8H184A8,8,0,0,1,192,48Z\" opacity=\"0.2\"/><path d=\"M184,32H72A16,16,0,0,0,56,48V224a8,8,0,0,0,12.24,6.78L128,193.43l59.77,37.35A8,8,0,0,0,200,224V48A16,16,0,0,0,184,32Zm0,177.57-51.77-32.35a8,8,0,0,0-8.48,0L72,209.57V48H184Z\"/></svg>","image":"<svg class=\"ui-icon\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M224,56V178.06l-39.72-39.72a8,8,0,0,0-11.31,0L147.31,164,97.66,114.34a8,8,0,0,0-11.32,0L32,168.69V56a8,8,0,0,1,8-8H216A8,8,0,0,1,224,56Z\" opacity=\"0.2\"/><path d=\"M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V158.75l-26.07-26.06a16,16,0,0,0-22.63,0l-20,20-44-44a16,16,0,0,0-22.62,0L40,149.37V56ZM40,172l52-52,80,80H40Zm176,28H194.63l-36-36,20-20L216,181.38V200ZM144,100a12,12,0,1,1,12,12A12,12,0,0,1,144,100Z\"/></svg>","barbell":"<svg class=\"ui-icon\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M96,64V192a8,8,0,0,1-8,8H64a8,8,0,0,1-8-8V64a8,8,0,0,1,8-8H88A8,8,0,0,1,96,64Zm96-8H168a8,8,0,0,0-8,8V192a8,8,0,0,0,8,8h24a8,8,0,0,0,8-8V64A8,8,0,0,0,192,56Z\" opacity=\"0.2\"/><path d=\"M248,120h-8V88a16,16,0,0,0-16-16H208V64a16,16,0,0,0-16-16H168a16,16,0,0,0-16,16v56H104V64A16,16,0,0,0,88,48H64A16,16,0,0,0,48,64v8H32A16,16,0,0,0,16,88v32H8a8,8,0,0,0,0,16h8v32a16,16,0,0,0,16,16H48v8a16,16,0,0,0,16,16H88a16,16,0,0,0,16-16V136h48v56a16,16,0,0,0,16,16h24a16,16,0,0,0,16-16v-8h16a16,16,0,0,0,16-16V136h8a8,8,0,0,0,0-16ZM32,168V88H48v80Zm56,24H64V64H88V192Zm104,0H168V64h24V175.83c0,.06,0,.11,0,.17s0,.12,0,.17V192Zm32-24H208V88h16Z\"/></svg>","person-arms-spread":"<svg class=\"ui-icon\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M104,40a24,24,0,1,1,24,24A24,24,0,0,1,104,40ZM212,80H44c-12.87,0-16.71,17.5-5,22.9L96,128,73.13,214.93a12,12,0,0,0,21.75,10.14L128,168l33.12,57.07a12,12,0,0,0,21.75-10.14L160,128l57-25.1C228.69,97.5,224.85,80,212,80Z\" opacity=\"0.2\"/><path d=\"M160,40a32,32,0,1,0-32,32A32,32,0,0,0,160,40ZM128,56a16,16,0,1,1,16-16A16,16,0,0,1,128,56ZM231.5,87.71A19.62,19.62,0,0,0,212,72H44a20,20,0,0,0-8.38,38.16l.13.06,50.75,22.35-21,79.72A20,20,0,0,0,102,228.82l26-44.88,26,44.88a20,20,0,0,0,36.4-16.53l-21-79.72,50.75-22.35.13-.06A19.63,19.63,0,0,0,231.5,87.71Zm-17.8,7.9-56.93,25.07a8,8,0,0,0-4.51,9.36L175.13,217a7,7,0,0,0,.49,1.35,4,4,0,1,1-7.25,3.38c-.11-.22-.22-.43-.34-.63L134.92,164a8,8,0,0,0-13.84,0L88,221.06c-.12.2-.23.41-.34.63a4,4,0,1,1-7.25-3.38,7,7,0,0,0,.49-1.35L103.74,130a8,8,0,0,0-4.51-9.36L42.3,95.61A4,4,0,0,1,44,88H212a4,4,0,0,1,1.73,7.61Z\"/></svg>","camera":"<svg class=\"ui-icon\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M208,64H176L160,40H96L80,64H48A16,16,0,0,0,32,80V192a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V80A16,16,0,0,0,208,64ZM128,168a36,36,0,1,1,36-36A36,36,0,0,1,128,168Z\" opacity=\"0.2\"/><path d=\"M208,56H180.28L166.65,35.56A8,8,0,0,0,160,32H96a8,8,0,0,0-6.65,3.56L75.71,56H48A24,24,0,0,0,24,80V192a24,24,0,0,0,24,24H208a24,24,0,0,0,24-24V80A24,24,0,0,0,208,56Zm8,136a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V80a8,8,0,0,1,8-8H80a8,8,0,0,0,6.66-3.56L100.28,48h55.43l13.63,20.44A8,8,0,0,0,176,72h32a8,8,0,0,1,8,8ZM128,88a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,88Zm0,72a28,28,0,1,1,28-28A28,28,0,0,1,128,160Z\"/></svg>","racquet":"<svg class=\"ui-icon\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M213,133c-31,31.05-76.36,36.08-101.2,11.24S92,74.07,123,43s76.36-36.08,101.2-11.24S244,101.93,213,133Z\" opacity=\"0.2\"/><path d=\"M230,26.05C202-1.88,151.53,3.16,117.4,37.3c-31.79,31.79-38.33,77.77-16.51,106.49L71.33,173.35l-.68-.68a16,16,0,0,0-22.64,0L20.69,200a16,16,0,0,0,0,22.64l12.69,12.69a16,16,0,0,0,22.63,0h0L83.34,208a16,16,0,0,0,0-22.63l-.69-.69,29.56-29.56c11.29,8.58,25.24,12.79,40,12.79,22.72,0,47.25-10,66.54-29.3C252.83,104.47,257.88,54,230,26.05ZM44.7,224,32,211.31,59.33,184l6.33,6.34h0L72,196.67ZM224.23,104H200.06v-32h32A72.45,72.45,0,0,1,224.23,104ZM136,149.61A44.15,44.15,0,0,1,106.39,120H136ZM104,104a72.24,72.24,0,0,1,7.86-32H136v32Zm48-32h32v32h-32Zm77.67-16H200.06V26.28a44.23,44.23,0,0,1,29.66,29.66Zm-45.82-32h.16v32h-32V31.76A72.47,72.47,0,0,1,183.9,23.9ZM136,42.06V55.94H122.16a89.72,89.72,0,0,1,6.56-7.32A93.17,93.17,0,0,1,136,42.06Zm16,109.92V120h32v24.16A72.24,72.24,0,0,1,152.05,152Zm48-18.14V120H214a91.62,91.62,0,0,1-6.56,7.32A89.64,89.64,0,0,1,200.06,133.84Z\"/></svg>","trash":"<svg class=\"ui-icon\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M200,56V208a8,8,0,0,1-8,8H64a8,8,0,0,1-8-8V56Z\" opacity=\"0.2\"/><path d=\"M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192ZM112,104v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Z\"/></svg>","stairs":"<svg class=\"ui-icon\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M208,40V96H152v40H104v40H48V40a8,8,0,0,1,8-8H200A8,8,0,0,1,208,40Z\" opacity=\"0.2\"/><path d=\"M200,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V40A16,16,0,0,0,200,24ZM152,144h48v24H112V144Zm8-16V104h40v24Zm40-88V88H152a8,8,0,0,0-8,8v32H104a8,8,0,0,0-8,8v32H56V40Zm0,176H56V184H200v32Z\"/></svg>","sun":"<svg class=\"ui-icon\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M184,128a56,56,0,1,1-56-56A56,56,0,0,1,184,128Z\" opacity=\"0.2\"/><path d=\"M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z\"/></svg>","bicycle":"<svg class=\"ui-icon\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M248,160a40,40,0,1,1-40-40A40,40,0,0,1,248,160ZM48,120a40,40,0,1,0,40,40A40,40,0,0,0,48,120Z\" opacity=\"0.2\"/><path d=\"M208,112a47.81,47.81,0,0,0-16.93,3.09L165.93,72H192a8,8,0,0,1,8,8,8,8,0,0,0,16,0,24,24,0,0,0-24-24H152a8,8,0,0,0-6.91,12l11.65,20H99.26L82.91,60A8,8,0,0,0,76,56H48a8,8,0,0,0,0,16H71.41L85.12,95.51,69.41,117.06a48.13,48.13,0,1,0,12.92,9.44l11.59-15.9L125.09,164A8,8,0,1,0,138.91,156l-30.32-52h57.48l11.19,19.17A48,48,0,1,0,208,112ZM80,160a32,32,0,1,1-20.21-29.74l-18.25,25a8,8,0,1,0,12.92,9.42l18.25-25A31.88,31.88,0,0,1,80,160Zm128,32a32,32,0,0,1-22.51-54.72L201.09,164A8,8,0,1,0,214.91,156L199.3,129.21A32,32,0,1,1,208,192Z\"/></svg>","person-simple-run":"<svg class=\"ui-icon\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M176,56a24,24,0,1,1-24-24A24,24,0,0,1,176,56Z\" opacity=\"0.2\"/><path d=\"M152,88a32,32,0,1,0-32-32A32,32,0,0,0,152,88Zm0-48a16,16,0,1,1-16,16A16,16,0,0,1,152,40Zm67.31,100.68c-.61.28-7.49,3.28-19.67,3.28-13.85,0-34.55-3.88-60.69-20a169.31,169.31,0,0,1-15.41,32.34,104.29,104.29,0,0,1,31.31,15.81C173.92,186.65,184,207.35,184,232a8,8,0,0,1-16,0c0-41.7-34.69-56.71-54.14-61.85-.55.7-1.12,1.41-1.69,2.1-19.64,23.8-44.25,36.18-71.63,36.18A92.29,92.29,0,0,1,31.2,208,8,8,0,0,1,32.8,192c25.92,2.59,48.47-7.49,67-30,12.49-15.14,21-33.61,25.25-47C86.13,92.34,61.27,111.63,61,111.84A8,8,0,1,1,51,99.36c1.5-1.2,37.22-29,89.51,6.57,45.47,30.91,71.93,20.31,72.18,20.19a8,8,0,1,1,6.63,14.56Z\"/></svg>","fork-knife":"<svg class=\"ui-icon\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M208,40V168H152S152,64,208,40Z\" opacity=\"0.2\"/><path d=\"M72,88V40a8,8,0,0,1,16,0V88a8,8,0,0,1-16,0ZM216,40V224a8,8,0,0,1-16,0V176H152a8,8,0,0,1-8-8,268.75,268.75,0,0,1,7.22-56.88c9.78-40.49,28.32-67.63,53.63-78.47A8,8,0,0,1,216,40ZM200,53.9c-32.17,24.57-38.47,84.42-39.7,106.1H200ZM119.89,38.69a8,8,0,1,0-15.78,2.63L112,88.63a32,32,0,0,1-64,0l7.88-47.31a8,8,0,1,0-15.78-2.63l-8,48A8.17,8.17,0,0,0,32,88a48.07,48.07,0,0,0,40,47.32V224a8,8,0,0,0,16,0V135.32A48.07,48.07,0,0,0,128,88a8.17,8.17,0,0,0-.11-1.31Z\"/></svg>","arrow-left":"<svg class=\"ui-icon\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-8 0 256 256\" fill=\"currentColor\"><path d=\"M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z\"/></svg>","magnifying-glass":"<svg class=\"ui-icon\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M192,112a80,80,0,1,1-80-80A80,80,0,0,1,192,112Z\" opacity=\"0.2\"/><path d=\"M229.66,218.34,179.6,168.28a88.21,88.21,0,1,0-11.32,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z\"/></svg>","drop":"<svg class=\"ui-icon\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M208,144a80,80,0,0,1-160,0c0-72,80-128,80-128S208,72,208,144Z\" opacity=\"0.2\"/><path d=\"M174,47.75a254.19,254.19,0,0,0-41.45-38.3,8,8,0,0,0-9.18,0A254.19,254.19,0,0,0,82,47.75C54.51,79.32,40,112.6,40,144a88,88,0,0,0,176,0C216,112.6,201.49,79.32,174,47.75ZM128,216a72.08,72.08,0,0,1-72-72c0-57.23,55.47-105,72-118,16.53,13,72,60.75,72,118A72.08,72.08,0,0,1,128,216Zm55.89-62.66a57.6,57.6,0,0,1-46.56,46.55A8.75,8.75,0,0,1,136,200a8,8,0,0,1-1.32-15.89c16.57-2.79,30.63-16.85,33.44-33.45a8,8,0,0,1,15.78,2.68Z\"/></svg>","apple":"<svg class=\"ui-icon\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M208,152a80,80,0,1,1-80-80A80,80,0,0,1,208,152Z\" opacity=\"0.2\"/><path d=\"M165.87,72.58A64.06,64.06,0,0,0,200,16a8,8,0,0,0-8-8h-8a64,64,0,0,0-56,33.06A64,64,0,0,0,72,8H64a8,8,0,0,0,0,16h8a48.08,48.08,0,0,1,47.4,40.42,88,88,0,1,0,46.47,8.16ZM183.33,24a48.09,48.09,0,0,1-46.66,40A48.09,48.09,0,0,1,183.33,24ZM128,224a72,72,0,1,1,72-72A72.08,72.08,0,0,1,128,224Zm55.89-62.68a57.5,57.5,0,0,1-46.57,46.57A8.52,8.52,0,0,1,136,208a8,8,0,0,1-1.31-15.89,41.29,41.29,0,0,0,33.43-33.43,8,8,0,0,1,15.78,2.64Z\"/></svg>","heart":"<svg class=\"ui-icon\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M232,102c0,66-104,122-104,122S24,168,24,102A54,54,0,0,1,78,48c22.59,0,41.94,12.31,50,32,8.06-19.69,27.41-32,50-32A54,54,0,0,1,232,102Z\" opacity=\"0.2\"/><path d=\"M178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40ZM128,214.8C109.74,204.16,32,155.69,32,102A46.06,46.06,0,0,1,78,56c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46C224,155.61,146.24,204.15,128,214.8Z\"/></svg>","user":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" fill=\"currentColor\" viewBox=\"0 0 256 256\" class=\"ui-icon\" aria-hidden=\"true\"><path d=\"M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z\"></path></svg>","target":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" fill=\"currentColor\" viewBox=\"0 0 256 256\" class=\"ui-icon\" aria-hidden=\"true\"><path d=\"M221.87,83.16A104.1,104.1,0,1,1,195.67,49l22.67-22.68a8,8,0,0,1,11.32,11.32l-96,96a8,8,0,0,1-11.32-11.32l27.72-27.72a40,40,0,1,0,17.87,31.09,8,8,0,1,1,16-.9,56,56,0,1,1-22.38-41.65L184.3,60.39a87.88,87.88,0,1,0,23.13,29.67,8,8,0,0,1,14.44-6.9Z\"></path></svg>","cloud-arrow-up":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" fill=\"currentColor\" viewBox=\"0 0 256 256\" class=\"ui-icon\" aria-hidden=\"true\"><path d=\"M178.34,165.66,160,147.31V208a8,8,0,0,1-16,0V147.31l-18.34,18.35a8,8,0,0,1-11.32-11.32l32-32a8,8,0,0,1,11.32,0l32,32a8,8,0,0,1-11.32,11.32ZM160,40A88.08,88.08,0,0,0,81.29,88.68,64,64,0,1,0,72,216h40a8,8,0,0,0,0-16H72a48,48,0,0,1,0-96c1.1,0,2.2,0,3.29.12A88,88,0,0,0,72,128a8,8,0,0,0,16,0,72,72,0,1,1,100.8,66,8,8,0,0,0,3.2,15.34,7.9,7.9,0,0,0,3.2-.68A88,88,0,0,0,160,40Z\"></path></svg>","database":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" fill=\"currentColor\" viewBox=\"0 0 256 256\" class=\"ui-icon\" aria-hidden=\"true\"><path d=\"M128,24C74.17,24,32,48.6,32,80v96c0,31.4,42.17,56,96,56s96-24.6,96-56V80C224,48.6,181.83,24,128,24Zm80,104c0,9.62-7.88,19.43-21.61,26.92C170.93,163.35,150.19,168,128,168s-42.93-4.65-58.39-13.08C55.88,147.43,48,137.62,48,128V111.36c17.06,15,46.23,24.64,80,24.64s62.94-9.68,80-24.64ZM69.61,53.08C85.07,44.65,105.81,40,128,40s42.93,4.65,58.39,13.08C200.12,60.57,208,70.38,208,80s-7.88,19.43-21.61,26.92C170.93,115.35,150.19,120,128,120s-42.93-4.65-58.39-13.08C55.88,99.43,48,89.62,48,80S55.88,60.57,69.61,53.08ZM186.39,202.92C170.93,211.35,150.19,216,128,216s-42.93-4.65-58.39-13.08C55.88,195.43,48,185.62,48,176V159.36c17.06,15,46.23,24.64,80,24.64s62.94-9.68,80-24.64V176C208,185.62,200.12,195.43,186.39,202.92Z\"></path></svg>","info":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" fill=\"currentColor\" viewBox=\"0 0 256 256\" class=\"ui-icon\" aria-hidden=\"true\"><path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z\"></path></svg>","minus":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" fill=\"currentColor\" viewBox=\"0 0 256 256\" class=\"ui-icon\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128Z\"></path></svg>"};
+Object.assign(LITE_ICONS,{"dots-three":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" fill=\"currentColor\" viewBox=\"0 0 256 256\" class=\"ui-icon\" aria-hidden=\"true\"><path d=\"M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128Zm56-12a12,12,0,1,0,12,12A12,12,0,0,0,196,116ZM60,116a12,12,0,1,0,12,12A12,12,0,0,0,60,116Z\"></path></svg>","pencil-simple":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" fill=\"currentColor\" viewBox=\"0 0 256 256\" class=\"ui-icon\" aria-hidden=\"true\"><path d=\"M227.31,73.37,182.63,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31L227.31,96a16,16,0,0,0,0-22.63ZM92.69,208H48V163.31l88-88L180.69,120ZM192,108.68,147.31,64l24-24L216,84.68Z\"></path></svg>"});
 function liteIcon(name){return LITE_ICONS[name]||'';}
 function liteDateLabel(date,monthOnly=false){return new Intl.DateTimeFormat('zh-CN',{year:'numeric',month:'long',...(monthOnly?{}:{day:'numeric'})}).format(parseDk(monthOnly?date+'-01':date));}
 function liteDateContext(date){return new Intl.DateTimeFormat('zh-CN',{weekday:'short'}).format(parseDk(date))+' · '+(date===today()?'今天':'历史记录');}
@@ -5587,7 +5592,7 @@ function liteLatestWaist(date){
 function liteDayMacros(date){return dayMacros(S.days[date]);}
 renderTop=function(){
   $('#litePageTitle').textContent=({today:'今日',data:'监测',meals:'常吃组合',settings:'设置'})[S.view]||'饮食日常';
-  $('#topSub').innerHTML='<span class="tl">'+APP_VER+'</span>';
+  $('#topSub').innerHTML='<span class="tl">'+APP_VER+'</span>';document.body.classList.toggle('ui-settings-active',S.view==='settings');document.body.classList.toggle('ui-recipe-active',S.view==='meals'&&!!RECIPE.draft);
 };
 renderToday=function(){
   const date=S.date,d=S.days[date]||{},tg=computeTargets(date),m=dayMacros(d),left=tg.kcal-m.kcal;
@@ -5606,7 +5611,6 @@ renderToday=function(){
   h+=hc('exercise','运动',sessions.length?sessions.reduce((n,x)=>n+x.min,0):'未记录',sessions.length?'分钟':'',!!sessions.length,'data-record-kind="exercise" data-date="'+date+'"');
   h+=hc('period','周期',period?LITE_HEALTH_LABELS[period.status]:'未记录','',!!period,'data-record-kind="period" data-date="'+date+'"');
   h+=hc('waist','腰围',waist?waist.waist:'未记录',waist?'cm':'',!!waist,'data-record-kind="waist" data-date="'+date+'"')+'</div></div>';
-  if((d.meals||[]).length){h+='<section class="card ui-recorded-meals"><div class="card-h"><h2>已记录的餐食</h2></div>';for(const meal of d.meals||[]){h+='<button class="lite-meal-summary" data-add="'+meal.type+'"><div><b>'+esc(MEALS[meal.type]?.label||meal.type)+'</b><p>'+meal.items.map(i=>esc(i.name)).join('、')+'</p></div><span>'+Math.round(meal.items.reduce((a,i)=>a+i.kcal,0))+' 千卡</span></button>';}h+='</section>';}
   $('#todayBody').innerHTML=h;
 };
 function liteMonthDates(month){const first=month+'-01',end=dk(new Date(parseDk(first).getFullYear(),parseDk(first).getMonth()+1,0));return Array.from({length:daysBetween(first,end)+1},(_,i)=>addDays(first,i));}
@@ -5621,15 +5625,15 @@ renderData=function(){
   for(const [id,label]of [['exercise','运动'],['body','体重与体成分'],['kcal','热量']])h+='<button role="tab" aria-selected="'+(view===id)+'" class="'+(view===id?'on':'')+'" data-lite-view="'+id+'">'+label+'</button>';h+='</div>';
   if(view==='exercise'){
     const recorded=dates.filter(x=>liteSessions(S.days[x]).length),sessions=recorded.flatMap(x=>liteSessions(S.days[x]));
-    stats=liteMetric(recorded.length,'训练天数')+liteMetric(sessions.reduce((a,x)=>a+x.min,0),'总时长 / 分钟')+liteMetric(recorded.reduce((a,x)=>a+liteExerciseKcal(x),0),'运动消耗 / 千卡');
+    stats=liteMetric(recorded.length,'训练天数')+liteMetric(sessions.reduce((a,x)=>a+x.min,0),'总时长 · 分钟')+liteMetric(recorded.reduce((a,x)=>a+liteExerciseKcal(x),0),'运动消耗 · 千卡');
   }else if(view==='body'){
     const ws=liteMonthBodySeries(month,'weight').map(x=>x.v),fat=liteMonthBodySeries(month,'fat').at(-1);
-    stats=liteMetric(ws.length?fw(ws.at(-1)):'—','月内最新 / kg')+liteMetric(ws.length>1?(ws.at(-1)-ws[0]>0?'+':'')+r2(ws.at(-1)-ws[0]):'—','首末测量变化 / kg')+liteMetric(fat?fat.v+'%':'—','月内最新体脂率');
-  }else{const logged=dates.filter(x=>(S.days[x]?.meals||[]).some(m=>m.items.length));stats=liteMetric(logged.length,'饮食记录天数')+liteMetric(logged.length?Math.round(mean(logged.map(x=>dayKcal(S.days[x])))):'—','记录日均摄入')+liteMetric(logged.reduce((a,x)=>a+dayKcal(S.days[x]),0).toFixed(0),'累计记录 / 千卡');}
-  h+='<div class="lite-cal-card"><div class="lite-month-stats">'+stats+'</div><div class="lite-week">'+['一','二','三','四','五','六','日'].map(x=>'<span>'+x+'</span>').join('')+'</div><div class="lite-calendar">';
+    stats=liteMetric(ws.length?fw(ws.at(-1)):'—','最新体重 · kg')+liteMetric(ws.length>1?(ws.at(-1)-ws[0]>0?'+':'')+r2(ws.at(-1)-ws[0]):'—','月内变化 · kg')+liteMetric(fat?fat.v:'—','最新体脂率 · %');
+  }else{const logged=dates.filter(x=>(S.days[x]?.meals||[]).some(m=>m.items.length));stats=liteMetric(logged.length,'饮食记录天数')+liteMetric(logged.length?Math.round(mean(logged.map(x=>dayKcal(S.days[x])))):'—','记录日均摄入')+liteMetric(logged.reduce((a,x)=>a+dayKcal(S.days[x]),0).toFixed(0),'累计摄入 · 千卡');}
+  h+='<div class="lite-month-stats">'+stats+'</div><div class="lite-cal-card"><div class="lite-week">'+['一','二','三','四','五','六','日'].map(x=>'<span>'+x+'</span>').join('')+'</div><div class="lite-calendar">';
   const offset=(parseDk(dates[0]).getDay()+6)%7;for(let i=0;i<offset;i++)h+='<div></div>';
   for(const date of dates){const d=S.days[date]||{},bc=S.bcs.filter(b=>b.date===date).at(-1),sessions=liteSessions(d);let tags='';
-    if(view==='exercise'&&sessions.length){tags=liteCalendarHeat(liteExerciseKcal(date))+'<span>'+sessions.reduce((a,x)=>a+x.min,0)+' 分钟</span>'+sessions.slice(0,2).map(x=>liteCalendarTraining(x.label)).join('')+(sessions.length>2?'<span>另 '+(sessions.length-2)+' 项</span>':'');}
+    if(view==='exercise'&&sessions.length){tags=liteCalendarHeat(liteExerciseKcal(date))+'<span>'+sessions.reduce((a,x)=>a+x.min,0)+' 分钟</span>'+liteCalendarTraining(sessions[0].label)+(sessions.length>1?'<span class="calendar-more">+'+(sessions.length-1)+'项</span>':'');}
     if(view==='body'){
       const weight=d.morning?.kg??d.evening?.kg??bc?.weight;if(weight!=null)tags+='<span class="body">'+fw(weight)+' kg</span>';
       if(bc?.fat!=null)tags+='<span class="training">'+bc.fat+'% 体脂</span>';
@@ -5637,7 +5641,7 @@ renderData=function(){
     }
     if(view==='kcal'&&(d.meals||[]).some(m=>m.items.length)){const kcal=dayKcal(d),gap=computeTargets(date).kcal-kcal;tags+=liteCalendarHeat(kcal)+'<span class="'+(gap>=0?'kcal-remaining':'kcal-over')+'">'+(gap>=0?'余 ':'超 ')+Math.round(Math.abs(gap))+'</span>';}
     h+='<button class="lite-day '+(date===today()?'today ':'')+(date===selected?'selected ':'')+(d.period?.status==='active'?'period-day ':'')+(date>today()?'future':'')+'" data-lite-date="'+date+'" aria-label="'+date+(d.period?.status==='active'?' 经期已记录':'')+(tags||d.period?.status==='active'?' 有记录':' 未记录')+(view==='exercise'&&sessions.length?' '+esc(sessions.map(x=>liteTrainingLabel(x.label)).join('、')):'')+'" aria-pressed="'+(date===selected)+'"><b>'+Number(date.slice(-2))+'</b>'+tags+'</button>';
-  }for(let i=0,n=(7-(offset+dates.length)%7)%7;i<n;i++)h+='<div class="lite-day-empty" aria-hidden="true"></div>';h+='</div></div>';
+  }for(let i=0,n=(7-(offset+dates.length)%7)%7;i<n;i++)h+='<div class="lite-day-empty" aria-hidden="true"></div>';h+='</div></div><div class="calendar-legend"><span><i></i>经期</span><small>点击日期查看完整记录</small></div>';
   h+=liteDateDetail(selected,view);$('#calendarBody').innerHTML=h;
 };
 function liteTrainingRows(date,editable){
@@ -5656,15 +5660,17 @@ function liteMonthBodySeries(month,key){
 function liteMonthTrendChart(points,month,label,unit,color){
  const W=360,H=170,L=40,R=13,T=17,B=28,days=liteMonthDates(month).length,iw=W-L-R,ih=H-T-B;
  let lo=points.length?Math.min(...points.map(p=>p.v)):0,hi=points.length?Math.max(...points.map(p=>p.v)):1;
- const pad=Math.max(.5,(hi-lo)*.2);lo-=pad;hi+=pad;
- const x=date=>L+(Number(date.slice(-2))-1)/(days-1)*iw,y=value=>T+(hi-value)/(hi-lo)*ih;
+ const pad=Math.max(.3,(hi-lo)*.2);lo-=pad;hi+=pad;
+ const start=points.length>1?Number(points[0].date.slice(-2)):1,end=points.length>1?Number(points.at(-1).date.slice(-2)):days;
+ const x=date=>L+(Number(date.slice(-2))-start)/Math.max(1,end-start)*iw,y=value=>T+(hi-value)/(hi-lo)*ih;
  let content='';
- for(let i=0;i<3;i++){const yy=T+i*ih/2;content+='<line x1="'+L+'" y1="'+yy+'" x2="'+(W-R)+'" y2="'+yy+'" stroke="#eeeae4"/>';
+ for(let i=0;i<3;i++){const yy=T+i*ih/2;
   if(points.length)content+='<text x="'+(L-7)+'" y="'+(yy+4)+'" text-anchor="end" font-size="11" fill="#9a9186">'+(hi-i*(hi-lo)/2).toFixed(1)+'</text>';
  }
- for(const day of [1,8,15,22,days])content+='<text x="'+(L+(day-1)/(days-1)*iw)+'" y="'+(H-6)+'" text-anchor="middle" font-size="11" fill="#9a9186">'+day+'日</text>';
- if(points.length>1)content+='<path d="'+points.map((p,i)=>(i?'L':'M')+x(p.date).toFixed(2)+','+y(p.v).toFixed(2)).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>';
- for(const p of points)content+='<circle cx="'+x(p.date).toFixed(2)+'" cy="'+y(p.v).toFixed(2)+'" r="3.5" fill="white" stroke="'+color+'" stroke-width="2"><title>'+p.date+' '+p.v+unit+'</title></circle>';
+ const ticks=end-start<=7?Array.from({length:end-start+1},(_,i)=>start+i):[...new Set(Array.from({length:5},(_,i)=>Math.round(start+(end-start)*i/4)))];
+ for(const day of ticks)content+='<text x="'+(L+(day-start)/Math.max(1,end-start)*iw)+'" y="'+(H-6)+'" text-anchor="middle" font-size="11" fill="#9a9186">'+day+'日</text>';
+ if(points.length>1)content+='<path d="'+points.map((p,i)=>(i?'L':'M')+x(p.date).toFixed(2)+','+y(p.v).toFixed(2)).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
+ for(const p of points)content+='<circle cx="'+x(p.date).toFixed(2)+'" cy="'+y(p.v).toFixed(2)+'" r="2" fill="white" stroke="'+color+'" stroke-width="1.5"><title>'+p.date+' '+p.v+unit+'</title></circle>';
  if(!points.length)content+='<text x="'+(L+iw/2)+'" y="'+(T+ih/2)+'" text-anchor="middle" font-size="13" fill="#aaa197">暂无记录</text>';
  const description=month+' '+label+'趋势，'+(points.length?points.map(p=>p.date+' '+p.v+unit).join('；'):'暂无记录');
  return '<svg class="lite-month-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(description)+'">'+content+'</svg>';
@@ -5751,36 +5757,32 @@ function recipeAddToMeal(id){
  S.mealDraft.items.push(...recipeExpand(p));renderMealSheet();if($('#sheetFood').classList.contains('on'))renderFoodSheet();
 }
 function recipePatchTotal(){
- const el=$('#recipeTotal');if(!el)return;try{const t=recipeTotals(RECIPE.draft);el.innerHTML='<b>'+Math.round(t.kcal)+'<small> 千卡</small></b><span>蛋白质 '+(t.unknownMacros.includes('p')?'—':r1(t.p)+'g')+' · 碳水 '+(t.unknownMacros.includes('c')?'—':r1(t.c)+'g')+' · 脂肪 '+(t.unknownMacros.includes('f')?'—':r1(t.f)+'g')+'</span>';}catch{el.innerHTML='<span>请完善食材用量</span>';}
+ const el=$('#recipeTotal');if(!el)return;try{const t=recipeTotals(RECIPE.draft);el.innerHTML='<span class="ui-total-label">整份热量</span><b>'+Math.round(t.kcal)+'<small> 千卡</small></b><span>蛋白质 '+(t.unknownMacros.includes('p')?'—':r1(t.p)+'g')+' · 碳水 '+(t.unknownMacros.includes('c')?'—':r1(t.c)+'g')+' · 脂肪 '+(t.unknownMacros.includes('f')?'—':r1(t.f)+'g')+'</span>';}catch{el.innerHTML='<span>请完善食材用量</span>';}
 }
 function recipeRenderIngredients(){
  const el=$('#recipeIngredientList');if(!el)return;
  const names=[...new Set([...RECIPE_INGREDIENTS,...S.customFoods.map(f=>f.name)])].filter(name=>FOOD_IX[name]);
  const groups={staple:'staple',meat:'protein',fish:'seafood',veg:'produce',fruit:'produce',soy:'beans',nut:'seasoning',cond:'seasoning'};
  const q=normName(RECIPE.query);
- el.innerHTML=names.filter(name=>(RECIPE.group==='all'||groups[FOOD_IX[name].cat]===RECIPE.group)&&(!q||normName(name).includes(q))).map(name=>{const food=FOOD_IX[name],icon={staple:'bread',meat:'fork-knife',fish:'fork-knife',veg:'carrot',fruit:'apple',soy:'drop'}[food.cat]||'bowl-food';return '<button class="recipe-ingredient" data-recipe-add="'+esc(name)+'">'+liteFoodThumb(null,name)+'<div><b>'+esc(name)+'</b><small>'+Math.round(food.kcal)+' 千卡 / 100'+(food.u==='ml'?'ml':'g')+'</small></div><em>+</em></button>';}).join('')||'<div class="lite-empty">没有匹配的食材</div>';
+ el.innerHTML=names.filter(name=>(RECIPE.group==='all'||groups[FOOD_IX[name].cat]===RECIPE.group)&&(!q||normName(name).includes(q))).map(name=>{const food=FOOD_IX[name],index=RECIPE.draft.items.findIndex(x=>x.name===name),selected=index>=0?RECIPE.draft.items[index]:null;return '<div class="recipe-ingredient">'+liteFoodThumb(null,name)+'<div><b>'+esc(name)+'</b><small>'+Math.round(food.kcal)+'千卡 / 100'+(food.u==='ml'?'ml':'g')+'</small></div>'+(selected?'<label class="recipe-weight"><input data-recipe-grams="'+index+'" type="number" inputmode="decimal" min="1" max="2000" step="0.1" value="'+esc(selected.grams)+'" aria-label="'+esc(name)+'重量"><span>'+(food.u==='ml'?'ml':'g')+'</span><button data-recipe-remove="'+index+'" aria-label="移除'+esc(name)+'">'+liteIcon('x')+'</button></label>':'<button class="icon-btn" data-recipe-add="'+esc(name)+'" aria-label="添加'+esc(name)+'">'+liteIcon('plus')+'</button>')+'</div>';}).join('')||'<div class="lite-empty">没有匹配的食材</div>';
 }
 function recipeListHTML(){
-  let h='<div class="recipe-page-head"><span>'+activePresets().length+' 个组合</span><button class="btn primary" data-recipe-new>＋ 新建组合</button></div>';
-  if(!activePresets().length)h+='<section class="card recipe-empty">'+liteMealArt('lunch')+'<h2>暂无常吃组合</h2></section>';
-  for(const p of activePresets()){
-   let t=null;try{t=recipeTotals(p);}catch{}
-   h+='<section class="card recipe-card"><div class="recipe-card-head">'+liteFoodThumb({presetId:p.id},p.name)+'<div><h2>'+esc(p.name)+'</h2><span>'+(p.items||[]).length+' 种食材</span></div><strong>'+(t?Math.round(t.kcal):'—')+'<small> 千卡</small></strong></div><div class="recipe-composition">'+'<b class="recipe-plate-method">'+esc(RECIPE_METHODS.find(x=>x[0]===p.method)?.[1]||(new Set((p.items||[]).map(x=>x.method||'direct')).size>1?'待统一烹饪方式':RECIPE_METHODS.find(x=>x[0]===(p.items?.[0]?.method||'direct'))?.[1]||'原样 / 即食'))+' · 用油 '+r1(p.cookingVersion===2?Number(p.oilGrams||0):(p.items||[]).reduce((n,x)=>n+Number(x.oilGrams||0),0))+'g</b>'+(p.items||[]).map(row=>'<span>'+esc(row.displayName||row.name)+' '+esc(row.grams)+(row.u==='ml'?'ml':'g')+'</span>').join('')+'</div><div class="recipe-card-actions"><button class="btn sm" data-recipe-edit="'+esc(p.id)+'">编辑</button><button class="btn sm" data-recipe-delete="'+esc(p.id)+'">'+(RECIPE.deleteId===p.id?'确认删除':'删除')+'</button><button class="btn sm primary" data-recipe-log="'+esc(p.id)+'">记入一餐</button></div></section>';
-  }return h;
+ let h='<div class="recipe-page-head"><span>'+activePresets().length+'个组合</span><button class="btn ui-quiet" data-recipe-new>'+liteIcon('plus')+'新建组合</button></div>';
+ if(!activePresets().length)h+='<section class="card recipe-empty">'+liteMealArt('lunch')+'<h2>还没有常吃组合</h2><button class="btn" data-recipe-new>新建第一个组合</button></section>';
+ for(const p of activePresets()){let totals=null;try{totals=recipeTotals(p);}catch{}const method=RECIPE_METHODS.find(x=>x[0]===p.method)?.[1]||(new Set((p.items||[]).map(x=>x.method||'direct')).size>1?'待统一烹饪方式':RECIPE_METHODS.find(x=>x[0]===(p.items?.[0]?.method||'direct'))?.[1]||'原样 / 即食'),oil=p.cookingVersion===2?Number(p.oilGrams||0):(p.items||[]).reduce((n,x)=>n+Number(x.oilGrams||0),0);
+  h+='<section class="card recipe-card"><button class="icon-btn recipe-more" data-ui-recipe-more="'+esc(p.id)+'" aria-label="'+esc(p.name)+'更多操作">'+liteIcon('dots-three')+'</button><div class="recipe-card-head">'+liteFoodThumb({presetId:p.id},p.name)+'<div><h2>'+esc(p.name)+'</h2><strong>'+(totals?Math.round(totals.kcal):'—')+'<small>千卡</small></strong><p class="recipe-summary">'+(p.items||[]).map(row=>esc(row.displayName||row.name)+' '+esc(row.grams)+(row.u==='ml'?'ml':'g')).join(' · ')+'</p><small>'+esc(method)+' · 用油'+r1(oil)+'g</small></div></div><div class="recipe-card-actions"><button class="btn sm" data-recipe-edit="'+esc(p.id)+'">编辑</button><button class="btn sm primary" data-recipe-log="'+esc(p.id)+'">记入一餐</button></div></section>';
+ }return h;
 }
 renderMeals=function(){
- const draft=RECIPE.draft;
+ const draft=RECIPE.draft;document.body.classList.toggle('ui-recipe-active',S.view==='meals'&&!!draft);
  if(!draft){$('#mealsBody').innerHTML=recipeListHTML();return;}
  const selecting=RECIPE.step!=='cooking';
  let h='<div class="recipe-editor-head"><button class="icon-btn" '+(selecting?'data-recipe-cancel':'data-recipe-step="ingredients"')+' aria-label="'+(selecting?'返回组合列表':'返回选择食材')+'">'+liteIcon('arrow-left')+'</button><h2>'+(draft.id?'编辑组合':'新建组合')+'</h2></div><div class="ui-flow-steps"><button class="'+(selecting?'on':'')+'" data-recipe-step="ingredients">1　选食材</button>'+liteIcon('arrow-right')+'<button class="'+(!selecting?'on':'')+'" data-recipe-step="cooking" '+(!draft.items.length?'disabled':'')+'>2　整盘烹饪</button></div>';
- h+='<section class="recipe-selected"><h3>已选食材 <small>'+draft.items.length+'</small></h3>';
- if(!draft.items.length)h+='<div class="card lite-empty">暂无食材</div>';
- for(const [i,row]of draft.items.entries())h+='<div class="card recipe-row"><div class="recipe-row-head"><b>'+esc(row.displayName||row.name)+'</b><label class="recipe-weight"><span class="sr-only">'+esc(row.name)+'重量</span><input data-recipe-grams="'+i+'" type="number" inputmode="decimal" step="0.1" min="1" max="2000" value="'+esc(row.grams)+'" aria-label="'+esc(row.name)+'重量"><span>'+(row.u==='ml'?'ml':'g')+'</span></label><button data-recipe-remove="'+i+'" aria-label="移除'+esc(row.name)+'">'+liteIcon('x')+'</button></div></div>';
- h+='</section>';
+ if(!selecting){h+='<section class="recipe-selected"><div class="recipe-selected-head"><h3>已选食材</h3><button class="ui-text-action" data-recipe-step="ingredients">修改</button></div>'+draft.items.map(row=>'<div class="recipe-selected-line"><span>'+esc(row.displayName||row.name)+'</span><small>'+esc(row.grams)+(row.u==='ml'?'ml':'g')+'</small></div>').join('')+'</section>';}
  if(selecting){
-  h+='<section class="card recipe-library"><h3>食材库</h3><label class="recipe-search"><span class="sr-only">搜索食材</span><input id="recipeSearch" value="'+esc(RECIPE.query)+'" placeholder="搜索食材"></label><div class="recipe-groups">'+[['all','全部'],['staple','主食'],['protein','肉蛋'],['seafood','水产'],['produce','蔬果'],['beans','豆奶'],['seasoning','油脂调味']].map(([key,label])=>'<button data-recipe-group="'+key+'" class="'+(RECIPE.group===key?'on':'')+'">'+label+'</button>').join('')+'</div><div id="recipeIngredientList"></div></section><div class="ui-recipe-next"><span>已选 '+draft.items.length+' 种食材</span><button class="btn primary" data-recipe-step="cooking" '+(!draft.items.length?'disabled':'')+'>下一步'+liteIcon('arrow-right')+'</button></div>';
+  h+='<section class="card recipe-library"><label class="recipe-search"><span class="sr-only">搜索食材</span><input id="recipeSearch" value="'+esc(RECIPE.query)+'" placeholder="搜索食材"></label><div class="recipe-groups">'+[['all','全部'],['staple','主食'],['protein','肉蛋'],['seafood','水产'],['produce','蔬果'],['beans','豆奶'],['seasoning','油脂调味']].map(([key,label])=>'<button data-recipe-group="'+key+'" class="'+(RECIPE.group===key?'on':'')+'">'+label+'</button>').join('')+'</div><div id="recipeIngredientList"></div></section><div class="ui-recipe-next"><span>已选 '+draft.items.length+' 种食材</span><button class="btn primary" data-recipe-step="cooking" '+(!draft.items.length?'disabled':'')+'>下一步'+liteIcon('arrow-right')+'</button></div>';
  }else{
-  h+='<section class="card recipe-cooking"><h3>整盘烹饪</h3><div class="recipe-cooking-fields"><label>烹饪方式<select id="recipeMethod" aria-label="整盘烹饪方式"><option value="" '+(!draft.method?'selected':'')+' disabled>选择烹饪方式</option>'+RECIPE_METHODS.map(([v,n])=>'<option value="'+v+'" '+(draft.method===v?'selected':'')+'>'+n+'</option>').join('')+'</select></label><label>整盘用油（g）<input id="recipeOil" type="number" inputmode="decimal" step="0.1" min="0" max="100" value="'+esc(draft.oilGrams||0)+'" aria-label="整盘用油量"></label></div></section><section class="card recipe-name"><label>组合名称<input id="recipeName" value="'+esc(draft.name||'')+'" maxlength="40" placeholder="例如：口蘑牛肉"></label></section><section class="recipe-editor-footer"><div id="recipeTotal"></div><button class="btn primary" data-recipe-save>保存组合</button><p id="recipeError" role="alert" hidden></p></section>';
+  h+='<section class="card recipe-cooking"><div class="recipe-cooking-fields"><label>整盘烹饪方式<select id="recipeMethod" aria-label="整盘烹饪方式"><option value="" '+(!draft.method?'selected':'')+' disabled>选择烹饪方式</option>'+RECIPE_METHODS.map(([v,n])=>'<option value="'+v+'" '+(draft.method===v?'selected':'')+'>'+n+'</option>').join('')+'</select></label><label>整盘用油（g）<input id="recipeOil" type="number" inputmode="decimal" step="0.1" min="0" max="100" value="'+esc(draft.oilGrams||0)+'" aria-label="整盘用油量"></label></div></section><section class="card recipe-name"><label>组合名称<input id="recipeName" value="'+esc(draft.name||'')+'" maxlength="40" placeholder="例如：口蘑牛肉"></label></section><section class="recipe-editor-total"><div id="recipeTotal"></div></section><p id="recipeError" role="alert" hidden></p><section class="recipe-editor-footer"><button class="btn primary" data-recipe-save>保存组合</button></section>';
  }
  $('#mealsBody').innerHTML=h;if(selecting)recipeRenderIngredients();else recipePatchTotal();
 };
@@ -5840,7 +5842,7 @@ function liteRenderFoodCart(){
  if(!items.length){$('#foodCart').hidden=true;$('#foodSelection').setAttribute('aria-expanded','false');}
 }
 renderFoodSheet=function(){
- const cat=foodCat==='all'?'liked':foodCat;$('#liteFoodMeal').value=S.pendingMeal?.type||'lunch';$('#foodMealIcon').innerHTML=liteFoodMealThumb($('#liteFoodMeal').value);
+ const cat=foodCat==='all'?'liked':foodCat;$('#liteFoodMeal').value=S.pendingMeal?.type||'lunch';$('#foodMealIcon').innerHTML=liteMealArt($('#liteFoodMeal').value);$('#uiFoodMeal').innerHTML=esc(MEALS[$('#liteFoodMeal').value]?.label||'晚餐')+liteDateChevron();
  $('#foodCats').innerHTML=LITE_FOOD_GROUPS.map(([key,label])=>'<button aria-pressed="'+(cat===key)+'" class="'+(cat===key?'on':'')+'" data-cat="'+key+'">'+label+'</button>').join('');
  const list=liteFoodRows();
  $('#foodList').innerHTML=list.map(entry=>{
@@ -5900,7 +5902,7 @@ wireEvents=function(){
 
     if((el=hit('[data-lite-month]'))){liteMoveMonth(Number(el.dataset.liteMonth));return;}
     if((el=hit('[data-lite-view]'))){S.liteCalView=el.dataset.liteView;renderData();return;}
-    if((el=hit('[data-lite-date]'))){S.liteCalDate=el.dataset.liteDate;renderData();return;}
+    if((el=hit('[data-lite-date]'))){S.liteCalDate=el.dataset.liteDate;renderData();liteCalendarDetail(S.liteCalDate,S.liteCalView||'exercise');return;}
     if(hit('[data-lite-current]')){S.liteCalDate=today();S.liteMonth=today().slice(0,7);renderData();return;}
     if((el=hit('[data-lite-weight]'))){openWeight(el.dataset.slot||'morning',el.dataset.liteWeight);return;}
     if((el=hit('[data-lite-exercise]'))){liteOpenForm('exercise',el.dataset.liteExercise,el.dataset.session);return;}
@@ -5962,7 +5964,7 @@ function recValue(kind,key,date){
 function recOpen(kind,date){
  if(!['weight','waist','period','exercise'].includes(kind)||date>today())return;
  if(REC.open&&REC.kind==='exercise')REC.pendingDrafts[REC.date]=REC.pending.slice();
- REC.open=true;REC.kind=kind;REC.date=date;REC.metric=kind==='waist'?'waist':'weight';REC.slot='morning';REC.query='';REC.cat='all';REC.pending=kind==='exercise'?(REC.pendingDrafts[date]||[]).slice():[];
+ REC.open=true;REC.kind=kind;REC.exerciseScreen='picker';REC.date=date;REC.metric=kind==='waist'?'waist':'weight';REC.slot='morning';REC.query='';REC.cat='all';REC.pending=kind==='exercise'?(REC.pendingDrafts[date]||[]).slice():[];
  document.body.classList.add('rd-active');$('.shell').inert=true;$('.nav').inert=true;recRender();$('#recordPage').hidden=false;$('#recordPage').scrollTop=0;
 }
 function recClose(){if(REC.kind==='exercise')REC.pendingDrafts[REC.date]=REC.pending.slice();REC.open=false;REC.pending=[];$('#recordPage').hidden=true;document.body.classList.remove('rd-active');$('.shell').inert=false;$('.nav').inert=false;renderAll();}
@@ -5970,15 +5972,15 @@ function recChangeDate(date){if(REC.kind==='exercise')REC.pendingDrafts[REC.date
 function recWeek(){
  const start=weekStart(REC.date);return '<div class="rd-week">'+Array.from({length:7},(_,i)=>{const d=addDays(start,i);return '<button data-rec-date="'+d+'" '+(d>today()?'disabled':'')+' class="'+(d===REC.date?'on':'')+'"><span>'+['一','二','三','四','五','六','日'][i]+'</span><b>'+(d===today()?'今':Number(d.slice(-2)))+'</b></button>';}).join('')+'</div>';
 }
-function recDateHead(){return '<div class="rd-date"><label>记录日期<input type="date" id="recDate" value="'+REC.date+'" max="'+today()+'"></label></div>'+(REC.kind==='exercise'?'':recWeek());}
+function recDateHead(){return '<div class="rd-date"><button type="button" data-lite-date-picker="record" aria-label="选择记录日期">'+liteDateLabel(REC.date)+liteDateChevron()+'</button></div>';}
 function recSeries(kind,key){
  const dates=new Set([...Object.keys(S.days),...S.bcs.map(x=>x.date)]);
  return [...dates].filter(d=>d<=REC.date&&d>=addDays(REC.date,-30)).sort().map(date=>({date,v:recValue(kind,key,date)})).filter(x=>x.v!=null);
 }
 function recRender(){
  if(!REC.open)return;
- const title=({weight:'体重',waist:'身体围度',period:'生理周期',exercise:'添加运动'})[REC.kind];
- let h='<header class="rd-header"><button class="icon-btn" data-rec-back aria-label="返回今日">'+liteIcon('arrow-left')+'</button><h2>'+title+'</h2>'+(REC.kind==='period'?'<button class="icon-btn" data-rec-cycle aria-label="周期设置">'+liteIcon('gear')+'</button>':'<span class="rd-header-spacer"></span>')+'</header><div class="rd-content">'+recDateHead();
+ const title=REC.kind==='exercise'&&REC.exerciseScreen==='records'?'当日已记录运动':({weight:'体重与体成分记录',waist:'身体围度记录',period:'生理周期记录',exercise:'添加运动'})[REC.kind];
+ let h='<header class="rd-header"><button class="icon-btn" data-rec-back aria-label="'+(REC.kind==='exercise'&&REC.exerciseScreen==='records'?'返回添加运动':'返回今日')+'">'+liteIcon('arrow-left')+'</button><h2>'+title+'</h2>'+(REC.kind==='period'?'<button class="icon-btn" data-rec-cycle aria-label="周期设置">'+liteIcon('gear')+'</button>':'<span class="rd-header-spacer"></span>')+'</header><div class="rd-content">'+recDateHead();
  if(REC.kind==='weight'||REC.kind==='waist'){
   const specs=REC_METRICS[REC.kind];
   if(REC.kind==='weight')h+='<div class="rd-slot"><button data-rec-slot="morning" class="'+(REC.slot==='morning'?'on':'')+'">晨间</button><button data-rec-slot="evening" class="'+(REC.slot==='evening'?'on':'')+'">晚间</button></div>';
@@ -5988,18 +5990,20 @@ function recRender(){
   h+=pts.length>1?chartLine(pts,spec[2],'#dfa368'):'<div class="rd-empty">'+liteIcon(spec[5])+'<p>'+(pts.length===1?'已有一次测量，再记一次即可查看变化':'暂无'+spec[1]+'记录')+'</p></div>';
   h+='<button class="rd-primary" data-rec-record="'+spec[0]+'">记录'+spec[1]+'</button></section>';
  }else if(REC.kind==='exercise'){
-  h+='<label class="rd-search">'+liteIcon('magnifying-glass')+'<input id="recExerciseSearch" value="'+esc(REC.query)+'" placeholder="搜索运动名称"></label><div class="rd-exercise-browser"><aside>';
-  for(const [cat,label]of [['all','常见'],['ball','球类'],['strength','力量训练'],['functional','功能训练'],['run','跑步'],['incline','爬坡'],['swim','游泳'],['custom','自定义']])h+='<button data-rec-cat="'+cat+'" class="'+(REC.cat===cat?'on':'')+'">'+label+'</button>';
-  h+='</aside><div><div id="recExerciseList"></div></div></div>';
   const sessions=liteSessions(S.days[REC.date]);
-  if(sessions.length)h+='<section class="rd-recorded"><h3>这一天的运动</h3>'+sessions.map(x=>'<div class="rd-record-row"><div><b>'+esc(liteTrainingLabel(x.label))+'</b><small>'+x.min+' 分钟 · '+Math.round(exNetKcal(x.met,x.min))+' 千卡</small></div><button data-rec-edit-session="'+x.id+'">编辑</button><button data-rec-delete-session="'+x.id+'">删除</button></div>').join('')+'</section>';
-  h+='<div class="rd-pending">'+REC.pending.map((x,i)=>'<span>'+esc(liteTrainingLabel(x.label))+' · '+x.min+'分钟<button data-rec-remove-pending="'+i+'" aria-label="移除'+esc(liteTrainingLabel(x.label))+'">移除</button></span>').join('')+'</div>';
+  if(REC.exerciseScreen==='records')h+='<section class="rd-recorded">'+(sessions.length?sessions.map(x=>'<div class="rd-record-row"><span class="rd-sport-icon">'+liteIcon(REC_TRAINING.find(t=>liteTrainingLabel(t.label)===liteTrainingLabel(x.label))?.icon||'barbell')+'</span><div><b>'+esc(liteTrainingLabel(x.label))+'</b><small>'+x.min+'分钟 · '+Math.round(exNetKcal(x.met,x.min))+'千卡</small></div><button data-rec-edit-session="'+x.id+'">编辑</button><button data-rec-delete-session="'+x.id+'" aria-label="删除'+esc(liteTrainingLabel(x.label))+'">'+liteIcon('trash')+'</button></div>').join(''):'<div class="rd-empty"><p>当天还没有运动记录</p></div>')+'</section><button class="btn ui-detail-action" data-ui-exercise-screen="picker">添加运动</button>';
+  else{
+   h+='<button class="ui-text-action ui-exercise-record-link" data-ui-exercise-screen="records">查看当日已记录运动'+liteIcon('arrow-right')+'</button><label class="rd-search">'+liteIcon('magnifying-glass')+'<input id="recExerciseSearch" value="'+esc(REC.query)+'" placeholder="搜索运动名称"></label><div class="rd-exercise-browser"><aside>';
+   for(const [cat,label]of [['all','常见'],['ball','球类'],['strength','力量训练'],['functional','功能训练'],['run','跑步'],['incline','爬坡'],['swim','游泳'],['custom','自定义']])h+='<button data-rec-cat="'+cat+'" class="'+(REC.cat===cat?'on':'')+'">'+label+'</button>';
+   h+='</aside><div><div id="recExerciseList"></div></div></div>';
+   h+='<section class="rd-pending">'+(REC.pending.length?'<h3>待添加的运动</h3>':'')+REC.pending.map((x,i)=>'<div class="rd-record-row"><button class="ui-pending-edit" data-rec-edit-pending="'+i+'"><b>'+esc(liteTrainingLabel(x.label))+'</b><small>'+x.min+'分钟</small></button><button data-rec-remove-pending="'+i+'" aria-label="移除'+esc(liteTrainingLabel(x.label))+'">'+liteIcon('x')+'</button></div>').join('')+'</section>';
+  }
  }else{
   const p=S.days[REC.date]?.period;
-  h+='<div class="rd-period-summary"><span>'+liteIcon('drop')+'</span><h3>'+(p?LITE_HEALTH_LABELS[p.status]:'记录今天的状态')+'</h3></div><form id="recPeriodForm"><section class="rd-form-card"><h3>当天状态</h3><div class="rd-status-options">'+[['active','经期中'],['inactive','非经期'],['','未记录']].map(([v,n])=>'<label><input type="radio" name="status" value="'+v+'" '+((p?.status||'')===v?'checked':'')+'><span>'+n+'</span></label>').join('')+'</div><label class="rd-field">流量（选填）<select name="flow"><option value="">未填写</option>'+[['light','量少'],['medium','适中'],['heavy','量多']].map(([v,n])=>'<option value="'+v+'" '+(p?.flow===v?'selected':'')+'>'+n+'</option>').join('')+'</select></label><label class="rd-field">备注（选填）<textarea name="note" maxlength="200" rows="2" placeholder="记录当日感受">'+esc(p?.note||'')+'</textarea></label></section><button class="rd-primary" type="submit">保存当天状态</button></form>';
+  h+='<div class="rd-period-summary"><span class="lite-health-art ui-period-art" style="background-position:0% 100%"></span><h3>'+(p?LITE_HEALTH_LABELS[p.status]:'记录今天的状态')+'</h3></div><form id="recPeriodForm"><section class="rd-form-card"><h3>当天状态</h3><div class="rd-status-options">'+[['active','经期中'],['inactive','非经期'],['','未记录']].map(([v,n])=>'<label><input type="radio" name="status" value="'+v+'" '+((p?.status||'')===v?'checked':'')+'><span>'+n+'</span></label>').join('')+'</div><label class="rd-field">流量（选填）<select name="flow"><option value="">未填写</option>'+[['light','量少'],['medium','适中'],['heavy','量多']].map(([v,n])=>'<option value="'+v+'" '+(p?.flow===v?'selected':'')+'>'+n+'</option>').join('')+'</select></label><label class="rd-field">备注（选填）<textarea name="note" maxlength="200" rows="2" placeholder="记录当日感受">'+esc(p?.note||'')+'</textarea></label></section><button class="rd-primary" type="submit">保存当天状态</button></form>';
  }
  h+='</div>';
- if(REC.kind==='exercise')h+='<footer class="rd-footer"><span id="recSelectedCount">'+(REC.pending.length?'已选 '+REC.pending.length+' 项':'还没有添加运动')+'</span><button class="rd-primary" data-rec-save-exercises '+(!REC.pending.length?'disabled':'')+'>确定添加</button></footer>';
+ if(REC.kind==='exercise'&&REC.exerciseScreen!=='records')h+='<footer class="rd-footer"><span id="recSelectedCount">'+(REC.pending.length?'已选 '+REC.pending.length+' 项':'还没有添加运动')+'</span><button class="rd-primary" data-rec-save-exercises '+(!REC.pending.length?'disabled':'')+'>确定添加</button></footer>';
  $('#recordPage').innerHTML=h;$('#recordPage').dataset.kind=REC.kind;
  if(REC.kind==='exercise')recRenderExerciseList();
 }
@@ -6012,7 +6016,7 @@ function recMetricOpen(key){
  const spec=REC_METRICS[REC.kind].find(x=>x[0]===key);if(!spec)return;REC.metricSpec=spec;const v=recValue(REC.kind,key,REC.date);
  const baseline=v??({weight:54,fat:25,muscle:35,waist:60,thigh:50,calf:35,hip:90,chest:85,arm:25})[key],rangeLo=Math.max(spec[3],r1(baseline-5)),rangeHi=Math.min(spec[4],r1(baseline+5));
  $('#recordSheetTitle').textContent='记录'+spec[1];
- $('#recordSheetBody').innerHTML='<form id="recMetricForm"><p class="rd-caption">'+fullDate(REC.date)+(REC.kind==='weight'?' · '+(REC.slot==='morning'?'晨间':'晚间'):'')+'</p><div class="rd-large-number"><input id="recMetricValue" name="value" type="number" inputmode="decimal" step="0.1" min="'+spec[3]+'" max="'+spec[4]+'" value="'+(v??'')+'" placeholder="—" aria-label="'+spec[1]+'"><span>'+spec[2]+'</span></div><div class="rd-ruler" aria-hidden="true"><span>'+rangeLo+'</span><i></i><span>'+rangeHi+'</span></div><input id="recMetricRange" type="range" min="'+rangeLo+'" max="'+rangeHi+'" step="0.1" value="'+baseline+'" aria-label="滑动调整'+spec[1]+'"><p class="rd-form-error" role="alert" id="recMetricError"></p><button class="rd-primary" type="submit">确定</button>'+(v!=null?'<button class="rd-delete" type="button" data-rec-clear-metric>删除当天'+spec[1]+'</button>':'')+'</form>';
+ $('#recordSheetBody').innerHTML='<form id="recMetricForm"><p class="rd-caption">'+fullDate(REC.date)+(REC.kind==='weight'?' · '+(REC.slot==='morning'?'晨间':'晚间'):'')+'</p><div class="rd-large-number"><input id="recMetricValue" name="value" type="number" inputmode="decimal" step="0.1" min="'+spec[3]+'" max="'+spec[4]+'" value="'+(v??'')+'" placeholder="—" aria-label="'+spec[1]+'"><span>'+spec[2]+'</span></div><div class="rd-ruler" aria-hidden="true"><span>'+rangeLo+'</span><i></i><span>'+rangeHi+'</span></div><input id="recMetricRange" type="range" min="'+rangeLo+'" max="'+rangeHi+'" step="0.1" value="'+baseline+'" aria-label="滑动调整'+spec[1]+'"><p class="rd-form-error" role="alert" id="recMetricError"></p><button class="rd-primary" type="submit">保存记录</button>'+(v!=null?'<button class="rd-delete" type="button" data-rec-clear-metric>删除当天'+spec[1]+'</button>':'')+'</form>';
  openSheet('sheetRecord');
 }
 async function recSaveMetric(raw){
@@ -6034,9 +6038,9 @@ async function recSaveMetric(raw){
  }
  rollTDEE();saveLocal();closeSheets();renderAll();toast(v==null?'记录已删除':'记录已保存','ok');
 }
-function recExerciseOpen(index,id){
- const existing=id?liteSessions(S.days[REC.date]).find(x=>x.id===id):null;
- const choice=existing||REC_TRAINING[index]||{label:'',met:3.5};REC.exerciseDraft={...choice,id:existing?.id||null};
+function recExerciseOpen(index,id,pendingIndex){
+ const existing=Number.isInteger(pendingIndex)?REC.pending[pendingIndex]:id?liteSessions(S.days[REC.date]).find(x=>x.id===id):null;
+ const choice=existing||REC_TRAINING[index]||{label:'',met:3.5};REC.exerciseDraft={...choice,id:existing?.id||null,pendingIndex};
  const selected=existing?REC_TRAINING.find(x=>liteTrainingLabel(x.label)===liteTrainingLabel(existing.label)&&x.met===existing.met):REC_TRAINING[index]||REC_TRAINING.find(x=>x.met===choice.met);
  const options=(existing&&!selected?'<option value="legacy" selected>保留原记录强度</option>':'')+REC_TRAINING.map(x=>'<option value="'+x.id+'" '+(x===selected?'selected':'')+'>'+esc(liteTrainingLabel(x.label))+' · '+esc(x.note)+'</option>').join('');
  $('#recordSheetTitle').textContent=existing?'编辑运动':'记录运动';$('#recordSheetBody').innerHTML='<form id="recExerciseForm"><p class="rd-caption">'+fullDate(REC.date)+'</p><label class="rd-field">运动名称<input name="label" value="'+esc(choice.label?liteTrainingLabel(choice.label):'')+'" required maxlength="40" placeholder="例如：臀腿训练"></label><label class="rd-field">运动类型<select name="activity">'+options+'</select></label><div class="rd-duration"><input name="min" type="number" min="1" max="600" value="'+(choice.min||30)+'" required aria-label="时长"> <span>分钟</span></div><div class="rd-duration-picks">'+[15,30,45,60].map(n=>'<button type="button" data-rec-min="'+n+'">'+n+'分钟</button>').join('')+'</div><p id="recExerciseError" class="rd-form-error" role="alert"></p><button class="rd-primary" type="submit">'+(existing?'保存修改':'加入待添加')+'</button></form>';openSheet('sheetRecord');
@@ -6045,7 +6049,8 @@ async function recSaveExercise(form){
  const f=new FormData(form),label=String(f.get('label')||'').trim(),min=Number(f.get('min')),activity=String(f.get('activity')||''),met=activity==='legacy'&&REC.exerciseDraft.id?REC.exerciseDraft.met:REC_TRAINING.find(x=>x.id===activity)?.met;
  if(!label||!Number.isInteger(min)||min<1||min>600||!Number.isFinite(met)||met<=1)throw new Error('填写运动名称与 1–600 分钟的时长');
  const session={id:REC.exerciseDraft.id||uid(),label,min,met};
- if(REC.exerciseDraft.id){const d=getDay(REC.date,true),xs=liteSessions(d);const i=xs.findIndex(x=>x.id===session.id);if(i<0)throw new Error('该记录已不存在，请重新打开');xs[i]=session;liteSetSessions(d,xs);stamp(REC.date,'exercise');await putDay(REC.date);renderAll();}
+ if(Number.isInteger(REC.exerciseDraft.pendingIndex)){REC.pending[REC.exerciseDraft.pendingIndex]=session;}
+ else if(REC.exerciseDraft.id){const d=getDay(REC.date,true),xs=liteSessions(d);const i=xs.findIndex(x=>x.id===session.id);if(i<0)throw new Error('该记录已不存在，请重新打开');xs[i]=session;liteSetSessions(d,xs);stamp(REC.date,'exercise');await putDay(REC.date);renderAll();}
  else REC.pending.push(session);
  closeSheets();recRender();
 }
@@ -6060,11 +6065,11 @@ function recStats(dates){
  return [...map.values()].sort((a,b)=>b.min-a.min||a.label.localeCompare(b.label)).slice(0,5);
 }
 function recBars(rows){
- if(!rows.length)return '<div class="rd-empty"><p>暂无训练记录</p></div>';
- const max=Math.max(...rows.map(x=>x.min),1);return '<div class="rd-bars">'+rows.map((x,i)=>'<div class="rd-bar-row"><div class="rd-bar-track"><div class="rd-bar-fill rd-bar-color-'+i+'" style="width:'+Math.max(8,x.min/max*100)+'%">'+liteIcon(x.icon||'barbell')+'<span>×'+x.count+'</span></div></div><div class="rd-bar-value"><b>'+x.min+'分钟</b><span>'+esc(liteTrainingLabel(x.label))+'</span></div></div>').join('')+'</div>';
+ if(!rows.length)return '<div class="rd-empty"><p>本月还没有运动记录</p></div>';
+ const max=Math.max(...rows.map(x=>x.min),1);return '<div class="rd-bars">'+rows.map(x=>'<div class="rd-bar-row"><div class="rd-bar-label"><span>'+esc(liteTrainingLabel(x.label))+'</span><small>'+x.min+'分钟</small></div><div class="rd-bar-track"><div class="rd-bar-fill" style="width:'+x.min/max*100+'%"></div></div></div>').join('')+'</div>';
 }
 const recBaseRenderData=renderData;
-renderData=function(){recBaseRenderData();if((S.liteCalView||'exercise')==='exercise')$('#calendarBody').insertAdjacentHTML('beforeend','<section class="card"><div class="card-h"><h2>统计</h2></div><p class="rd-stat-scope">本月训练时长前5名</p>'+recBars(recStats(liteMonthDates(S.liteMonth||today().slice(0,7))))+'</section>');};
+renderData=function(){recBaseRenderData();if((S.liteCalView||'exercise')==='exercise')$('#calendarBody').insertAdjacentHTML('beforeend','<section class="card ui-training-stats"><div class="card-h"><h2>训练统计</h2><small>本月时长前5名</small></div>'+recBars(recStats(liteMonthDates(S.liteMonth||today().slice(0,7))))+'</section>');};
 const recipeBaseWire=wireEvents;
 wireEvents=function(){
  recipeBaseWire();
@@ -6095,11 +6100,11 @@ const recBaseWire=wireEvents;
 wireEvents=function(){
  recBaseWire();
  document.addEventListener('click',async e=>{
-  const el=e.target.closest('[data-record-kind],[data-rec-back],[data-rec-date],[data-rec-slot],[data-rec-metric],[data-rec-record],[data-rec-cat],[data-rec-pick-exercise],[data-rec-edit-session],[data-rec-delete-session],[data-rec-save-exercises],[data-rec-remove-pending],[data-rec-cycle],[data-rec-number],[data-rec-min],[data-rec-clear-metric]');if(!el)return;
+  const el=e.target.closest('[data-record-kind],[data-rec-back],[data-rec-date],[data-rec-slot],[data-rec-metric],[data-rec-record],[data-rec-cat],[data-rec-pick-exercise],[data-rec-edit-session],[data-rec-delete-session],[data-rec-save-exercises],[data-rec-remove-pending],[data-rec-edit-pending],[data-rec-cycle],[data-rec-number],[data-rec-min],[data-rec-clear-metric]');if(!el)return;
   e.preventDefault();e.stopImmediatePropagation();const a=el.dataset;
   try{
    if(a.recordKind){recOpen(a.recordKind,a.date||S.date);return;}
-   if('recBack'in a){recClose();return;}
+   if('recBack'in a){if(REC.kind==='exercise'&&REC.exerciseScreen==='records'){REC.exerciseScreen='picker';recRender();}else recClose();return;}
    if(a.recDate){recChangeDate(a.recDate);return;}
    if(a.recSlot){REC.slot=a.recSlot;recRender();return;}
    if(a.recMetric){REC.metric=a.recMetric;recRender();return;}
@@ -6107,13 +6112,14 @@ wireEvents=function(){
    if(a.recCat){REC.cat=a.recCat;recRender();return;}
    if(a.recPickExercise!=null){recExerciseOpen(a.recPickExercise);return;}
    if(a.recEditSession){recExerciseOpen(null,a.recEditSession);return;}
-   if(a.recDeleteSession){if(!liteConfirmDelete(REC.date+a.recDeleteSession))return;const d=getDay(REC.date,true);liteSetSessions(d,liteSessions(d).filter(x=>x.id!==a.recDeleteSession));stamp(REC.date,'exercise');await putDay(REC.date);renderAll();return;}
+   if(a.recDeleteSession){if(!await uiConfirm('删除这条运动记录？','删除后无法撤销，请确认要移除这条记录。'))return;const d=getDay(REC.date,true);liteSetSessions(d,liteSessions(d).filter(x=>x.id!==a.recDeleteSession));stamp(REC.date,'exercise');await putDay(REC.date);renderAll();return;}
    if('recSaveExercises'in a){el.disabled=true;await recCommitExercises();return;}
+   if(a.recEditPending!=null){recExerciseOpen(null,null,Number(a.recEditPending));return;}
    if(a.recRemovePending!=null){REC.pending.splice(Number(a.recRemovePending),1);recRender();return;}
    if('recCycle'in a){recCycleOpen();return;}
    if(a.recNumber){const f=$('#recCycleForm'),input=f.elements[a.recNumber];input.value=clamp(Number(input.value)+Number(a.step),Number(input.min),Number(input.max));recUpdatePicker(input);return;}
    if(a.recMin){$('#recExerciseForm').elements.min.value=a.recMin;return;}
-   if('recClearMetric'in a){if(!liteConfirmDelete(REC.date+REC.metricSpec[0]))return;await recSaveMetric(null);return;}
+   if('recClearMetric'in a){if(!await uiConfirm('删除当天'+REC.metricSpec[1]+'记录？','仅删除当天当前指标，其他身体记录保留。'))return;await recSaveMetric(null);return;}
   }catch(error){toast(error.message,'err');}
  },true);
  document.addEventListener('change',e=>{if(e.target.id==='recDate'){const d=e.target.value;if(/^\d{4}-\d{2}-\d{2}$/.test(d)&&d<=today())recChangeDate(d);}});
@@ -6147,29 +6153,98 @@ function recUpdatePicker(input){const box=input.closest('.rd-number-picker');if(
 /* Date shortcuts share the same picker and preserve the selected monitoring view. */
 function liteDateChevron(){return '<svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';}
 SHEETS.push(['sheetDatePicker','bgDatePicker']);
+let UI_CONFIRM=null;
+SHEETS.push(['sheetUiConfirm','bgUiConfirm']);
+function uiConfirm(question,description){const restore=$('.sheet.on')?.id;$('#uiConfirmQuestion').textContent=question;$('#uiConfirmDescription').textContent=description;openSheet('sheetUiConfirm');return new Promise(resolve=>{UI_CONFIRM={resolve,restore};$('#sheetUiConfirm [data-ui-confirm="cancel"]').focus({preventScroll:true});});}
+function uiResolveConfirm(yes){const current=UI_CONFIRM;if(!current)return;UI_CONFIRM=null;closeSheets();if(!yes&&current.restore)openSheet(current.restore);current.resolve(yes);}
+let UI_RECIPE_ID=null;
+SHEETS.push(['sheetUiActions','bgUiActions']);
+function uiActionSheet(title,body,kind){$('#uiActionsTitle').textContent=title;$('#uiActionsBody').innerHTML=body;$('#sheetUiActions').dataset.kind=kind;openSheet('sheetUiActions');}
+const UI_SETTING_TITLES={profile:'个人参数',macro:'营养目标与运动补回',ai:'拍照识别设置',sync:'云端同步',data:'数据与备份',about:'关于'};
+function uiSettingsLayout(){
+ const root=$('#settingsBody');if(!root)return;const page=S.uiSettingsPage||'',groups=[...root.querySelectorAll('[data-fold]')];
+ for(const group of groups){group.hidden=group.dataset.fold!==page;group.open=group.dataset.fold===page;group.classList.toggle('ui-settings-pane',group.dataset.fold===page);}
+ const overview=root.querySelector('.ui-settings-overview');if(overview)overview.hidden=!!page;
+ root.insertAdjacentHTML('afterbegin','<header class="ui-child-header"><button class="icon-btn" data-settings-back aria-label="返回">'+liteIcon('arrow-left')+'</button><h1>'+esc(UI_SETTING_TITLES[page]||'设置')+'</h1><span></span></header>');
+ const menu=document.createElement('div');menu.className='ui-settings-menu';menu.hidden=!!page;
+ for(const keys of [['profile','macro'],['ai','sync','data'],['about']]){const box=document.createElement('div');box.className='ui-settings-group';box.innerHTML=keys.map(key=>'<button data-settings-page="'+key+'">'+liteIcon(({profile:'user',macro:'target',ai:'camera',sync:'cloud-arrow-up',data:'database',about:'info'})[key])+'<span>'+UI_SETTING_TITLES[key]+'</span>'+(key==='about'?'<small>'+APP_VER+'</small>':'')+liteIcon('arrow-right')+'</button>').join('');menu.append(box);}root.append(menu);
+ const macro=root.querySelector('[data-fold="macro"] .fold-b'),advanced=macro?.querySelector('.subadv'),mode=macro?.querySelector('[data-set="exerciseMode"]');
+ if(mode&&advanced){const field=document.createElement('label');field.className='ui-settings-field';field.append('运动补回方式',mode);macro.insertBefore(field,advanced);const ratio=advanced.querySelector('[data-set="exercisePct"]');if(ratio)macro.insertBefore(ratio.parentElement,advanced);advanced.querySelector('.sec-title')?.remove();}
+ const sync=root.querySelector('[data-fold="sync"] .fold-b');if(sync){sync.insertAdjacentHTML('afterbegin','<div class="ui-sync-status">'+liteIcon('cloud-arrow-up')+'<h2>'+(SY.busy?'正在同步':syncReady()?'已连接':'尚未连接云端')+'</h2><small>'+(SY.lastErr?'同步失败，本地记录仍保留':SY.lastOk?'刚刚同步 · '+Object.keys(S.days).length+'天记录':'')+'</small></div>'+[['owner','GitHub账号'],['repo','数据仓库'],['path','数据文件路径']].map(([key,label])=>'<label class="ui-settings-field">'+label+'<input data-set="sync.'+key+'" value="'+esc(syncCfg()[key])+'"></label>').join(''));}
+ if(page&&['profile','macro','ai'].includes(page))root.insertAdjacentHTML('beforeend','<footer class="ui-settings-footer"><button class="btn primary" data-settings-save>保存</button></footer>');
+ root.querySelectorAll('input,select,textarea').forEach((field,i)=>{if(!field.id)field.id='ui-setting-'+i;const label=field.previousElementSibling;if(label?.matches('label'))label.htmlFor=field.id;});
+ root.querySelectorAll('button').forEach(b=>{for(const n of [...b.childNodes])if(n.nodeType===Node.TEXT_NODE)n.textContent=n.textContent.replace(/^[\s📥🧹📂🔄🩺🔗📖🔑]+/u,'');});
+ document.body.classList.toggle('ui-settings-active',S.view==='settings');
+}
+function uiOpenSettings(page){S.uiSettingsPage=page||null;renderSettings();window.scrollTo({top:0,behavior:'auto'});}
+function uiBackupPreview(file){
+ if(!file)return;file.text().then(text=>{let j;try{j=JSON.parse(text);}catch{throw new Error('无法读取JSON备份');}if(!j||(!Array.isArray(j.days)&&!Array.isArray(j.bcs)))throw new Error('这个文件不像本App的备份');for(const k of ['days','bcs','presets','customFoods'])if(j[k]!=null&&!Array.isArray(j[k]))throw new Error('备份格式错误：'+k);const dates=[...(j.days||[]),...(j.bcs||[])].map(x=>x?.date).sort();if(dates.some(x=>!/^\d{4}-\d{2}-\d{2}$/.test(x||'')))throw new Error('备份含无效日期');UI_BACKUP_FILE=file;$('#backupPreviewBody').innerHTML='<p class="ui-detail-date">先检查文件内容，再确认合并到现有记录。</p><div class="ui-detail-row"><span>文件</span><small>'+esc(file.name||'备份.json')+'</small></div><div class="ui-detail-row"><span>日期范围</span><small>'+(dates.length?esc(dates[0]+'–'+dates.at(-1)):'无日期记录')+'</small></div><div class="ui-detail-row"><span>记录</span><small>'+(j.days||[]).length+'天 · '+(j.bcs||[]).length+'次体成分</small></div><p class="ui-detail-date">同日记录合并，不清空已有历史。</p><button class="btn primary ui-detail-action" data-backup-commit>确认导入</button>';openSheet('sheetBackupPreview');}).catch(e=>toast('导入失败：'+e.message,'err'));
+}
+let UI_BACKUP_FILE=null;
+SHEETS.push(['sheetBackupPreview','bgBackupPreview']);
+function uiWireApprovedPages(){
+ document.addEventListener('pointerdown',e=>{if(e.target.closest('[data-settings-save]'))e.preventDefault();},true);
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-ui-exercise-screen]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();REC.exerciseScreen=b.dataset.uiExerciseScreen;recRender();$('#recordPage').scrollTop=0;},true);
+ document.addEventListener('click',async e=>{
+  if(e.target.closest('#sheetUiConfirm [data-close],#bgUiConfirm')){e.preventDefault();e.stopImmediatePropagation();uiResolveConfirm(false);return;}
+  if(e.target.closest('#sheetUiActions [data-close]')&&$('#sheetUiActions').dataset.kind==='meal'){e.preventDefault();e.stopImmediatePropagation();renderFoodSheet();openSheet('sheetFood');return;}
+  const yes=e.target.closest('[data-ui-confirm]');if(yes){e.preventDefault();e.stopImmediatePropagation();uiResolveConfirm(yes.dataset.uiConfirm==='yes');return;}
+  let b=e.target.closest('[data-ui-recipe-more]');if(b){e.preventDefault();e.stopImmediatePropagation();UI_RECIPE_ID=b.dataset.uiRecipeMore;uiActionSheet('组合操作','<button data-ui-recipe-edit>'+liteIcon('pencil-simple')+'编辑组合</button><button class="ui-danger-text" data-ui-recipe-delete>'+liteIcon('trash')+'删除组合</button><button class="btn" data-close>取消</button>','recipe');return;}
+  if(e.target.closest('[data-ui-recipe-edit]')){e.preventDefault();e.stopImmediatePropagation();closeSheets();recipeOpen(UI_RECIPE_ID);return;}
+  if(e.target.closest('[data-ui-recipe-delete]')){e.preventDefault();e.stopImmediatePropagation();const id=UI_RECIPE_ID;if(await uiConfirm('删除这个组合？','删除后，组合将不再出现在“我的喜好”中。')){recipeDelete(id);toast('组合已删除','ok');}return;}
+  if(e.target.closest('[data-ui-meal-switch]')){e.preventDefault();e.stopImmediatePropagation();uiActionSheet('选择餐次',Object.entries(MEALS).map(([id,x])=>'<button data-ui-meal="'+id+'">'+esc(x.label)+(S.pendingMeal?.type===id?liteIcon('check'):'')+'</button>').join(''),'meal');return;}
+  if((b=e.target.closest('[data-ui-meal]'))){e.preventDefault();e.stopImmediatePropagation();liteChangeFoodMeal(b.dataset.uiMeal);renderFoodSheet();openSheet('sheetFood');return;}
+ },true);
+ document.addEventListener('click',e=>{const page=e.target.closest('[data-settings-page]'),back=e.target.closest('[data-settings-back]'),save=e.target.closest('[data-settings-save]');if(page||back||save){e.preventDefault();e.stopImmediatePropagation();if(page)uiOpenSettings(page.dataset.settingsPage);else if(save){document.activeElement?.blur();saveLocal();toast('设置已保存','ok');uiOpenSettings(null);}else if(S.uiSettingsPage)uiOpenSettings(null);else switchView(S.settingsReturnView||'today');}},true);
+ document.addEventListener('change',e=>{if(e.target.id!=='fileImport')return;const file=e.target.files?.[0];e.target.value='';e.stopImmediatePropagation();uiBackupPreview(file);},true);
+ document.addEventListener('click',async e=>{const b=e.target.closest('[data-backup-commit]');if(!b||!UI_BACKUP_FILE)return;b.disabled=true;const result=await importFile(UI_BACKUP_FILE);b.disabled=false;if(result.ok){UI_BACKUP_FILE=null;closeSheets();}},{capture:true});
+}
+let LITE_PICKER={year:2026,month:12,day:1};
+function litePickerValue(){return String(LITE_PICKER.year).padStart(4,'0')+'-'+String(LITE_PICKER.month).padStart(2,'0')+($('#sheetDatePicker').dataset.kind==='month'?'':'-'+String(LITE_PICKER.day).padStart(2,'0'));}
+function liteRenderDatePicker(){
+ const month=$('#sheetDatePicker').dataset.kind==='month',p=LITE_PICKER,days=new Date(p.year,p.month,0).getDate();p.day=Math.min(p.day,days);
+ $('#datePickerValue').value=litePickerValue();
+ let h='<div class="date-panel-head"><button class="icon-btn" type="button" data-picker-step="-1" aria-label="'+(month?'前一年':'上一月')+'" '+(p.year===1900&&(month||p.month===1)?'disabled':'')+'>'+liteIcon('arrow-left')+'</button><strong>'+p.year+'年'+(month?'':p.month+'月')+'</strong><button class="icon-btn" type="button" data-picker-step="1" aria-label="'+(month?'后一年':'下一月')+'" '+(p.year===2100&&(month||p.month===12)?'disabled':'')+'>'+liteIcon('arrow-right')+'</button></div>';
+ if(month){h+='<div class="month-picker" aria-label="月份">';for(let m=1;m<=12;m++)h+='<button type="button" data-picker-month="'+m+'" aria-pressed="'+(p.month===m)+'" class="'+(p.month===m?'selected':'')+'">'+m+'月'+(p.year===Number(today().slice(0,4))&&m===Number(today().slice(5,7))?'<i aria-label="本月"></i>':'')+'</button>';h+='</div>';}
+ else{h+='<div class="picker-week">'+['一','二','三','四','五','六','日'].map(x=>'<span>'+x+'</span>').join('')+'</div><div class="day-picker">';const offset=(new Date(p.year,p.month-1,1).getDay()+6)%7;for(let i=0;i<offset;i++)h+='<span></span>';for(let d=1;d<=days;d++){const date=String(p.year)+'-'+String(p.month).padStart(2,'0')+'-'+String(d).padStart(2,'0');h+='<button type="button" data-picker-day="'+d+'" '+(date>today()?'disabled':'')+' aria-pressed="'+(p.day===d)+'" class="'+(p.day===d?'selected':'')+'">'+d+'</button>';}h+='</div>';}
+ h+='<p class="date-selection" aria-live="polite">已选 '+p.year+'年'+p.month+'月'+(month?'':p.day+'日')+'</p>';$('#datePickerGrid').innerHTML=h;$('#datePickerForm [type=submit]').disabled=!month&&litePickerValue()>today();
+}
 function liteOpenDatePicker(kind){
- const month=kind==='month',input=$('#datePickerValue');$('#sheetDatePicker').dataset.kind=kind;
- $('#datePickerTitle').textContent=month?'选择月份':'选择日期';$('#datePickerLabel').textContent=month?'月份':'日期';
- input.type=month?'month':'date';input.setAttribute('aria-label',month?'月份':'日期');input.min=month?'1900-01':'1900-01-01';input.max=month?'2100-12':today();input.value=month?(S.liteMonth||today().slice(0,7)):S.date;
- $('#sheetDatePicker [data-date-picker-current]').textContent=month?'回到本月':'回到今天';$('#datePickerError').textContent='';
- openSheet('sheetDatePicker');input.focus({preventScroll:true});
+ const month=kind==='month',value=month?(S.liteMonth||today().slice(0,7)):kind==='record'?REC.date:S.date;
+ $('#sheetDatePicker').dataset.kind=kind;LITE_PICKER={year:Number(value.slice(0,4)),month:Number(value.slice(5,7)),day:month?1:Number(value.slice(8,10))};
+ $('#datePickerTitle').textContent=month?'选择月份':'选择日期';$('#sheetDatePicker [data-date-picker-current]').textContent=month?'回到本月':'回到今天';$('#datePickerError').textContent='';liteRenderDatePicker();openSheet('sheetDatePicker');$('#sheetDatePicker [data-close]').focus({preventScroll:true});
 }
 function liteApplyDatePicker(value){
- const month=$('#sheetDatePicker').dataset.kind==='month';
+ const kind=$('#sheetDatePicker').dataset.kind,month=kind==='month';
  const valid=month?/^(19|20|21)\d{2}-(0[1-9]|1[0-2])$/.test(value)&&value<='2100-12':/^\d{4}-\d{2}-\d{2}$/.test(value)&&value>='1900-01-01'&&value<=today()&&dk(parseDk(value))===value;
  if(!valid){$('#datePickerError').textContent=month?'请选择有效月份':'请选择今天或之前的日期';return false;}
  closeSheets();
  if(month){S.liteMonth=value;S.liteCalDate=value===today().slice(0,7)?today():value+'-01';renderData();}
- else{S.date=value;renderAll();}
- $('#view-'+S.view+' [data-lite-date-picker]')?.focus({preventScroll:true});return true;
+ else if(kind==='record')recChangeDate(value);else{S.date=value;renderAll();}
+ (kind==='record'?$('#recordPage [data-lite-date-picker]'):$('#view-'+S.view+' [data-lite-date-picker]'))?.focus({preventScroll:true});return true;
 }
 let liteDatePickerBound=false;
 function wireLiteDatePicker(){
  if(liteDatePickerBound)return;liteDatePickerBound=true;
- document.addEventListener('click',e=>{const button=e.target.closest('[data-lite-date-picker]');if(button){liteOpenDatePicker(button.dataset.liteDatePicker);return;}if(e.target.closest('[data-date-picker-current]'))liteApplyDatePicker($('#sheetDatePicker').dataset.kind==='month'?today().slice(0,7):today());});
- document.addEventListener('change',e=>{if(e.target.id==='datePickerValue'&&e.target.value)liteApplyDatePicker(e.target.value);});
+ document.addEventListener('click',e=>{
+  let b=e.target.closest('[data-lite-date-picker]');if(b){liteOpenDatePicker(b.dataset.liteDatePicker);return;}
+  if(e.target.closest('[data-date-picker-current]')){liteApplyDatePicker($('#sheetDatePicker').dataset.kind==='month'?today().slice(0,7):today());return;}
+  if((b=e.target.closest('[data-picker-step]'))){const step=Number(b.dataset.pickerStep);if($('#sheetDatePicker').dataset.kind==='month')LITE_PICKER.year+=step;else{const d=new Date(LITE_PICKER.year,LITE_PICKER.month-1+step,1);LITE_PICKER.year=d.getFullYear();LITE_PICKER.month=d.getMonth()+1;LITE_PICKER.day=1;}liteRenderDatePicker();}
+  if((b=e.target.closest('[data-picker-month]'))){LITE_PICKER.month=Number(b.dataset.pickerMonth);liteRenderDatePicker();}
+  if((b=e.target.closest('[data-picker-day]'))){LITE_PICKER.day=Number(b.dataset.pickerDay);liteRenderDatePicker();}
+  if((b=e.target.closest('[data-calendar-record]'))){const kind=b.dataset.calendarRecord,date=b.dataset.date;closeSheets();if(kind==='meal')openMeal('lunch',date);else recOpen(kind,date);}
+ });
  document.addEventListener('submit',e=>{if(e.target.id==='datePickerForm'){e.preventDefault();liteApplyDatePicker($('#datePickerValue').value);}});
- document.addEventListener('keydown',e=>{if(e.key!=='Tab'||!$('#sheetDatePicker').classList.contains('on'))return;const controls=[...$('#sheetDatePicker').querySelectorAll('button,input')].filter(el=>!el.disabled),first=controls[0],last=controls.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}});
+ document.addEventListener('keydown',e=>{if(e.key!=='Tab'||!$('#sheetDatePicker').classList.contains('on'))return;const controls=[...$('#sheetDatePicker').querySelectorAll('button')].filter(el=>!el.disabled),first=controls[0],last=controls.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}});
+}
+SHEETS.push(['sheetCalendarDetail','bgCalendarDetail']);
+function liteCalendarDetail(date,view){
+ const day=S.days[date]||{},sessions=liteSessions(day),info=({exercise:['当日运动','exercise','运动'],body:['当日身体记录','weight','身体数据'],kcal:['当日饮食','meal','餐食']})[view];
+ $('#calendarDetailTitle').textContent=info[0];let h='<p class="ui-detail-date">'+esc(liteDateLabel(date))+'</p>';
+ if(view==='exercise'){h+=sessions.length?sessions.map(x=>'<div class="ui-calendar-record">'+liteIcon('barbell')+'<div><h3>'+esc(liteTrainingLabel(x.label))+'</h3><small>'+x.min+'分钟</small></div><span>'+Math.round(exNetKcal(x.met,x.min))+'<small>千卡</small></span></div>').join('')+'<div class="ui-detail-total"><span>当日合计</span><strong>'+liteExerciseKcal(date)+'千卡</strong></div>':'<div class="rd-empty"><p>当天没有运动记录</p></div>';}
+ else if(view==='body'){for(const [key,label,unit]of [['weight','体重','kg'],['fat','体脂率','%'],['muscle','肌肉量','kg'],['waist','腰围','cm']]){const v=liteMonthBodySeries(date.slice(0,7),key).find(x=>x.date===date)?.v;h+='<div class="ui-detail-row"><span>'+label+'</span><span>'+(v!=null?v+' '+unit:'未记录')+'</span></div>';}}
+ else{const meals=day.meals||[];h+=meals.some(m=>m.items.length)?'<div class="ui-detail-total"><span>当日摄入</span><strong>'+Math.round(dayKcal(day))+'千卡</strong></div>'+meals.map(m=>'<div class="ui-detail-row"><span>'+esc(MEALS[m.type]?.label||m.type)+'</span><small>'+Math.round(m.items.reduce((n,x)=>n+x.kcal,0))+'千卡</small></div>').join(''):'<div class="rd-empty"><p>当天没有饮食记录</p></div>';}
+ h+='<button type="button" class="btn ui-detail-action" data-calendar-record="'+info[1]+'" data-date="'+date+'" '+(date>today()?'disabled':'')+'>记录'+info[2]+'</button>';$('#calendarDetailBody').innerHTML=h;openSheet('sheetCalendarDetail');$('#sheetCalendarDetail [data-close]').focus({preventScroll:true});
 }
 
 /* Touch navigation: internal back takes precedence over root module paging. */
@@ -6178,11 +6253,15 @@ function liteBackDestination(){
  const sheet=$('.sheet.on');
  if(sheet)return {key:'sheet:'+sheet.id,surface:sheet,arrival:sheet.id==='sheetFood'?$('#sheetMeal'):sheet.id==='sheetCustom'&&S.mealDraft?$('#sheetFood'):null,run(){
   if(sheet.id==='sheetFood'){renderMealSheet();openSheet('sheetMeal');}
+  else if(sheet.id==='sheetUiConfirm'){uiResolveConfirm(false);}
+  else if(sheet.id==='sheetUiActions'&&sheet.dataset.kind==='meal'){renderFoodSheet();openSheet('sheetFood');}
   else if(sheet.id==='sheetCustom'&&S.mealDraft){renderFoodSheet();openSheet('sheetFood');}
   else closeSheets();
  }};
+ if(REC.open&&REC.kind==='exercise'&&REC.exerciseScreen==='records')return {key:'exercise-records:'+REC.date,surface:$('#recordPage'),run(){REC.exerciseScreen='picker';recRender();}};
  if(REC.open)return {key:'record:'+REC.kind+':'+REC.date,surface:$('#recordPage'),run:recClose};
  if(S.view==='meals'&&RECIPE.draft)return {key:'recipe',next:'meals',direction:1,previewHTML:recipeListHTML,surface:$('.shell'),run(){if(RECIPE.step==='cooking')RECIPE.step='ingredients';else RECIPE.draft=null;renderMeals();}};
+ if(S.view==='settings'&&S.uiSettingsPage)return {key:'settings:'+S.uiSettingsPage,surface:$('.shell'),run(){S.uiSettingsPage=null;renderSettings();window.scrollTo({top:0,behavior:'auto'});}};
  if(S.view==='settings')return {key:'settings',next:S.settingsReturnView||'today',direction:1,surface:$('.shell'),run(){switchView(S.settingsReturnView||'today',{scrollBehavior:'auto'});}};
  return null;
 }
@@ -6216,7 +6295,7 @@ function wireLiteGestures(){
   const source=$('#view-'+g.context.next);if(!source)return;
   const preview=document.createElement('div');preview.className='gesture-preview';preview.inert=true;preview.setAttribute('aria-hidden','true');preview.style.background=getComputedStyle(document.body).backgroundColor;
   const shell=document.createElement('div');shell.className='gesture-preview-shell';shell.style.maxWidth=getComputedStyle(g.context.surface).maxWidth;
-  const header=$('.topbar').cloneNode(true);header.querySelector('h1').textContent={today:'今日行动',data:'健身日历',meals:'常吃组合'}[g.context.next];
+  const header=$('.topbar').cloneNode(true);header.querySelector('h1').textContent={today:'今日',data:'监测',meals:'常吃组合'}[g.context.next];
   const main=document.createElement('main'),view=source.cloneNode(!g.context.previewHTML);if(g.context.previewHTML)view.innerHTML=g.context.previewHTML();view.classList.remove('view');view.classList.add('gesture-preview-view');view.style.display='block';view.style.animation='none';
   main.append(view);shell.append(header,main);preview.append(shell);
   for(const el of preview.querySelectorAll('[id]'))el.removeAttribute('id');
@@ -6326,7 +6405,7 @@ function wireLiteGestures(){
  matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',abort);
 }
 const gestureBaseWire=wireEvents;
-wireEvents=function(){wireLiteGestures();wireLiteDatePicker();gestureBaseWire();};
+wireEvents=function(){wireLiteGestures();wireLiteDatePicker();uiWireApprovedPages();gestureBaseWire();};
 
 /* ============================ J. 启动 ============================ */
 async function init(){

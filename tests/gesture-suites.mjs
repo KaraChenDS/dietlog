@@ -18,7 +18,7 @@ const suite=(name,run)=>({group:'core',name:'gestures-'+name,async run({page,pol
 export const gestureSuites=[
 suite('root-edge-modules-and-child-priority',async p=>p.check(async()=>{
  const before=JSON.stringify([S.days,S.bcs,S.presets]);switchView('today');
- testSwipe($('#todayBody'),382,250,-150,0);eq(S.view,'data');eq($('.nav button.on').dataset.v,'data');eq($('.topbar h1').textContent,'健身日历');
+ testSwipe($('#todayBody'),382,250,-150,0);eq(S.view,'data');eq($('.nav button.on').dataset.v,'data');eq($('.topbar h1').textContent,'监测');
  testSwipe($('#calendarBody'),382,250,-150,0);eq(S.view,'meals');
  testSwipe($('#mealsBody'),382,250,-150,0);eq(S.view,'meals');
  testSwipe($('#mealsBody'),8,250,150,0);eq(S.view,'data');
@@ -34,8 +34,8 @@ suite('today-cards-day-paging-and-edge-priority',async p=>p.check(async()=>{
  S.days[current]={date:current,morning:{kg:54},meals:[{type:'breakfast',items:[{name:'today-food',kcal:400,p:25,c:30,f:10}]}]};
  S.days[previous]={date:previous,morning:{kg:55},meals:[{type:'breakfast',items:[{name:'previous-food',kcal:100,p:10,c:10,f:2}]}]};
  const before=JSON.stringify([S.days,S.bcs,S.presets]);switchView('today');renderToday();
- testSwipe($('.lite-hero'),180,300,140,0);eq(S.date,previous);eq(S.view,'today');eq($('#dLabel').textContent,liteDateLabel(previous));ok($('#todayBody').textContent.includes('previous-food'));ok(!$('#todayBody').textContent.includes('today-food'));eq($('.lite-health-card.weight').dataset.date,previous);
- testSwipe($('.lite-health-card.weight'),200,650,-140,0);eq(S.date,current);ok(!REC.open);ok($('#todayBody').textContent.includes('today-food'));
+ testSwipe($('.lite-hero'),180,300,140,0);eq(S.date,previous);eq(S.view,'today');eq($('#dLabel').textContent,liteDateLabel(previous));ok($('[data-add=breakfast]').textContent.includes('100'));ok(!$('[data-add=breakfast]').textContent.includes('400'));eq($('.lite-health-card.weight').dataset.date,previous);
+ testSwipe($('.lite-health-card.weight'),200,650,-140,0);eq(S.date,current);ok(!REC.open);ok($('[data-add=breakfast]').textContent.includes('400'));
  testSwipe($('.lite-hero'),200,300,-140,0);eq(S.date,current);ok($('#dNext').disabled);
  for(const [dx,dy,mode] of [[30,0,'end'],[0,-130,'end'],[120,130,'end'],[140,0,'cancel'],[140,0,'multi']]){const r=testSwipe($('.lite-hero'),180,300,dx,dy,mode);eq(S.date,current);if(!dx)ok(!r.move,'vertical scroll remains native');}
  testSwipe($('.lite-hero'),8,300,140,0);eq(S.date,current);eq(S.view,'today');
@@ -56,7 +56,7 @@ suite('today-date-motion-rebound-and-interruption',async p=>{
  });
 }),
 suite('cloud-icon-states-and-header-placement',async p=>p.check(async()=>{
- const button=$('#btnCloudSync'),settings=$('.topbar [data-v="settings"]');ok(!$('#syncBar'));ok(button.nextElementSibling===settings);ok(button.getBoundingClientRect().right<=settings.getBoundingClientRect().left);eq(button.getBoundingClientRect().width,44);eq(button.querySelector('.ui-icon').getAttribute('viewBox'),'0 0 24 24');
+ const button=$('#btnCloudSync'),settings=$('.topbar [data-v="settings"]');ok(!$('#syncBar'));ok(button.nextElementSibling===settings);ok(button.getBoundingClientRect().right<=settings.getBoundingClientRect().left);eq(button.getBoundingClientRect().width,36);eq(button.querySelector('.ui-icon').getAttribute('viewBox'),'0 0 24 24');
  S.settings.sync.token='';renderSyncBar();eq(button.dataset.syncState,'off');ok(button.hasAttribute('data-syncsetup'));button.click();eq(S.view,'settings');switchView('today');
  S.settings.sync.token='test-only';SY.lastErr='';SY.lastOk=0;SY.busy=false;renderSyncBar();eq(button.dataset.syncState,'waiting');ok(button.hasAttribute('data-syncrefresh'));
  SY.busy=true;renderSyncBar();eq(button.dataset.syncState,'busy');ok(button.disabled);eq(button.getAttribute('aria-busy'),'true');
@@ -75,13 +75,12 @@ suite('cloud-icon-states-and-header-placement',async p=>p.check(async()=>{
 }},
 suite('date-and-month-shortcuts-readonly-and-validation',async p=>p.check(async()=>{
  const before=JSON.stringify([S.days,S.bcs,S.presets]);switchView('today');
- $('#view-today [data-lite-date-picker]').click();ok($('#sheetDatePicker').classList.contains('on'));let input=$('#datePickerValue');eq(input.type,'date');eq(input.max,today());
- input.value='2024-02-29';input.dispatchEvent(new Event('change',{bubbles:true}));eq(S.date,'2024-02-29');eq($('#dLabel').textContent,liteDateLabel('2024-02-29'));ok(!$('.sheet.on'));ok(!$('#dNext').disabled);
- $('#view-today [data-lite-date-picker]').click();input=$('#datePickerValue');input.value=addDays(today(),1);input.dispatchEvent(new Event('change',{bubbles:true}));eq(S.date,'2024-02-29');ok($('#datePickerError').textContent);ok($('#sheetDatePicker').classList.contains('on'));
- $('#sheetDatePicker [data-date-picker-current]').click();eq(S.date,today());ok(!$('.sheet.on'));
- S.liteCalView='body';switchView('data');$('#calendarBody [data-lite-date-picker]').click();input=$('#datePickerValue');eq(input.type,'month');input.value='2024-02';input.dispatchEvent(new Event('change',{bubbles:true}));eq(S.liteMonth,'2024-02');eq(S.liteCalDate,'2024-02-01');eq(S.liteCalView,'body');
- $('#calendarBody [data-lite-date-picker]').click();ok(!liteApplyDatePicker('invalid'));eq(S.liteMonth,'2024-02');$('#sheetDatePicker [data-date-picker-current]').click();eq(S.liteMonth,today().slice(0,7));eq(S.liteCalDate,today());
- eq(JSON.stringify([S.days,S.bcs,S.presets]),before);ok($('#calendarBody [data-lite-date-picker]').getBoundingClientRect().height>=44);
+ $('#view-today [data-lite-date-picker]').click();ok($('#sheetDatePicker').classList.contains('on'));eq($('#datePickerValue').type,'hidden');ok(!$('#sheetDatePicker input[type=date],#sheetDatePicker input[type=month]'));
+ LITE_PICKER={year:2024,month:2,day:29};liteRenderDatePicker();eq($$('.day-picker button').length,29);eq(S.date,today());$('#datePickerForm').requestSubmit();eq(S.date,'2024-02-29');ok(!$('.sheet.on'));ok(!$('#dNext').disabled);
+ liteOpenDatePicker('day');ok(!liteApplyDatePicker(addDays(today(),1)));eq(S.date,'2024-02-29');ok($('#datePickerError').textContent);$('#sheetDatePicker [data-date-picker-current]').click();eq(S.date,today());
+ S.liteCalView='body';switchView('data');liteOpenDatePicker('month');eq($$('.month-picker button').length,12);const original=S.liteMonth;$('[data-picker-step="-1"]').click();$('[data-picker-month="2"]').click();eq(S.liteMonth,original);closeSheets();eq(S.liteMonth,original);
+ liteOpenDatePicker('month');LITE_PICKER={year:2024,month:2,day:1};liteRenderDatePicker();$('#datePickerForm').requestSubmit();eq(S.liteMonth,'2024-02');eq(S.liteCalDate,'2024-02-01');eq(S.liteCalView,'body');
+ liteOpenDatePicker('month');ok(!liteApplyDatePicker('invalid'));$('#sheetDatePicker [data-date-picker-current]').click();eq(S.liteMonth,today().slice(0,7));eq(S.liteCalDate,today());eq(JSON.stringify([S.days,S.bcs,S.presets]),before);
 })),
 suite('smooth-follow-through-rebound-and-cleanup',async p=>{
  await p.cdp.send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
@@ -90,7 +89,7 @@ suite('smooth-follow-through-rebound-and-cleanup',async p=>{
   const emit=(type,x,y=250)=>{const target=$('#todayBody'),touch=new Touch({identifier:7,target,clientX:x,clientY:y});target.dispatchEvent(new TouchEvent(type,{bubbles:true,cancelable:true,touches:type==='touchend'?[]:[touch],targetTouches:type==='touchend'?[]:[touch],changedTouches:[touch]}));};
   switchView('today');await wait();const before=JSON.stringify([S.days,S.bcs,S.presets]);
   emit('touchstart',382);emit('touchmove',232);await new Promise(requestAnimationFrame);
-  near(new DOMMatrix(getComputedStyle($('.shell')).transform).m41,-150,1);ok($('.gesture-preview'));eq($('.gesture-preview').getAttribute('aria-hidden'),'true');eq($('.gesture-preview h1').textContent,'健身日历');
+  const moved=new DOMMatrix(getComputedStyle($('.shell')).transform).m41;ok(Math.abs(moved+150)<=1,JSON.stringify({moved,style:$('.shell').style.transform,preview:!!$('.gesture-preview'),width:innerWidth,hidden:document.hidden,view:S.view,over:[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>400&&getComputedStyle(e).visibility!=='hidden'&&getComputedStyle(e).display!=='none').slice(0,12).map(e=>({tag:e.tagName,id:e.id,cls:e.className,w:e.getBoundingClientRect().width,r:e.getBoundingClientRect().right}))}));ok($('.gesture-preview'));eq($('.gesture-preview').getAttribute('aria-hidden'),'true');eq($('.gesture-preview h1').textContent,'监测');
   const ids=$$('[id]').map(x=>x.id);eq(new Set(ids).size,ids.length);
   emit('touchend',232);eq(S.view,'today');ok($('.shell').getAnimations().length>0);testSwipe($('#todayBody'),382,250,-150,0);await wait();eq(S.view,'data');near(Number(getComputedStyle($('.view.active')).opacity),1);eq(getComputedStyle($('.view.active')).transform,'none');ok(!$('.gesture-preview'));eq($('.shell').style.transform,'');
   testSwipe($('#calendarBody'),382,250,-30,0);eq(S.view,'data');await wait();eq(S.view,'data');ok(!$('.gesture-preview'));eq($('.shell').style.transform,'');
@@ -108,7 +107,7 @@ suite('month-swipe-scroll-cancel-and-click',async p=>p.check(async()=>{
  let result=testSwipe(cell(),230,400,-150,2);ok(result.move);eq(S.liteMonth,'2027-01');
  const later=$('[data-lite-date="2027-01-03"]');
  const click=new MouseEvent('click',{bubbles:true,cancelable:true,detail:1});later.dispatchEvent(click);ok(click.defaultPrevented);eq(S.liteCalDate,'2027-01-01');
- later.dispatchEvent(new MouseEvent('click',{bubbles:true,detail:0}));eq(S.liteCalDate,'2027-01-03');
+ later.dispatchEvent(new MouseEvent('click',{bubbles:true,detail:0}));eq(S.liteCalDate,'2027-01-03');ok($('#sheetCalendarDetail').classList.contains('on'));closeSheets();
  testSwipe(cell(),90,400,150,1);eq(S.liteMonth,'2026-12');
  for(const [dx,dy,mode]of [[0,-150,'end'],[30,0,'end'],[100,100,'end'],[-150,0,'cancel'],[-150,0,'multi']]){
   result=testSwipe(cell(),200,400,dx,dy,mode);eq(S.liteMonth,'2026-12');
@@ -150,7 +149,7 @@ suite('content-back-all-subpages-and-sheet-parents',async p=>p.check(async()=>{
  testSwipe($('#foodList .food-pick'),160,400,150,0);testSwipe($('#sheetMeal .meal-section-head'),160,300,150,0);ok(!$('.sheet.on'));eq(JSON.stringify(S.mealDraft.items),items);
  for(const id of ['sheetWeight','sheetBc','sheetQuick','sheetImport','sheetLite']){openSheet(id);testSwipe($('#'+id+' .sheet-h h3'),160,300,150,0);ok(!$('.sheet.on'),id+' must dismiss');}
  S.liteMonth='2026-12';switchView('data');liteOpenDatePicker('month');testSwipe($('#datePickerForm .date-picker-actions'),160,300,150,0);ok(!$('.sheet.on'));eq(S.liteMonth,'2026-12');
- for(const view of ['today','data','meals']){switchView(view);switchView('settings');testSwipe($('#settingsBody .card-h h2'),160,300,150,0);eq(S.view,view);}
+ for(const view of ['today','data','meals']){switchView(view);switchView('settings');testSwipe($('#settingsBody .ui-child-header h1'),160,300,150,0);eq(S.view,view);}
  switchView('meals');recipeOpen();testSwipe($('#recipeIngredientList .recipe-ingredient'),160,400,150,0);eq(RECIPE.draft,null);eq(S.view,'meals');
  eq(JSON.stringify([S.days,S.bcs,S.presets,S.customFoods]),records);eq(await IDB.get('days',date),null);ok(!document.documentElement.classList.contains('gesture-active'));ok(!$('.gesture-preview'));
 })),
@@ -172,7 +171,7 @@ suite('content-back-motion-previews-and-cleanup',async p=>{
   const wait=async()=>{for(let i=0;i<3;i++){await Promise.all(document.getAnimations().map(a=>a.finished.catch(()=>{})));await new Promise(requestAnimationFrame);}};
   recOpen('exercise',today());await wait();testSwipe($('.rd-exercise-item'),160,400,150,0);ok(REC.open);await wait();ok(!REC.open);eq($('#recordPage').style.transform,'');ok(!$('.shell').inert);
   openMeal('dinner',today());renderFoodSheet();foodCat='protein';renderFoodSheet();openSheet('sheetFood');await wait();testSwipe($('#foodList .food-pick'),160,400,150,0);await wait();ok($('#sheetMeal').classList.contains('on'));eq($('#sheetFood').style.transform,'');eq(getComputedStyle($('#sheetFood')).visibility,'hidden');closeSheets();await wait();
-  switchView('data');switchView('settings');await wait();testSwipe($('#settingsBody .card-h h2'),160,400,150,0);ok($('.gesture-preview'));eq($('.gesture-preview h1').textContent,'健身日历');await wait();eq(S.view,'data');ok(!$('.gesture-preview'));
+  switchView('data');switchView('settings');await wait();testSwipe($('#settingsBody .ui-child-header h1'),160,400,150,0);ok($('.gesture-preview'));eq($('.gesture-preview h1').textContent,'监测');await wait();eq(S.view,'data');ok(!$('.gesture-preview'));
   switchView('meals');recipeOpen();await wait();testSwipe($('#recipeIngredientList .recipe-ingredient'),160,400,150,0);ok($('.gesture-preview .recipe-page-head'));ok(!$('.gesture-preview .recipe-editor-head'));const ids=$$('[id]').map(x=>x.id);eq(new Set(ids).size,ids.length);await wait();eq(RECIPE.draft,null);ok(!$('.gesture-preview'));eq($('.shell').style.transform,'');
   recOpen('exercise',today());await wait();testSwipe($('.rd-exercise-item'),160,400,30,0);await wait();ok(REC.open);eq($('#recordPage').style.transform,'');testSwipe($('.rd-exercise-item'),160,400,150,0,'cancel');await wait();ok(REC.open);testSwipe($('.rd-exercise-item'),160,400,150,0);window.dispatchEvent(new Event('resize'));await wait();ok(REC.open);ok(!document.documentElement.classList.contains('gesture-active'));recClose();
  });
@@ -180,10 +179,10 @@ suite('content-back-motion-previews-and-cleanup',async p=>{
 suite('calendar-three-character-labels-and-navigation-safe-area',async p=>{for(const width of [320,390,490]){await p.cdp.send('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:true});await p.check(async()=>{
  const date='2026-12-07';liteSetSessions(getDay(date,true),[{id:'label',label:'功能性训练',met:5,min:30},{id:'long',label:'自定义超长运动项目',met:4,min:20}]);S.liteMonth='2026-12';S.liteCalView='exercise';switchView('data');
  const label=$('[data-lite-date="'+date+'"] .training');eq(label.textContent,'功能性');eq(label.title,'功能性训练');ok($('[data-lite-date="'+date+'"]').getAttribute('aria-label').includes('功能性训练'));
- for(const tag of $$('[data-lite-date="'+date+'"] .training')){ok(tag.getBoundingClientRect().height>=17);eq(getComputedStyle(tag).flexShrink,'0');eq(Array.from(tag.textContent).length,3);eq(tag.getAttribute('aria-label'),tag.title);}
+ for(const tag of $$('[data-lite-date="'+date+'"] .training')){ok(tag.getBoundingClientRect().height>=12);eq(getComputedStyle(tag).flexShrink,'0');eq(Array.from(tag.textContent).length,3);eq(tag.getAttribute('aria-label'),tag.title);}
  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d'),style=getComputedStyle(label);ctx.font=style.font;ok(ctx.measureText(label.textContent).width<=label.getBoundingClientRect().width,'three characters must fit without clipping');
  document.documentElement.style.setProperty('--safe-area-bottom','34px');switchView('meals');
- const nav=$('.nav'),r=nav.getBoundingClientRect();eq(Math.round(r.bottom),innerHeight);eq(getComputedStyle(nav).paddingBottom,'34px');eq(Math.round(r.height),102);
+ const nav=$('.nav'),r=nav.getBoundingClientRect();eq(Math.round(r.bottom),innerHeight);eq(getComputedStyle(nav).paddingBottom,'34px');eq(Math.round(r.height),99);
  eq(getComputedStyle(nav).backgroundColor,getComputedStyle(document.documentElement).backgroundColor);
  for(const b of $$('.nav button'))ok(b.getBoundingClientRect().bottom<=r.bottom-34+1);
 });}}),

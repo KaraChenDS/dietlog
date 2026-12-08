@@ -21,7 +21,7 @@ export const serviceWorkerSuites=[{group:'core',name:'service-worker-image-cache
  reply=new Response('missing',{status:404});assert.equal(await (await load()).text(),'image bytes','transient failure retains valid cache');
  reply=new Error('offline');assert.equal(await (await load(new Request('https://karachends.github.io/dietlog/',{headers:{accept:'text/html'}}))).text(),'<html>offline shell</html>');
  const assets=runInNewContext(source+'\nASSETS',{location:new URL('https://karachends.github.io/dietlog/sw.js'),URL,self:{addEventListener(){}}});
- assert.equal(assets.length,3);assert.ok(!assets.some(x=>/\.(webp|png|svg)/.test(x)),'activation must not wait for image downloads');
+ assert.equal(assets.length,4);assert.ok(!assets.some(x=>/\.(webp|png|svg)/.test(x)),'activation must not wait for image downloads');
 }}, {group:'core',name:'versioned-icon-and-food-images-decode',async run({page}){
  const p=await page();await p.check(async()=>{
   switchView('today');const urls=new Set([...document.querySelectorAll('.lite-meal-art,.lite-health-art')].map(e=>getComputedStyle(e).backgroundImage.slice(5,-2)));
@@ -33,7 +33,7 @@ export const serviceWorkerSuites=[{group:'core',name:'service-worker-image-cache
  await poll(()=>p.cdp.ev("!!document.querySelector('.lite-health-art') && !!document.querySelector('#topSub .tl')"),{label:'home reload with external images blocked'});
  await p.check(async()=>{
   const icons=[...document.querySelectorAll('#todayBody .lite-meal-art,#todayBody .lite-health-art')];eq(icons.length,8);
-  for(const el of icons){const src=getComputedStyle(el).backgroundImage.slice(5,-2);ok(src.startsWith('data:image/webp;base64,'));const image=new Image();image.src=src;await image.decode();ok(image.naturalWidth>=224);ok(el.getBoundingClientRect().width>=32);}
+  for(const el of icons){const src=getComputedStyle(el).backgroundImage.slice(5,-2);ok(src.startsWith('data:image/webp;base64,'));const image=new Image();image.src=src;await image.decode();ok(image.naturalWidth>=224);ok(el.getBoundingClientRect().width>=25);}
   ok([...performance.getEntriesByType('resource')].every(x=>!x.name.includes('/assets/')),'home must request no external image assets');
  });
 }}];

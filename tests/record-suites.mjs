@@ -4,10 +4,10 @@ export const recordSuites=[
  const p=await page();await p.cdp.send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
  await p.check(async()=>{
   document.documentElement.style.setProperty('--safe-area-top','59px');
-  const header=$('.topbar'),style=getComputedStyle(header);eq(parseFloat(style.paddingTop),89);eq(style.backdropFilter,'none');
+  const header=$('.topbar'),style=getComputedStyle(header);eq(parseFloat(style.paddingTop),67);eq(style.backdropFilter,'none');
   ok(header.querySelector('h1').getBoundingClientRect().top>=59,'home title enters status bar');
-  recOpen('weight',today());ok(parseFloat(getComputedStyle($('#recordPage .rd-header')).paddingTop)>=81);recClose();
-  openMeal('dinner',today());$('#btnAddManual').click();ok(parseFloat(getComputedStyle($('#sheetFood .sheet-h')).paddingTop)>=81);
+  recOpen('weight',today());ok(parseFloat(getComputedStyle($('#recordPage .rd-header')).paddingTop)>=67);recClose();
+  openMeal('dinner',today());$('#btnAddManual').click();ok(parseFloat(getComputedStyle($('#sheetFood .sheet-h')).paddingTop)>=67);
   ok(document.documentElement.scrollWidth<=innerWidth+1);closeSheets();
  });
 }},
@@ -52,7 +52,7 @@ core('statistics-aggregation-and-readonly',async()=>{
  const date=today(),d=getDay(date,true);liteSetSessions(d,[{id:'a',label:'跑步',met:7,min:20},{id:'b',label:'跑步',met:7,min:35},{id:'c',label:'力量',met:4.5,min:60}]);
  const rows=recStats([date]);eq(rows.map(x=>[x.label,x.min,x.count]),[['力量',60,1],['跑步',55,2]]);
  const before=JSON.stringify(S.days);S.liteCalView='exercise';S.liteCalDate=date;renderData();eq($('#calendarBody').querySelectorAll('.rd-bars').length,1);
- ok($('#calendarBody').textContent.includes('本月训练时长前5名'));ok(!$('#calendarBody').querySelector('input,select,textarea,[data-record-kind],[data-rec-record],[data-rec-delete-session]'));eq(JSON.stringify(S.days),before);
+ ok($('#calendarBody').textContent.includes('本月时长前5名'));ok(!$('#calendarBody').querySelector('input,select,textarea,[data-record-kind],[data-rec-record],[data-rec-delete-session]'));eq(JSON.stringify(S.days),before);
 }),
 core('incline-rename-keeps-history-and-rates',async()=>{
  const date=today(),day=getDay(date,true);liteSetSessions(day,[{id:'old-incline',label:'室内爬坡',met:5.3,min:30},{id:'new-incline',label:'爬坡',met:5.3,min:20}]);
@@ -149,13 +149,13 @@ core('recipe-create-edit-and-log-whole-combo',async()=>{
 core('recipe-ingredient-editor-validation',async()=>{
  recipeOpen();recipeAdd('鸡胸肉(生)');RECIPE.draft.name='校验';let rejected=false;RECIPE.draft.items[0].grams=0;try{recipeSave();}catch{rejected=true;}ok(rejected);eq(activePresets().length,0);
  RECIPE.draft.items[0].grams=150;RECIPE.draft.oilGrams=-1;rejected=false;try{recipeSave();}catch{rejected=true;}ok(rejected);RECIPE.draft.oilGrams=0;RECIPE.draft.method='invalid';rejected=false;try{recipeSave();}catch{rejected=true;}ok(rejected);
- RECIPE.draft.method='steam';renderMeals();ok($('#recipeIngredientList').textContent.includes('鸡胸肉(生)'));ok(!$('#recipeIngredientList').textContent.includes('星巴克'));const weight=$('[data-recipe-grams="0"]');weight.value='180';weight.dispatchEvent(new Event('input',{bubbles:true}));eq(RECIPE.draft.items[0].grams,'180');ok($('#recipeTotal').textContent.includes('239'));
+ RECIPE.draft.method='steam';renderMeals();ok($('#recipeIngredientList').textContent.includes('鸡胸肉(生)'));ok(!$('#recipeIngredientList').textContent.includes('星巴克'));const weight=$('[data-recipe-grams="0"]');weight.value='180';weight.dispatchEvent(new Event('input',{bubbles:true}));eq(RECIPE.draft.items[0].grams,'180');RECIPE.step='cooking';renderMeals();ok($('#recipeTotal').textContent.includes('239'));RECIPE.step='ingredients';renderMeals();
  $('#recipeSearch').value='西兰花';$('#recipeSearch').dispatchEvent(new Event('input',{bubbles:true}));eq($('#recipeIngredientList').querySelectorAll('[data-recipe-add]').length,1);const preset=recipeSave();eq(preset.items[0].grams,180);eq(preset.method,'steam');
 }),
 core('recipe-snapshots-legacy-and-unknown-macros',async()=>{
  const old={id:'old',name:'旧组合',items:[{name:'水煮蛋',grams:50}]};eq(recipeExpand(old)[0].kcal,74);
  const food={name:'自填包装食品',kcal:200,p:0,c:10,f:5,na:0,fib:0,unknownMacros:['p']};const item=itemFromFood(food,100),row=recipeSnapshot(item),preset={id:'snapshot',name:'包装组合',items:[row]};ok(recipeExpand(preset)[0].unknownMacros.includes('p'));eq(recipeExpand(preset)[0].kcal,200);eq(recipeTotals(preset).unknownMacros,['p']);
- S.presets=[preset];recipeOpen(preset.id);ok($('#recipeTotal').textContent.includes('蛋白质 —'));const saved=recipeSave();eq(saved.items[0].ref.kcal,200);eq(S.presets.length,1);ok(!avoidPromptLine());
+ S.presets=[preset];recipeOpen(preset.id);RECIPE.step='cooking';renderMeals();ok($('#recipeTotal').textContent.includes('蛋白质 —'));const saved=recipeSave();eq(saved.items[0].ref.kcal,200);eq(S.presets.length,1);ok(!avoidPromptLine());
 }),
 core('recipe-remote-edit-delete-and-no-resurrection',async()=>{
  const old={id:'sync-preset',name:'旧名',updatedAt:10,items:[{name:'水煮蛋',grams:50}]};S.presets=[old];
@@ -173,7 +173,7 @@ core('food-library-layout-and-expanded-catalog',async()=>{
  foodCat='protein';renderFoodSheet();ok(liteFoodRows().length>=12);ok($('#foodList').scrollHeight>$('#foodList').clientHeight);ok(liteCatalogEntry('少油番茄炒蛋'));eq(FOOD_IX['少油番茄炒蛋'].u,'g');eq(FOOD_IX['蛤蜊冬瓜汤'].u,'ml');closeSheets();
 }),
 core('recipe-one-cooking-method-per-plate',async()=>{
- recipeOpen();recipeAdd('鸡胸肉(生)');recipeAdd('西兰花');RECIPE.draft.name='一盘鸡胸西兰花';renderMeals();
+ recipeOpen();recipeAdd('鸡胸肉(生)');recipeAdd('西兰花');RECIPE.draft.name='一盘鸡胸西兰花';RECIPE.step='cooking';renderMeals();
  eq($('#mealsBody').querySelectorAll('#recipeMethod').length,1);eq($('#mealsBody').querySelectorAll('#recipeOil').length,1);eq($('#mealsBody').querySelectorAll('[data-recipe-method],[data-recipe-oil]').length,0);
  const method=$('#recipeMethod');method.value='stir';method.dispatchEvent(new Event('change',{bubbles:true}));$('#recipeOil').value='5';$('#recipeOil').dispatchEvent(new Event('input',{bubbles:true}));
  const plate=recipeSave();eq(plate.method,'stir');eq(plate.oilGrams,5);ok(plate.items.every(x=>!('method'in x)&&!('oilGrams'in x)));const expanded=recipeExpand(plate);eq(expanded.slice(0,2).map(x=>x.recipeMethod),['stir','stir']);eq(expanded.filter(x=>x.name==='食用油').length,1);eq(expanded.at(-1).grams,5);
@@ -185,9 +185,9 @@ core('shared-date-navigation-icons-and-action-colors',async()=>{
  eq($('#dLabel').textContent,liteDateLabel(today()));eq($('.lite-cal-head .lite-date-primary').textContent,liteDateLabel(today().slice(0,7),true));
  eq($('#dPrev .ui-icon').innerHTML,$('[data-lite-month="-1"] .ui-icon').innerHTML);eq(getComputedStyle($('#dLabel')).fontSize,getComputedStyle($('.lite-cal-head .lite-date-primary')).fontSize);
  openMeal('dinner',today());const back=$('#sheetMeal .sheet-h .icon-btn'),icon=back.querySelector('.ui-icon'),b=back.getBoundingClientRect(),i=icon.getBoundingClientRect();ok(Math.abs((b.left+b.width/2)-(i.left+i.width/2))<1);ok(Math.abs((b.top+b.height/2)-(i.top+i.height/2))<1);
- const main=$('#btnMealSave');eq(getComputedStyle(main).backgroundColor,'rgb(185, 86, 38)');
+ const main=$('#btnMealSave');eq(getComputedStyle(main).backgroundColor,'rgb(179, 91, 44)');
  const rgb=s=>s.match(/[\d.]+/g).slice(0,3).map(Number),lum=c=>rgb(c).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;}).reduce((n,v,j)=>n+v*[.2126,.7152,.0722][j],0);const style=getComputedStyle(main),l=[lum(style.color),lum(style.backgroundColor)].sort((a,b)=>b-a);ok((l[0]+.05)/(l[1]+.05)>=4.5,'primary button contrast');
- renderToday();eq($('.lite-health-card .ui-icon').getAttribute('viewBox'),'0 0 24 24');eq($('.lite-health-card .ui-icon path').getAttribute('stroke'),'currentColor');const c=$('.lite-photo');eq(getComputedStyle(c.querySelector('.ui-icon')).color,getComputedStyle(c).color);closeSheets();
+ renderToday();eq($('.lite-health-card .ui-icon').getAttribute('viewBox'),'0 0 24 24');eq($('.lite-health-card .ui-icon path').getAttribute('stroke'),'currentColor');const c=$('.ui-text-action');eq(getComputedStyle(c.querySelector('.ui-icon')).color,getComputedStyle(c).color);closeSheets();
 })
 ,
 core('food-photoreal-thumbnails-all-categories',async()=>{
@@ -199,7 +199,7 @@ core('food-photoreal-thumbnails-all-categories',async()=>{
  S.presets=[{id:'photo-combo',name:'鸡胸西兰花一盘',cookingVersion:2,method:'stir',oilGrams:5,items:[{name:'鸡胸肉(生)',grams:120},{name:'西兰花',grams:150}]}];
  foodCat='liked';renderFoodSheet();ok($('#foodList .food-photo'));ok(!$('#foodList .lite-meal-art'));eq(liteFoodPhotoEntry(liteFoodRows()[0],S.presets[0].name).name,'西兰花炒鸡胸');
  for(const [cat]of LITE_FOOD_GROUPS){foodCat=cat;renderFoodSheet();eq($('#foodList').querySelectorAll('.food-photo').length,$('#foodList').querySelectorAll('.sl-item').length);ok(!$('#foodList').querySelector('.food-emoji,.food-thumb-fallback,.lite-meal-art'));}
- foodCat='protein';renderFoodSheet();addFoodToDraft('嫩煎鸡胸肉',120,false);renderFoodSheet();ok($('#foodCart .food-photo'));ok(!$('#foodCart .food-emoji'));ok($('#foodMealIcon .food-photo'));
+ foodCat='protein';renderFoodSheet();addFoodToDraft('嫩煎鸡胸肉',120,false);renderFoodSheet();ok($('#foodCart .food-photo'));ok(!$('#foodCart .food-emoji'));ok($('#foodMealIcon .lite-meal-art'));
  renderMeals();ok($('#mealsBody .recipe-card-head .food-photo'));
  for(const file of ['food-atlas-v1.webp','food-photos-v2-1.webp','food-photos-v2-2.webp','food-photos-v2-3.webp','food-photos-v2-4.webp']){const pic=new Image();pic.src='./assets/'+file;await pic.decode();ok(pic.naturalWidth>=768);ok(pic.naturalHeight>=768);}
  closeSheets();

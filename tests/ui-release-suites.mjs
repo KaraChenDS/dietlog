@@ -1,0 +1,18 @@
+export const uiReleaseSuites=[{group:'core',name:'r02-custom-pickers-details-settings-and-import-preview',async run({page,poll}){
+ const p=await page();await p.check(async()=>{
+  const date=today(),day=getDay(date,true);day.morning={kg:54.8};liteSetSessions(day,[{id:'one',label:'高强度间歇训练',min:30,met:5},{id:'two',label:'户外跑步',min:20,met:7}]);await putDay(date);
+  S.liteMonth=date.slice(0,7);S.liteCalView='exercise';switchView('data');const before=JSON.stringify([S.days,S.bcs,S.presets]);
+  $('[data-lite-date="'+date+'"]').click();ok($('#sheetCalendarDetail').classList.contains('on'));ok($('#calendarDetailBody').textContent.includes('高强度间歇训练'));ok($('#calendarDetailBody').textContent.includes('户外跑步'));closeSheets();eq(JSON.stringify([S.days,S.bcs,S.presets]),before);
+  switchView('settings');$('[data-settings-page="profile"]').click();eq(S.uiSettingsPage,'profile');ok(!$('[data-fold="profile"]').hidden);ok($('[data-fold="sync"]').hidden);$('[data-settings-back]').click();eq(S.uiSettingsPage,null);ok(!$('.ui-settings-menu').hidden);
+  recOpen('weight',date);recMetricOpen('weight');$('[data-rec-clear-metric]').click();ok($('#sheetUiConfirm').classList.contains('on'));$('[data-ui-confirm="cancel"]').click();await new Promise(resolve=>setTimeout(resolve,0));eq(recValue('weight','weight',date),54.8);ok($('#sheetRecord').classList.contains('on'));closeSheets();recClose();
+  uiBackupPreview(new File([JSON.stringify({days:[{date:'2026-01-02',waist:69,t:{waist:Date.now()}}]})],'sample.json',{type:'application/json'}));
+ });await poll(()=>p.cdp.ev("document.querySelector('#sheetBackupPreview').classList.contains('on')"),{label:'backup preview opened'});
+ await p.check(async()=>{ok(!S.days['2026-01-02']);ok($('#backupPreviewBody').textContent.includes('2026-01-02'));$('#sheetBackupPreview [data-close]').click();ok(!S.days['2026-01-02']);});
+}},{group:'core',name:'r02-responsive-approved-surfaces-and-inline-trends',async run({page}){
+ const p=await page();for(const width of [320,375,390,430,768,1440]){await p.cdp.send('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<760});await p.check(async()=>{
+  S.liteMonth=today().slice(0,7);S.liteCalView='body';switchView('data');ok(document.documentElement.scrollWidth<=window.visualViewport.width+1,'no horizontal overflow at actual visual viewport');eq($('#calendarBody').querySelectorAll('[data-body-trend]').length,4);eq($('#calendarBody').querySelectorAll('[data-lite-date-picker]').length,1);ok(!$('#calendarBody').textContent.includes('查看本月四项趋势'));
+  for(const b of $$('.lite-calendar .lite-day'))eq(getComputedStyle(b).borderTopWidth,'0px');
+  S.liteCalView='exercise';renderData();eq(getComputedStyle($('.ui-training-stats')).padding,'20px');eq(getComputedStyle($('.ui-training-stats')).borderTopWidth,'0px');
+  liteOpenDatePicker('month');eq($$('.month-picker button').length,12);ok(!$('#sheetDatePicker input[type=date],#sheetDatePicker input[type=month]'));const r=$('.month-picker').getBoundingClientRect();ok(r.left>=0&&r.right<=innerWidth+1);closeSheets();
+ });}
+}}];

@@ -2,7 +2,7 @@ const core=(name,fn)=>({group:'core',name:'lite-'+name,async run({page}){const p
 export const liteSuites=[
 {group:'core',name:'published-legacy-storage-compatibility',async run({page}){
   const p=await page({production:true});await p.check(async()=>{
-    eq(APP_VER,'v1.0.0');eq(APP_STORAGE.db,'fitdiary');eq(LS.settings,'fd_settings_v1');
+    eq(APP_VER,'v1.0.3');eq(APP_STORAGE.db,'fitdiary');eq(LS.settings,'fd_settings_v1');
     eq(S.days['2026-10-01'].morning.kg,54);eq(S.days['2026-10-01'].meals[0].photo,'legacy-photo');
     eq(S.bcs[0].id,'legacy-bc');eq(S.presets[0].name,'Legacy test plate');eq(S.customFoods[0].name,'Legacy test food');
     eq(await IDB.get('photos','legacy-photo'),'data:image/png;base64,test-fixture');
@@ -89,7 +89,7 @@ core('unknown-macros-and-custom-fat',async()=>{
   S.customFoods=[{id:'fixture',name:'测试包装食品',cat:'cond',kcal:200,p:0,c:10,f:5,na:0,fib:0,unknownMacros:['p']}];rebuildFoodIx();
   eq(FOOD_IX['测试包装食品'].f,5);ok(Number.isFinite(FOOD_IX['测试包装食品'].f));
   const it=itemFromFood(FOOD_IX['测试包装食品'],100),d=getDay(today(),true);d.meals=[{type:'lunch',items:[it]}];await putDay(today());
-  ok(liteMissing(d,'p'));ok(!liteMissing(d,'c'));renderToday();ok($('#todayBody').textContent.includes('记录不完整'));ok(!$('#todayBody').textContent.includes('填入'));
+  ok(liteMissing(d,'p'));ok(!liteMissing(d,'c'));renderToday();ok($('.lite-macro b').textContent.includes('—'));ok(!$('#todayBody').textContent.includes('填入'));
 }),
 core('import-keeps-destination',async()=>{
   const cfg={...S.settings.sync};const date=today();
@@ -97,7 +97,7 @@ core('import-keeps-destination',async()=>{
   eq(S.settings.sync,cfg);eq(S.days[date].waist,68);eq(S.days[date].period.status,'active');
 }),
 core('remaining-only-and-no-fake-data',async()=>{
-  renderToday();const text=$('#todayBody').textContent;ok(text.includes('生理周期'));ok(text.includes('腰围'));ok(!text.includes('本周报告'));ok(!text.includes('预计'));ok(!text.includes('推荐餐单'));ok(text.includes('未记录'));
+  renderToday();const text=$('#todayBody').textContent;ok(text.includes('周期'));ok(text.includes('腰围'));ok(!text.includes('本周报告'));ok(!text.includes('预计'));ok(!text.includes('推荐餐单'));ok(text.includes('未记录'));
   const d=getDay(today(),true);d.meals=[{type:'lunch',items:[{name:'fixture',kcal:9999,p:999,c:999,f:999,na:0,fib:0}]}];renderToday();ok($('#todayBody').textContent.includes('已超出目标'));eq(document.querySelectorAll('.lite-macro').length,3);
 }),
 core('legacy-history-import-merges-and-repeats-safely',async()=>{
