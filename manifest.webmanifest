@@ -1,13 +1,13 @@
 {
-  "name": "饮食日常 · 轻量版",
+  "name": "饮食日常",
   "short_name": "饮食日常",
   "description": "记录三餐、训练、体重与身体变化，用月历回看每一天。",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f6efe5",
-  "theme_color": "#f6efe5",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "lang": "zh-CN",
   "categories": [
     "health",

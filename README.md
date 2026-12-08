@@ -1,3 +1,12 @@
+## v1.0.1 · 2026-12-08
+
+- 将已确认的 UI 稿迁入原生 PWA，统一白色/奶油色/杏橙配色、字体层级、导航与表单样式。
+- 今日展示剩余热量、已摄入、动态目标及运动消耗；四餐横排，四项身体记录入口独立可点。
+- 月历使用轻量统计与网格，保留真实经期标记、长运动名称与四项身体趋势。
+- 常吃组合分为选食材、整盘烹饪两步；食物库增加份数反馈与增减控件。
+- 保留 IndexedDB、历史记录、备份、同步与热量计算逻辑；未引入稿集示例数据或模拟接口。
+- 记录、食物份量、组合、体重月历均通过本地浏览器保存与刷新读回验证；31个存储/同步/计算函数源码核对未变。
+
 > Current release: v1.0.0 (2026-12-07). The existing app URL remains https://karachends.github.io/dietlog/ .
 >
 > This release adds the redesigned Today, Monitoring, meal entry and ingredient-based saved-combination editor. The production URL reuses the existing fitdiary database, local settings, stored photos and configured sync connection. Local previews use isolated storage. No personal records or credentials are bundled with the public app.
