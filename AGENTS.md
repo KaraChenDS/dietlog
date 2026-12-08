@@ -7,3 +7,5 @@
 - Preserve real data, storage, sync, calculations and migration behavior when implementing UI changes. Never publish the gallery or mock data over this product.
 
 - R03 top safe-area revision approved on 2026-12-08: "直接更新线上吧，我再复核". Scope:76px root toolbar with16px top clearance, default non-overlay iOS status bar. Device safe-area values are not hardcoded; physical iPhone verification remains required.
+
+- R04 approved on2026-12-08 by "可以 改吧":22px round calendar date badges,136px stage/176px energy image (112/160 for content widths<=300px), full-viewport opaque fixed root header with unchanged R03 spacing. iOS27.2.1 native top blur must still be verified on the actual installed app. No destructive reinstall or data clearing.

@@ -15,4 +15,26 @@ export const uiReleaseSuites=[{group:'core',name:'r02-custom-pickers-details-set
   S.liteCalView='exercise';renderData();eq(getComputedStyle($('.ui-training-stats')).padding,'20px');eq(getComputedStyle($('.ui-training-stats')).borderTopWidth,'0px');
   liteOpenDatePicker('month');eq($$('.month-picker button').length,12);ok(!$('#sheetDatePicker input[type=date],#sheetDatePicker input[type=month]'));const r=$('.month-picker').getBoundingClientRect();ok(r.left>=0&&r.right<=innerWidth+1);closeSheets();
  });}
+}},{group:'core',name:'r04-round-dates-larger-orb-and-full-width-header',async run({page}){
+ const p=await page();for(const [width,height] of [[320,844],[390,844],[430,932],[844,390],[768,1024],[1440,900]]){
+  await p.cdp.send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<760});
+  await p.check(async()=>{
+   switchView('today',{scrollBehavior:'instant'});const viewport=window.visualViewport.width;
+   const header=$('.topbar'),hr=header.getBoundingClientRect(),hs=getComputedStyle(header);
+   eq(hs.position,'fixed');near(hr.left,0,1);near(hr.right,viewport,1);eq(hs.backgroundColor,'rgb(255, 255, 255)');eq(hs.backdropFilter,'none');
+   ok(document.elementFromPoint(viewport/2,4)?.closest('.topbar'),'opaque header owns the top-center edge');
+   ok($('#view-today .lite-date-nav').getBoundingClientRect().top>=hr.bottom,'date controls clear the fixed header');
+   ok(document.documentElement.scrollWidth<=viewport+1,'no actual horizontal overflow');
+   const img=$('.ui-energy-plate'),orb=$('.ui-energy-orb'),copy=$('.ui-energy-hero>div');
+   const ir=img.getBoundingClientRect(),cr=copy.getBoundingClientRect();
+   ok(ir.width>=160,'larger visible sphere at every viewport');ok(ir.left+ir.width*405/512<cr.left,'visible artwork must not overlap the calorie text');
+   ok(ir.left+ir.width*95/512>=0,'visible sphere stays on screen');ok(cr.right<=viewport+1,'calorie value stays on screen');
+   eq(Math.round(orb.getBoundingClientRect().height),136);
+   window.scrollTo(0,600);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));near(header.getBoundingClientRect().top,0,1);window.scrollTo(0,0);
+   for(const tab of ['exercise','body','kcal']){S.liteCalView=tab;switchView('data',{scrollBehavior:'instant'});for(const n of $$('.lite-calendar .lite-day>b')){const r=n.getBoundingClientRect();near(r.width,r.height,.1);eq(Math.round(r.width),22);}}
+   switchView('settings',{scrollBehavior:'instant'});ok(getComputedStyle(header).display==='none');eq(getComputedStyle($('.shell')).paddingTop,'0px');
+   switchView('meals',{scrollBehavior:'instant'});recipeOpen();ok(getComputedStyle(header).display==='none');eq(getComputedStyle($('.shell')).paddingTop,'0px');RECIPE.draft=null;renderMeals();
+   switchView('today',{scrollBehavior:'instant'});ok(getComputedStyle(header).display!=='none');
+  });
+ }
 }}];
