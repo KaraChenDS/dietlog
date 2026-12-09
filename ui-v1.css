@@ -135,4 +135,248 @@ body.ui-settings-active .shell,body.ui-recipe-active .shell{padding-top:0}
 .lite-calendar .lite-day>b{display:inline-grid;place-items:center;width:22px;height:22px;min-width:22px;min-height:22px;max-width:22px;max-height:22px;aspect-ratio:1;line-height:1;box-sizing:border-box;flex:0 0 22px;padding:0;border-radius:50%}
 
 /* v1.0.6 · approved 练吧吃吧 identity. */
+/* R05 semantic adapters. Shared values live in gallery/public/design-system.css. */
+.ui-meal-input-stage .meal-input-panel{background:transparent;border:0;border-radius:0;box-shadow:none}
+.ui-meal-input-stage .meal-action-icon :is(img,.ui-icon){opacity:1}
+#sheetMeal .item-edit{position:relative;border:0;border-bottom:1px solid var(--ui-line);border-radius:0;background:transparent;padding:15px 0 21px 64px;margin:0;min-height:128px;box-shadow:none}
+#sheetMeal .item-edit>.food-thumb{position:absolute;left:0;top:15px;width:52px;height:52px;flex-basis:52px;border-radius:12px;display:block}
+#sheetMeal .item-edit .top{margin:0 0 4px;gap:8px;padding-right:28px}
+#sheetMeal .item-edit .nm-in{min-height:21px;height:21px;padding:0;border:0;font-size:14px!important;font-weight:500!important;line-height:21px;color:var(--ui-ink)}
+#sheetMeal .item-edit .top>.chip:not(.bad){display:none}
+#sheetMeal .item-edit .del{position:absolute;right:-6px;top:7px;display:grid;place-items:center;width:28px;min-height:28px;height:28px;font-size:16px;color:var(--ui-muted)}
+#sheetMeal .item-edit .g{margin:26px 0 0;gap:5px;min-height:30px;justify-content:flex-start}
+#sheetMeal .item-edit .g>.st,#sheetMeal .item-edit .g>.spacer{display:none}
+#sheetMeal .item-edit .g>input{width:64px;min-height:30px;height:30px;padding:4px 8px;font-size:13px;border:1px solid var(--ui-line);border-radius:7px;background:#fdfbf8;font-weight:400}
+#sheetMeal .item-edit .g>.unitlbl{font-size:12px;color:var(--ui-muted)}
+#sheetMeal .item-edit .kc{position:absolute;left:64px;top:39px;font-size:11px;font-weight:400;color:var(--ui-muted)!important}
+#sheetMeal .item-edit .mac{margin:0;padding:0;min-height:0;border:0}
+#sheetMeal .item-edit .mac>span{display:none}
+#sheetMeal .item-edit .mtog{position:absolute;right:0;bottom:11px;min-height:30px;background:none;color:var(--ui-accent);font-size:11px;font-weight:400}
+#sheetMeal .meal-total-card{padding:16px;background:var(--ui-cream);border-radius:14px;margin:23px 0 16px}
+#sheetMeal .meal-total-card>div:first-child>span{font-size:14px}
+#sheetMeal .meal-total-card strong{font-size:21px;font-weight:500}
+#sheetMeal .meal-total-macros{display:flex;justify-content:space-between;gap:8px;margin-top:15px;padding:0;border:0}
+#sheetMeal .meal-total-macros span{font-size:10px;display:inline;color:var(--ui-muted)}
+#sheetMeal .meal-total-macros b{font-size:10px;font-weight:400;display:inline;margin-left:3px}
+#sheetMealAdjust .sheet-b{padding:2px 24px calc(24px + var(--safe-area-bottom))}
+#sheetMealAdjust .medit{background:none;border:0;padding:0;margin:16px 0 0}
+#sheetMealAdjust .grid2,#sheetMealAdjust .grid3{display:grid;grid-template-columns:minmax(0,1fr);gap:19px!important;margin:0 0 19px!important}
+#sheetMealAdjust .fl{display:block;font-size:13px;line-height:20px;color:#56504a;margin-bottom:8px}
+#sheetMealAdjust input{display:block;width:100%;min-height:44px;background:#fcfaf7;border:1px solid var(--ui-line);border-radius:10px;padding:11px 12px;font-size:14px;font-weight:400}
+#sheetMealAdjust .btn-row{margin:24px 0 0!important}
+#sheetMealAdjust .btn-row>.btn{width:100%;min-height:42px}
+.food-search .ui-icon{width:19px;height:19px;color:var(--ui-muted)}
+:root,html[data-theme]{--text:var(--ui-ink);--text-2:#56504a;--muted:var(--ui-muted);--border:var(--ui-line);--line:var(--ui-line);--brand:var(--ui-accent);--control-bg:var(--ui-cream);--danger:var(--ui-danger)}
+body{font-family:var(--ui-font);font-size:var(--ui-body-size);color:var(--ui-ink)}
+.topbar h1{font-size:var(--ui-root-title);font-weight:var(--ui-weight-emphasis)}
+.sheet-h h3,.rd-header h1,.ui-child-header>h1{font-size:var(--ui-child-title);font-weight:var(--ui-weight-emphasis)}
+#sheetMeal .sheet-h,#sheetFood .sheet-h,.rd-header,#recordPage .rd-header{background:#fff!important;border:0;padding:var(--safe-area-top) 20px 0;min-height:calc(54px + var(--safe-area-top));height:calc(54px + var(--safe-area-top))}
+#sheetMeal .sheet-h .icon-btn,#sheetFood .sheet-h .icon-btn,.rd-header .icon-btn{height:36px;min-height:36px;width:36px;min-width:36px;background:var(--ui-cream)}
+#sheetMeal .sheet-b{padding:12px var(--page-gutter) 24px;overflow-x:hidden;overscroll-behavior:contain}
+#sheetMeal [hidden]{display:none!important}
+#sheetMeal .meal-input-tabs{display:flex;gap:12px;padding:0;margin:0 0 22px;border:0;background:transparent}
+#sheetMeal .meal-input-tabs button{flex:1;position:relative;min-height:40px;padding:6px 10px 10px;font-size:13px;font-weight:400;color:var(--ui-muted);background:transparent;border:0;box-shadow:none}
+#sheetMeal .meal-input-tabs [aria-selected=true]{color:var(--ui-ink);box-shadow:none}
+#sheetMeal .meal-input-tabs [aria-selected=true]:after{content:'';position:absolute;bottom:0;left:50%;width:24px;height:2px;border-radius:2px;background:var(--ui-apricot);transform:translateX(-50%)}
+.ui-meal-input-stage{height:var(--ui-stage-height);box-sizing:border-box;margin:18px 0 28px;background:var(--ui-cream);border-radius:16px;padding:14px;position:relative;flex-shrink:0}
+.ui-meal-input-stage .meal-input-panel{height:100%;margin:0;padding:0;min-height:0}
+.ui-meal-input-stage .meal-capture-actions{display:flex;align-items:stretch;gap:12px;height:100%;margin:0;padding:0;min-height:0}
+.ui-meal-input-stage .meal-capture-actions button{display:flex;flex:1;align-items:center;justify-content:center;flex-direction:column;gap:14px;height:100%;min-height:0;border:0;background:transparent;box-shadow:none;border-radius:12px;padding:0;color:var(--ui-ink)}
+.ui-meal-input-stage .meal-capture-actions button:hover{background:#f4ece2}
+.ui-meal-input-stage .meal-capture-actions b{font-size:13px;font-weight:400}
+.ui-meal-input-stage .meal-action-icon{color:var(--ui-ink)}
+.ui-meal-input-stage .meal-action-icon .ui-icon{width:27px;height:27px}
+#mealTextInput{display:flex;flex-direction:column;gap:8px}
+.ui-meal-text-label{font-size:12px;line-height:18px;color:#56504a;margin:0}
+#mealText{flex:1;height:64px;min-height:64px;width:100%;margin:0;resize:none;border:1px solid var(--ui-line);border-radius:10px;background:#fff;padding:8px 10px;line-height:1.5;font-weight:400}
+.ui-input-hint{min-height:36px;font-size:12px;line-height:18px;color:var(--ui-muted);margin:0}
+.ui-meal-input-stage .meal-text-actions{display:flex;gap:10px;flex-shrink:0;margin:0}
+.ui-meal-input-stage .meal-text-actions .btn{flex:1;min-height:40px;height:40px;padding:7px 8px;font-size:13px;font-weight:500}
+.ui-meal-status{height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:var(--ui-muted);font-size:13px}
+.ui-meal-input-stage.is-loading .meal-input-panel{display:none!important}
+.ui-meal-status p{margin:0}
+.ui-meal-input-stage #mealPhotoInput:has(.thumb){display:flex;gap:12px;align-items:center}
+#mealPhotoZone:empty{display:none}
+#mealPhotoZone .thumb{width:72px;height:90px;margin:0;flex-shrink:0}
+#mealPhotoZone .thumb img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+#mealPhotoInput:has(.thumb) .meal-capture-actions{flex:1;min-width:0}
+#mealAiZone:empty{display:none}
+#mealAiZone .alert{margin:-14px 0 20px;background:transparent;border:0;padding:0;font-size:12px;line-height:1.65}
+#sheetMeal .meal-section-head{display:flex;margin:16px 0 15px;min-height:0}
+#sheetMeal .meal-section-head h4{margin:0;font-size:15px;font-weight:500}
+#mealItemCount{font-size:11px;color:var(--ui-muted);font-weight:400;margin-left:7px}
+#sheetMeal .meal-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:145px;padding:24px 10px 0;margin:0;background:transparent;border:0;color:#a79b8e}
+#sheetMeal .meal-empty .ui-icon{width:30px;height:30px}
+#sheetMeal .meal-empty p{font-size:13px;line-height:1.5;font-weight:400;color:#867f77;margin:0}
+.ui-meal-add-center{display:flex;justify-content:center;margin:18px 0 22px}
+.ui-meal-add-center .btn{flex:none;min-height:40px;font-size:13px;background:#fff;color:var(--ui-accent);border:1px solid #e5d7c9;padding:9px 19px}
+#sheetMeal.ui-meal-empty .ui-meal-add-center{margin:8px 0 22px}
+#sheetMeal .sheet-f{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px var(--page-gutter) calc(26px + var(--safe-area-bottom));min-height:88px;border-top:1px solid #f5f1eb;background:#fff}
+#sheetMeal .sheet-f>.btn{flex:0 0 auto;min-width:0;padding:9px 19px}
+.sheet:not(#sheetMeal):not(#sheetFood):not(#sheetCustom) .sheet-in{display:flex;flex-direction:column;max-height:calc(100dvh - var(--safe-area-top));min-height:0}
+.sheet:not(#sheetMeal):not(#sheetFood):not(#sheetCustom) .sheet-h{flex-shrink:0;background:#fff!important}
+.sheet:not(#sheetMeal):not(#sheetFood):not(#sheetCustom) .sheet-b{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(24px + var(--safe-area-bottom))}
+.sheet-f{flex-shrink:0}
+.day-picker{justify-items:center}
+.day-picker>button{display:grid;place-items:center;width:34px;height:34px;min-width:34px;min-height:34px;max-width:34px;max-height:34px;aspect-ratio:1;padding:0;line-height:1;border-radius:50%}
+.rd-date{display:flex;justify-content:center;margin:4px 0 20px}
+.rd-date button{font-size:14px;min-height:40px;color:var(--ui-ink)}
+#sheetFood #foodCats button{font-size:11px;min-height:43px;padding:6px 3px;margin-bottom:2px}
+#sheetFood #foodCats button.on{border:0;border-radius:8px;background:#fcf4e9;color:#65432c}
+#sheetCustom .sheet-f .btn:only-child{width:100%}
 .lite-eyebrow{display:flex;align-items:center;gap:6px;min-height:20px;line-height:18px}.ui-brand-mark{display:block;width:20px;height:20px;border-radius:5px;flex-shrink:0}.ui-about-brand{text-align:center;padding:16px 0 24px}.ui-about-brand>img{display:block;width:72px;height:72px;border-radius:18px;margin:0 auto 16px}.ui-about-brand>h2{font-size:18px;font-weight:500;margin:0}
+
+/* Component anatomy alignment after same-viewport measurements. */
+#sheetMeal .meal-input-tabs{margin:9px 0 24px}
+#sheetMeal.ui-meal-empty .meal-empty{min-height:190px;padding:24px 10px;gap:14px}
+#sheetMeal.ui-meal-empty .ui-meal-add-center{display:contents;margin:0}
+#sheetMeal.ui-meal-empty .ui-meal-add-center .btn{min-height:42px;margin-top:4px}
+#sheetMeal .sheet-f>.btn{min-height:42px;height:42px}
+#sheetMeal .sheet-f>[data-close]{background:#fff;color:var(--ui-accent);border-color:#e5d7c9}
+#sheetCustom{height:100dvh;max-height:100dvh;inset:0;border-radius:0}
+#sheetCustom .sheet-in{height:100%;max-height:100%;max-width:600px;border-radius:0}
+#sheetCustom .sheet-h{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;gap:8px;height:calc(54px + var(--safe-area-top));min-height:calc(54px + var(--safe-area-top));padding:var(--safe-area-top) 20px 0;background:#fff!important;border:0}
+#sheetCustom .sheet-h:before{display:none}
+#sheetCustom .sheet-h h3{text-align:center;font-size:18px;font-weight:500}
+#sheetCustom .sheet-h .icon-btn{background:var(--ui-cream);width:36px;height:36px;min-height:36px}
+#sheetCustom .sheet-b{padding:27px var(--page-gutter) 24px;overflow-y:auto}
+#sheetCustom .lite-input-group{padding:0 0 4px;margin-bottom:24px;background:transparent;border-bottom:1px solid var(--ui-line)}
+#sheetCustom .lite-input-group label{display:block;min-height:0;padding:0;margin-bottom:19px;border:0;font-size:13px;line-height:20px;color:#56504a;font-weight:400}
+#sheetCustom .lite-input-group :is(input,select){display:block;width:100%;margin-top:8px;min-height:44px;border:1px solid var(--ui-line);border-radius:10px;padding:11px 12px;background:#fcfaf7!important;font-size:14px;line-height:21px;font-weight:400}
+#sheetCustom .sheet-f{padding:13px var(--page-gutter) calc(26px + var(--safe-area-bottom));min-height:88px;border-top:1px solid #f5f1eb}
+#recordPage .rd-header h2{font-size:18px;font-weight:500;line-height:1.35}
+#recordPage .rd-slot{display:flex;gap:12px;padding:0;border:0;background:none;border-radius:0;margin:9px 0 24px}
+#recordPage .rd-slot button{position:relative;flex:1;min-height:40px;padding:6px 0 10px;border:0;border-radius:0;background:none;box-shadow:none;font-size:13px;font-weight:400;color:var(--ui-muted)}
+#recordPage .rd-slot button.on{color:var(--ui-ink);background:none}
+#recordPage .rd-slot button.on:after{content:'';position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:24px;height:2px;background:var(--ui-apricot);border-radius:2px}
+#recordPage .rd-metric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 26px}
+#recordPage .rd-metric{display:grid;gap:7px;min-width:0;min-height:80px;padding:12px 6px;background:#fff;border:1px solid var(--ui-line);border-radius:12px;color:var(--ui-ink)}
+#recordPage .rd-metric.on{background:#fffbf6;border-color:#dba980;box-shadow:none}
+#recordPage .rd-metric>small{font-size:12px;line-height:18px;color:var(--ui-muted);margin:0}
+#recordPage .rd-metric>span{font-size:19px;line-height:28.5px;font-weight:400;white-space:nowrap;margin:0}
+#recordPage .rd-metric em{font-size:11px;font-style:normal;font-weight:400;margin-left:3px}
+#recordPage .rd-trend{margin:12px 0 26px;padding:0 0 16px;border:0;border-bottom:1px solid var(--ui-line);background:transparent;border-radius:0}
+#recordPage .rd-trend .section-heading h2{font-size:17px;font-weight:500;margin:0}
+#recordPage .rd-trend .section-heading small{font-size:12px;color:var(--ui-muted)}
+#recordPage .ui-measure-action{display:flex;align-items:center;gap:6px;width:auto;margin:20px auto;min-height:42px;padding:9px 19px;font-size:14px;font-weight:500;border-radius:12px}
+#recordPage .ui-measure-action .ui-icon{width:17px;height:17px}
+#recordPage .rd-footer{min-height:88px;border-radius:0;box-shadow:none;border-top:1px solid #f5f1eb;padding:13px var(--page-gutter) calc(26px + var(--safe-area-bottom));gap:12px}
+#recordPage .rd-footer .rd-primary{height:42px;min-height:42px;width:auto;min-width:0;border-radius:12px;padding:9px 19px;font-size:14px;font-weight:500;flex:0 0 auto}
+#recordPage .rd-footer>span{font-size:12px}
+#recordPage .rd-exercise-item{gap:11px;min-height:88px;padding:10px 0;border-bottom:1px solid var(--ui-line)}
+#recordPage .rd-sport-icon{display:grid;place-items:center;width:43px;height:43px;flex:0 0 43px;border-radius:12px;background:#f7f2eb;color:#8a6c53}
+#recordPage .rd-sport-icon .ui-icon{width:24px;height:24px;color:inherit}
+#recordPage .rd-exercise-item>b,#recordPage .rd-exercise-item>div>b{font-size:14px;font-weight:500}
+#recordPage .rd-exercise-item>div>small{font-size:11px}
+#recordPage .rd-exercise-item>.ui-icon{width:16px;height:16px;flex-shrink:0;color:var(--ui-muted)}
+#recordPage .rd-exercise-browser aside{background:#fff;border-right:1px solid #f6f1eb}
+#recordPage .rd-exercise-browser aside button{font-size:11px;min-height:43px;border:0;border-radius:8px;padding:6px 3px;margin-bottom:2px;background:none;color:#6f6b65}
+#recordPage .rd-exercise-browser aside button.on{background:#fcf4e9;color:#65432c}
+#recordPage .rd-exercise-browser aside button.on:before{left:3px;top:12px;bottom:12px;width:2px;background:var(--ui-apricot);border-radius:2px}
+
+#sheetMeal .sheet-f .primary:disabled{background:#e9e5e0!important;color:#898079!important;border-color:transparent!important;opacity:1!important}
+#sheetMealAdjust .fl{display:flex;justify-content:space-between;align-items:center}#sheetMealAdjust .fl small{font-size:11px;color:var(--muted)}
+
+.ui-meal-input-stage.is-error .meal-input-panel{display:none!important}.ui-meal-status>.ui-icon{width:30px;height:30px;color:var(--ui-danger)}.ui-meal-status>.btn{padding:9px 19px;min-height:42px;background:#fff;color:var(--ui-accent);border:1px solid #e5d7c9;margin-top:4px}
+
+/* R05 approved profile field groups and right-aligned units. */
+#settingsBody [data-fold="profile"]>.fold-b{display:flex;flex-direction:column;gap:24px;margin-top:8px}
+.ui-profile-group{padding:0 0 4px;border-bottom:1px solid var(--ui-line)}
+.ui-profile-field{display:block;margin:0 0 19px}
+#settingsBody .ui-profile-field .fl{display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;font-size:13px;line-height:19.5px;color:#56504a;font-weight:400}
+.ui-profile-field .fl small{font-size:11px;color:var(--ui-muted);font-weight:400}
+#settingsBody .ui-profile-field :is(input,select){height:44px;min-height:44px;margin:0;padding:11px 12px;border-radius:10px;border:1px solid var(--ui-line);font-size:14px;line-height:20px;font-weight:400}
+
+.ui-settings-footer{padding-bottom:calc(30px + var(--safe-area-bottom))}
+
+/* R05 nutrition settings: equation, controls, then nutrient goals. */
+#settingsBody [data-fold="macro"]>.fold-b{display:flex;flex-direction:column;gap:24px;margin-top:8px}
+.ui-target-equation{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:0}
+.ui-target-equation>div{display:grid;gap:7px;text-align:center}.ui-target-equation small{font-size:11px;color:var(--ui-muted)}.ui-target-equation b{font-size:19px;font-weight:500}.ui-target-equation>.ui-icon{width:16px;height:16px}.ui-target-equation>span{color:var(--ui-muted)}
+#settingsBody [data-fold="macro"] .ui-settings-field{margin:0;padding:0 0 23px;border-bottom:1px solid var(--ui-line)}
+#settingsBody [data-fold="macro"] .statline{display:flex;justify-content:space-between;gap:12px;margin:0!important;padding:0}
+#settingsBody [data-fold="macro"] .statline>div{display:grid;gap:6px;background:none!important;border:0;padding:0;text-align:left;border-radius:0}
+#settingsBody [data-fold="macro"] .statline>div:last-child{display:none}#settingsBody [data-fold="macro"] .statline .l{font-size:11px}#settingsBody [data-fold="macro"] .statline .v{font-size:18px;line-height:27px;margin:0}#settingsBody [data-fold="macro"] .statline .v small{font-size:14px;color:inherit}
+#settingsBody [data-fold="macro"] .subadv{margin:0;border:0;padding:0}#settingsBody [data-fold="macro"] .subadv summary{font-size:12px;color:var(--ui-muted);font-weight:400}
+#settingsBody [data-fold="macro"] .subadv .fl{display:flex;justify-content:space-between;align-items:center;margin:0;font-size:13px;color:#56504a}#settingsBody [data-fold="macro"] .subadv .fl small{font-size:11px;color:var(--ui-muted)}
+
+#settingsBody [data-fold="ai"]>.fold-b{display:flex;flex-direction:column;gap:24px;margin-top:8px}
+.ui-config-fields{padding-bottom:4px;border-bottom:1px solid var(--ui-line)}.ui-ai-test .btn{width:100%;height:42px}
+#sheetRecord .sheet-h{justify-content:space-between;padding:2px 24px 14px;min-height:40px}#sheetRecord .sheet-h h3{font-size:16px;font-weight:500;text-align:left;margin:0;position:static;transform:none;flex:1}#sheetRecord .sheet-h .icon-btn{color:var(--ui-ink);background:transparent;font-size:0;width:24px;height:24px;min-height:24px}
+#sheetRecord:has(#recCycleForm) .sheet-b{padding:4px 24px calc(24px + var(--safe-area-bottom))}
+#recCycleForm .rd-cycle-card{margin:0 0 19px;padding:0;background:none;border:0;border-radius:0}
+#recCycleForm .rd-cycle-card h3{font-size:13px;font-weight:400;line-height:20px;margin:0 0 8px;color:#56504a}
+#recCycleForm .rd-number-picker{display:inline-flex;align-items:center;flex-direction:row;justify-content:flex-start;height:41px;width:auto;padding:0;border-radius:8px;border:1px solid var(--ui-line);background:#fdfbf8;gap:0}
+#recCycleForm .rd-number-picker>button{width:48px;height:41px;min-height:41px;display:grid;place-items:center;background:transparent;border:0;padding:0;font-size:18px;color:var(--ui-ink)}
+#recCycleForm .rd-number-picker>label{display:flex;align-items:center;gap:8px;margin:0;padding:0;background:none;width:auto}
+#recCycleForm .rd-number-picker input{width:45px;height:39px;min-height:0;text-align:center;font-size:20px;border:0;background:transparent;padding:0;box-shadow:none;appearance:textfield;margin:0}
+#recCycleForm .rd-number-picker label span{position:absolute;left:calc(100% + 9px);font-size:12px;color:var(--ui-muted);white-space:nowrap}
+#recCycleForm .rd-number-picker{position:relative}#recCycleForm .rd-primary{margin-top:0}
+
+#settingsBody [data-fold="sync"]>.fold-b{display:flex;flex-direction:column;gap:24px;margin-top:8px}
+#settingsBody .ui-sync-status{padding:12px 0 20px;color:var(--ui-accent)}#settingsBody .ui-sync-status h2{color:var(--ui-ink);font-size:17px;font-weight:500;margin:0}
+.ui-field-hint{font-size:12px;color:var(--ui-muted);line-height:1.6;margin:0 0 2px}.ui-sync-tools summary{font-size:12px;color:var(--ui-muted);cursor:pointer}.ui-sync-tools .btn{width:100%;margin-top:12px}
+#settingsBody [data-fold="sync"] .ui-profile-field .fl{font-size:13px;line-height:19.5px;color:#56504a}
+#settingsBody [data-fold="data"]>.fold-b{display:flex;flex-direction:column;gap:24px;margin-top:8px}
+.ui-backup-summary{display:flex;align-items:center;gap:14px;padding:14px 0 21px;font-size:13px;color:var(--ui-muted)}.ui-backup-summary .ui-icon{width:25px;height:25px}
+.ui-backup-group{border-top:1px solid var(--ui-line);border-bottom:0;padding:0}
+.ui-backup-row{display:flex;align-items:center;gap:12px;text-align:left;min-height:57px;width:100%;border-bottom:1px solid var(--ui-line);background:none;padding:0;font-size:14px;border-radius:0;font-weight:400}
+.ui-backup-row>span{flex:1}.ui-backup-row>.ui-icon{width:18px;height:18px;color:var(--ui-muted)}.ui-backup-row>.ui-icon:last-child{width:14px;height:14px}
+
+/* R05 historical import is a full child page, with a footer only after parsing. */
+:is(#sheetImport,#sheetBackupPreview){position:fixed;inset:0;width:100%;max-width:none;max-height:100dvh;height:100dvh;border-radius:0;background:#fff}
+:is(#sheetImport,#sheetBackupPreview) .sheet-in{height:100%;max-height:none;border-radius:0;padding:0}
+:is(#sheetImport,#sheetBackupPreview) .sheet-h{display:flex;align-items:center;justify-content:space-between;min-height:calc(54px + var(--safe-area-top));padding:calc(8px + var(--safe-area-top)) 24px 8px;border:0;background:#fff}
+:is(#sheetImport,#sheetBackupPreview) .sheet-h h3{font-size:18px;font-weight:500;margin:0;text-align:center;flex:1}:is(#sheetImport,#sheetBackupPreview) .sheet-h>.icon-btn{width:36px;height:36px;background:var(--ui-cream);color:var(--ui-ink)}:is(#sheetImport,#sheetBackupPreview) .sheet-h>.meal-header-spacer{width:36px}
+:is(#sheetImport,#sheetBackupPreview) .sheet-b{padding:8px 24px 24px;flex:1;overflow-y:auto}
+.ui-import-label{display:block;margin:0 0 8px;font-size:13px;color:#56504a}
+:is(#sheetImport,#sheetBackupPreview) #impText{width:100%;height:170px;min-height:170px;padding:11px 12px;font-size:14px;font-weight:400;line-height:1.5;border-radius:10px;background:#fcfaf7;border:1px solid var(--ui-line)}
+:is(#sheetImport,#sheetBackupPreview) .sheet-b>.btn-row{margin-top:19px!important;gap:10px}:is(#sheetImport,#sheetBackupPreview) .sheet-b>.btn-row .btn{flex:1}
+:is(#sheetImport,#sheetBackupPreview):not(:has(#impResult:not(:empty))) .sheet-f{display:none}
+:is(#sheetImport,#sheetBackupPreview) .sheet-in::before{display:none}
+#settingsBody .ui-about-brand{padding:34px 0 12px;text-align:center}#settingsBody .ui-about-brand h2{font-size:18px;font-weight:500;font-style:normal;margin:24px 0 0}
+#settingsBody [data-fold="about"] .small{text-align:center;font-size:12px;line-height:1.6}#settingsBody [data-fold="about"] .small p{margin:0 0 7px}
+
+#sheetBackupPreview [data-backup-commit]{position:fixed;bottom:calc(30px + var(--safe-area-bottom));left:24px;width:calc(100% - 48px);margin:0}
+.ui-backup-choose{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;margin-top:20px}
+
+/* R05 exercise sheet and cooking-page anatomy. */
+.sheet-bg{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#recExerciseForm>.rd-caption{display:none}
+#recExerciseForm .rd-field{display:block;font-size:13px;font-weight:400;color:#56504a;margin:0 0 19px}
+#recExerciseForm .rd-field :is(input,select){margin-top:8px;width:100%;min-height:44px;height:44px;padding:11px 12px;border-radius:10px;background:#fcfaf7;border:1px solid var(--ui-line);font-size:14px;font-weight:400;line-height:20px;text-align:left}
+#recExerciseForm .rd-duration-field>span{display:flex;justify-content:space-between}#recExerciseForm .rd-duration-field small{font-size:11px;color:var(--ui-muted)}#recExerciseForm .rd-duration-field>input{width:100%;font-size:14px;text-align:left}
+#recExerciseForm .rd-duration-picks{display:flex;gap:8px;justify-content:space-between;margin:16px 0 22px}
+#recExerciseForm .rd-duration-picks button{flex:1;min-height:36px;border:1px solid var(--ui-line);border-radius:8px;background:#fff;padding:7px 4px;color:var(--ui-ink);font-size:12px}
+#recExerciseForm .rd-duration-picks button[aria-pressed="true"]{background:#fff3e6;border-color:#ecd3bb;color:var(--ui-accent)}
+.recipe-editor-head .icon-btn{width:36px;height:36px;background:var(--ui-cream);border-radius:50%}
+.ui-flow-steps{margin:24px 0 40px;gap:16px;font-size:13px}.ui-flow-steps button{padding:8px 10px;border-radius:9px}.ui-flow-steps button.on{background:#fff6ec;color:var(--ui-accent)}
+.recipe-selected{padding:0;background:none;border-radius:0;margin:0 0 24px}.recipe-selected-head{margin-bottom:14px}.recipe-selected-head h3{font-size:16px;font-weight:500}.recipe-selected-line{margin:0;padding:9px 0;font-size:13px}.recipe-selected-line small{font-size:13px;color:var(--ui-ink)}
+.recipe-cooking,.recipe-name{margin:0 0 19px;padding:0;border:0;background:none}.recipe-cooking-fields{gap:19px}.recipe-cooking-fields label,.recipe-name label{display:block;font-size:13px;color:#56504a;position:relative}.ui-field-unit{float:right;font-size:11px;color:var(--ui-muted)}
+.recipe-cooking-fields :is(input,select),.recipe-name input{width:100%;height:44px;min-height:44px;background:#fcfaf7;border:1px solid var(--ui-line);padding:11px 12px;font-size:14px;border-radius:10px;margin-top:8px}
+.recipe-editor-total{margin:24px 0 0;padding-top:24px;border-top:1px solid var(--ui-line)}
+
+#recPeriodForm:not(:has(input[value="active"]:checked)) label:has(select[name="flow"]){display:none}
+#recordPage .rd-period-summary{padding:28px 0 28px;margin:0 0 20px}#recordPage .rd-period-summary h3{display:none}
+#recPeriodForm .rd-form-card{padding:0;border:0;background:none;margin:0 0 24px}#recPeriodForm .rd-form-card h3{font-size:13px;font-weight:400;line-height:20px;margin:0 0 8px;color:#56504a}
+#recPeriodForm>.rd-field{display:block;font-size:13px;font-weight:400;color:#56504a;margin-bottom:19px}#recPeriodForm textarea{display:block;margin-top:8px;height:110px;width:100%;background:#fcfaf7;border:1px solid var(--ui-line);border-radius:10px;padding:11px 12px;font-size:14px}
+
+/* R05 selected-food list is a dismissible sheet above the library. */
+.ui-food-cart-backdrop{display:none;position:fixed;inset:0;z-index:70;background:#0005;width:100%;height:100%;border:0;border-radius:0}
+#sheetFood:has(#foodCart:not([hidden])) .ui-food-cart-backdrop{display:block}
+#sheetFood:has(#foodCart:not([hidden]))>.sheet-in>.food-footer{visibility:hidden}
+#sheetFood #foodCart{position:fixed;left:0;right:0;bottom:0;z-index:71;max-height:80dvh;overflow-y:auto;background:#fff;border-radius:22px 22px 0 0;padding:26px 24px calc(16px + var(--safe-area-bottom));box-shadow:none}
+#foodCart:before{content:'';display:block;position:absolute;top:12px;left:50%;transform:translateX(-50%);width:34px;height:4px;border-radius:3px;background:#ccc}
+.ui-cart-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 18px}.ui-cart-header h3{font-size:16px;font-weight:500;margin:0}.ui-cart-header .icon-btn{width:24px;height:24px;min-height:24px;background:none;color:var(--ui-ink)}
+#foodCart .food-cart-row{padding:12px 0;gap:12px}#foodCart .food-cart-row .food-thumb{width:46px;height:46px;flex-basis:46px;border-radius:10px}#foodCart .food-cart-row b{font-size:13px;font-weight:400}#foodCart .food-cart-row small{font-size:11px;margin-top:4px}
+.ui-cart-footer{padding-top:18px}.ui-cart-footer>div{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;font-size:13px}.ui-cart-footer strong{font-size:18px;font-weight:500}.ui-cart-footer .btn{width:100%}
+
+#sheetCustom .ui-custom-label{display:flex;justify-content:space-between;align-items:center}#sheetCustom .ui-custom-label small{font-size:11px;color:var(--ui-muted);font-weight:400}#sheetCustom .lite-input-group input{text-align:left}
+#recordPage .rd-trend .section-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}#recordPage .rd-trend svg{width:100%;height:190px;display:block}
+#sheetImport .sheet-f{display:none!important}
+.ui-import-preview{padding:20px;background:var(--ui-cream);border-radius:16px;margin-top:24px}
+.ui-import-preview header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.ui-import-preview h3{font-size:16px;font-weight:500;margin:0}.ui-import-preview small{font-size:12px;color:var(--ui-muted)}
+.ui-import-preview-row{display:flex;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--ui-line);font-size:13px}.ui-import-preview-row>span{flex:1}.ui-import-preview-row>.ui-icon{width:16px;height:16px;color:var(--ui-muted)}
+.ui-import-preview .btn{width:100%;margin-top:20px}
+
+#recordPage .rd-metric>span{color:var(--ui-ink)}

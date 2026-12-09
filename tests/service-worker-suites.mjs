@@ -21,7 +21,7 @@ export const serviceWorkerSuites=[{group:'core',name:'service-worker-image-cache
  reply=new Response('missing',{status:404});assert.equal(await (await load()).text(),'image bytes','transient failure retains valid cache');
  reply=new Error('offline');assert.equal(await (await load(new Request('https://karachends.github.io/dietlog/',{headers:{accept:'text/html'}}))).text(),'<html>offline shell</html>');
  const assets=runInNewContext(source+'\nASSETS',{location:new URL('https://karachends.github.io/dietlog/sw.js'),URL,self:{addEventListener(){}}});
- assert.equal(assets.length,4);assert.ok(!assets.some(x=>/\.(webp|png|svg)/.test(x)),'activation must not wait for image downloads');
+ assert.deepEqual(Array.from(assets),["./","./index.html","./manifest.webmanifest?v=1.0.7","./ui-v1.css?v=1.0.7","./design-system.css?v=1.0.7","./energy-progress.js?v=1.0.7"]);assert.ok(!assets.some(x=>/\.(webp|png|svg)/.test(x)),'activation must not wait for image downloads');
 }}, {group:'core',name:'versioned-icon-and-food-images-decode',async run({page}){
  const p=await page();await p.check(async()=>{
   switchView('today');const urls=new Set([...document.querySelectorAll('.lite-meal-art,.lite-health-art')].map(e=>getComputedStyle(e).backgroundImage.slice(5,-2)));

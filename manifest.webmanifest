@@ -1,6 +1,6 @@
 {
-  "name": "练吧吃吧",
-  "short_name": "练吧吃吧",
+  "name": "练好吃好",
+  "short_name": "练好吃好",
   "description": "记录饮食、运动与身体变化，用月历回看每一天。",
   "start_url": "./",
   "scope": "./",

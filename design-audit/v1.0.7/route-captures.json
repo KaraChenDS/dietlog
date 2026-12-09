@@ -1,0 +1,574 @@
+{
+  "gallery": [
+    {
+      "id": "today",
+      "clip": {
+        "height": 764,
+        "width": 393,
+        "x": 381.5,
+        "y": 156.5
+      }
+    },
+    {
+      "id": "monitor-exercise",
+      "clip": {
+        "height": 764,
+        "width": 393,
+        "x": 381.5,
+        "y": 156.5
+      }
+    },
+    {
+      "id": "monitor-body",
+      "clip": {
+        "height": 764,
+        "width": 393,
+        "x": 381.5,
+        "y": 156.5
+      }
+    },
+    {
+      "id": "monitor-kcal",
+      "clip": {
+        "height": 764,
+        "width": 393,
+        "x": 381.5,
+        "y": 156.5
+      }
+    },
+    {
+      "id": "calendar-detail",
+      "clip": {
+        "height": 764,
+        "width": 393,
+        "x": 381.5,
+        "y": 156.5
+      }
+    },
+    {
+      "id": "date-day",
+      "clip": {
+        "height": 764,
+        "width": 393,
+        "x": 381.5,
+        "y": 156.5
+      }
+    },
+    {
+      "id": "date-month",
+      "clip": {
+        "height": 764,
+        "width": 393,
+        "x": 381.5,
+        "y": 156.5
+      }
+    },
+    {
+      "id": "meal-photo",
+      "clip": {
+        "height": 764,
+        "width": 393,
+        "x": 381.5,
+        "y": 156.5
+      }
+    },
+    {
+      "id": "meal-text",
+      "clip": {
+        "height": 764,
+        "width": 393,
+        "x": 381.5,
+        "y": 156.5
+      }
+    },
+    {
+      "id": "meal-result",
+      "clip": {
+        "height": 764,
+        "width": 393,
+        "x": 381.5,
+        "y": 156.5
+      }
+    },
+    {
+      "id": "meal-adjust",
+      "clip": {
+        "height": 764,
+        "width": 393,
+        "x": 381.5,
+        "y": 156.5
+      }
+    },
+    {
+      "id": "food",
+      "clip": {
+        "height": 764,
+        "width": 393,
+        "x": 381.5,
+        "y": 156.5
+      }
+    },
+    {
+      "id": "meal-switch",
+      "clip": {
+        "height": 764,
+        "width": 393,
+        "x": 381.5,
+        "y": 156.5
+      }
+    },
+    {
+      "id": "food-cart",
+      "clip": {
+        "height": 764,
+        "width": 393,
+        "x": 381.5,
+        "y": 156.5
+      }
+    },
+    {
+      "id": "food-quick",
+      "clip": {
+        "height": 764,
+        "width": 393,
+        "x": 381.5,
+        "y": 156.5
+      }
+    },
+    {
+      "id": "combos",
+      "clip": {
+        "height": 764,
+        "width": 393,
+        "x": 381.5,
+        "y": 156.5
+      }
+    },
+    {
+      "id": "combo-actions",
+      "clip": {
+        "height": 764,
+        "width": 393,
+        "x": 381.5,
+        "y": 156.5
+      }
+    },
+    {
+      "id": "combo-edit",
+      "clip": {
+        "height": 764,
+        "width": 393,
+        "x": 381.5,
+        "y": 156.5
+      }
+    },
+    {
+      "id": "combo-select",
+      "clip": {
+        "height": 764,
+        "width": 393,
+        "x": 381.5,
+        "y": 156.5
+      }
+    },
+    {
+      "id": "combo-cook",
+      "clip": {
+        "height": 764,
+        "width": 393,
+        "x": 381.5,
+        "y": 156.5
+      }
+    },
+    {
+      "id": "body-weight",
+      "clip": {
+        "height": 764,
+        "width": 393,
+        "x": 381.5,
+        "y": 156.5
+      }
+    },
+    {
+      "id": "circumferences",
+      "clip": {
+        "height": 764,
+        "width": 393,
+        "x": 381.5,
+        "y": 156.5
+      }
+    },
+    {
+      "id": "measure-edit",
+      "clip": {
+        "height": 764,
+        "width": 393,
+        "x": 381.5,
+        "y": 156.5
+      }
+    },
+    {
+      "id": "measure-delete",
+      "clip": {
+        "height": 764,
+        "width": 393,
+        "x": 381.5,
+        "y": 156.5
+      }
+    },
+    {
+      "id": "period",
+      "clip": {
+        "height": 764,
+        "width": 393,
+        "x": 381.5,
+        "y": 156.5
+      }
+    },
+    {
+      "id": "cycle",
+      "clip": {
+        "height": 764,
+        "width": 393,
+        "x": 381.5,
+        "y": 156.5
+      }
+    },
+    {
+      "id": "exercise",
+      "clip": {
+        "height": 764,
+        "width": 393,
+        "x": 381.5,
+        "y": 156.5
+      }
+    },
+    {
+      "id": "exercise-records",
+      "clip": {
+        "height": 764,
+        "width": 393,
+        "x": 381.5,
+        "y": 156.5
+      }
+    },
+    {
+      "id": "exercise-edit",
+      "clip": {
+        "height": 764,
+        "width": 393,
+        "x": 381.5,
+        "y": 156.5
+      }
+    },
+    {
+      "id": "exercise-delete",
+      "clip": {
+        "height": 764,
+        "width": 393,
+        "x": 381.5,
+        "y": 156.5
+      }
+    },
+    {
+      "id": "exercise-duration",
+      "clip": {
+        "height": 764,
+        "width": 393,
+        "x": 381.5,
+        "y": 156.5
+      }
+    },
+    {
+      "id": "settings",
+      "clip": {
+        "height": 764,
+        "width": 393,
+        "x": 381.5,
+        "y": 156.5
+      }
+    },
+    {
+      "id": "profile",
+      "clip": {
+        "height": 764,
+        "width": 393,
+        "x": 381.5,
+        "y": 156.5
+      }
+    },
+    {
+      "id": "targets",
+      "clip": {
+        "height": 764,
+        "width": 393,
+        "x": 381.5,
+        "y": 156.5
+      }
+    },
+    {
+      "id": "ai",
+      "clip": {
+        "height": 764,
+        "width": 393,
+        "x": 381.5,
+        "y": 156.5
+      }
+    },
+    {
+      "id": "sync",
+      "clip": {
+        "height": 764,
+        "width": 393,
+        "x": 381.5,
+        "y": 156.5
+      }
+    },
+    {
+      "id": "backup",
+      "clip": {
+        "height": 764,
+        "width": 393,
+        "x": 381.5,
+        "y": 156.5
+      }
+    },
+    {
+      "id": "import",
+      "clip": {
+        "height": 764,
+        "width": 393,
+        "x": 381.5,
+        "y": 156.5
+      }
+    },
+    {
+      "id": "import-preview",
+      "clip": {
+        "height": 764,
+        "width": 393,
+        "x": 381.5,
+        "y": 156.5
+      }
+    },
+    {
+      "id": "backup-import",
+      "clip": {
+        "height": 764,
+        "width": 393,
+        "x": 381.5,
+        "y": 156.5
+      }
+    },
+    {
+      "id": "clear-data",
+      "clip": {
+        "height": 764,
+        "width": 393,
+        "x": 381.5,
+        "y": 156.5
+      }
+    },
+    {
+      "id": "about",
+      "clip": {
+        "height": 764,
+        "width": 393,
+        "x": 381.5,
+        "y": 156.5
+      }
+    },
+    {
+      "id": "confirm-delete",
+      "clip": {
+        "height": 764,
+        "width": 393,
+        "x": 381.5,
+        "y": 156.5
+      }
+    }
+  ],
+  "production": [
+    {
+      "id": "today",
+      "pass": true
+    },
+    {
+      "id": "monitor-exercise",
+      "pass": true
+    },
+    {
+      "id": "monitor-body",
+      "pass": true
+    },
+    {
+      "id": "monitor-kcal",
+      "pass": true
+    },
+    {
+      "id": "calendar-detail",
+      "pass": true
+    },
+    {
+      "id": "date-day",
+      "pass": true
+    },
+    {
+      "id": "date-month",
+      "pass": true
+    },
+    {
+      "id": "meal-photo",
+      "pass": true
+    },
+    {
+      "id": "meal-text",
+      "pass": true
+    },
+    {
+      "id": "meal-result",
+      "pass": true
+    },
+    {
+      "id": "meal-adjust",
+      "pass": true
+    },
+    {
+      "id": "food",
+      "pass": true
+    },
+    {
+      "id": "meal-switch",
+      "pass": true
+    },
+    {
+      "id": "food-cart",
+      "pass": true
+    },
+    {
+      "id": "food-quick",
+      "pass": true
+    },
+    {
+      "id": "combos",
+      "pass": true
+    },
+    {
+      "id": "combo-actions",
+      "pass": true
+    },
+    {
+      "id": "combo-edit",
+      "pass": true
+    },
+    {
+      "id": "combo-select",
+      "pass": true
+    },
+    {
+      "id": "combo-cook",
+      "pass": true
+    },
+    {
+      "id": "body-weight",
+      "pass": true
+    },
+    {
+      "id": "circumferences",
+      "pass": true
+    },
+    {
+      "id": "measure-edit",
+      "pass": true
+    },
+    {
+      "id": "measure-delete",
+      "pass": true
+    },
+    {
+      "id": "period",
+      "pass": true
+    },
+    {
+      "id": "cycle",
+      "pass": true
+    },
+    {
+      "id": "exercise",
+      "pass": true
+    },
+    {
+      "id": "exercise-records",
+      "pass": true
+    },
+    {
+      "id": "exercise-edit",
+      "pass": true
+    },
+    {
+      "id": "exercise-delete",
+      "pass": true
+    },
+    {
+      "id": "exercise-duration",
+      "pass": true
+    },
+    {
+      "id": "settings",
+      "pass": true
+    },
+    {
+      "id": "profile",
+      "pass": true
+    },
+    {
+      "id": "targets",
+      "pass": true
+    },
+    {
+      "id": "ai",
+      "pass": true
+    },
+    {
+      "id": "sync",
+      "pass": true
+    },
+    {
+      "id": "backup",
+      "pass": true
+    },
+    {
+      "id": "import",
+      "pass": true
+    },
+    {
+      "id": "import-preview",
+      "pass": true
+    },
+    {
+      "id": "backup-import",
+      "pass": true
+    },
+    {
+      "id": "clear-data",
+      "pass": true
+    },
+    {
+      "id": "about",
+      "pass": true
+    },
+    {
+      "id": "confirm-delete",
+      "pass": true
+    }
+  ],
+  "viewport": {
+    "width": 393,
+    "height": 764
+  },
+  "notes": [
+    "Animations settled before capture",
+    "Gallery samples and synthetic production records differ; routes covered does not imply pixel equality",
+    "Physical iPhone and native keyboard remain unverified"
+  ]
+}

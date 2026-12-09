@@ -1,0 +1,48 @@
+/* Canonical presentation contract. Production receives this exact file via sync-ui.mjs. */
+:root {
+  --ui-ink: #34312e;
+  --ui-muted: #817b74;
+  --ui-faint: #aaa39a;
+  --ui-line: #eee8e1;
+  --ui-cream: #fcf8f3;
+  --ui-accent: #b35b2c;
+  --ui-apricot: #f5a066;
+  --ui-danger: #a34942;
+  --ui-body-size: 14px;
+  --ui-helper-size: 12px;
+  --ui-child-title: 18px;
+  --ui-root-title: 20px;
+  --ui-weight-regular: 400;
+  --ui-weight-emphasis: 500;
+  --ui-control-height: 42px;
+  --ui-control-radius: 12px;
+  --ui-stage-height: 216px;
+  --ui-gutter: 24px;
+  --ui-font: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+/* Shared semantic controls: the applications retain their data and navigation adapters. */
+:is(.button,.btn,.rd-primary) {
+  font-family:var(--ui-font);font-size:var(--ui-body-size);font-weight:var(--ui-weight-emphasis);
+  line-height:1.5;min-height:var(--ui-control-height);border-radius:var(--ui-control-radius);
+}
+:is(.button,.btn,.rd-primary):disabled {
+  background:#e9e5e0!important;color:#898079!important;border-color:transparent!important;
+  opacity:1!important;cursor:not-allowed;
+}
+:is(.button,.btn).primary,.rd-primary {background:var(--ui-accent);color:#fff}
+:is(.button,.btn).primary :is(svg,.ui-icon),.rd-primary .ui-icon {color:inherit}
+:is(.icon-button,.icon-btn) {display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+:is(.icon-button,.icon-btn)>:is(svg,img,.ui-icon) {display:block;flex-shrink:0}
+:is(.button,.btn,.icon-button,.icon-btn):focus-visible {outline:2px solid var(--ui-accent);outline-offset:3px}
+
+/* R06 approved: live data visualization. The original artwork supplies the glass rim only. */
+.live-energy-orb{position:relative;display:block;isolation:isolate}
+.energy-water-well{position:absolute;left:50%;top:49%;width:93px;height:93px;transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;background:radial-gradient(circle at 42% 24%,#fffaf4,#f2e8dd);box-shadow:inset 0 2px 8px #bb8a5c15}
+.energy-water-fill{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(125deg,#ffc074,#ffa04f);transition:height .5s ease;overflow:hidden}
+.energy-water-fill:before{content:'';position:absolute;left:-30%;top:-5px;width:160%;height:12px;border-radius:50%;background:#ffd09b99;animation:energy-water-drift 3s ease-in-out infinite alternate}
+.live-energy-orb .energy-glass-frame{position:absolute;z-index:1;mask-image:radial-gradient(ellipse at 50% 49%,transparent 39%,#000 43%);-webkit-mask-image:radial-gradient(ellipse at 50% 49%,transparent 39%,#000 43%);pointer-events:none}
+.energy-progress-label{position:absolute;left:0;right:0;bottom:-3px;text-align:center;font-size:12px;font-weight:400;line-height:18px;color:var(--muted);white-space:nowrap}
+@keyframes energy-water-drift{from{transform:translateX(-6px) rotate(-3deg)}to{transform:translateX(6px) rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.energy-water-fill{transition:none}.energy-water-fill:before{animation:none}}
+
+.gesture-preview .energy-water-fill:before{animation:none}

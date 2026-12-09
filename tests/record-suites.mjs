@@ -16,8 +16,8 @@ export const recordSuites=[
    }
   }
   document.documentElement.style.setProperty('--safe-area-top','59px');switchView('today',{scrollBehavior:'instant'});
-  recOpen('weight',today());ok(parseFloat(getComputedStyle($('#recordPage .rd-header')).paddingTop)>=67);recClose();
-  openMeal('dinner',today());$('#btnAddManual').click();ok(parseFloat(getComputedStyle($('#sheetFood .sheet-h')).paddingTop)>=67);
+  recOpen('weight',today());eq(parseFloat(getComputedStyle($('#recordPage .rd-header')).paddingTop),59);eq(parseFloat(getComputedStyle($('#recordPage .rd-header')).minHeight),113);recClose();
+  openMeal('dinner',today());$('#btnAddManual').click();eq(parseFloat(getComputedStyle($('#sheetFood .sheet-h')).paddingTop),59);eq(parseFloat(getComputedStyle($('#sheetFood .sheet-h')).minHeight),113);
   ok(document.documentElement.scrollWidth<=innerWidth+1);closeSheets();
  });
 }},
@@ -26,7 +26,7 @@ core('four-entry-pages-and-legacy-values',async()=>{
  const date=today();S.bcs=[{id:'legacy',date,weight:54,fat:25,muscle:38,waist:68,hip:90}];
  for(const kind of ['weight','waist','period','exercise']){recOpen(kind,date);ok(!$('#recordPage').hidden);ok($('.shell').inert);ok($('.nav').inert);recClose();ok(!$('.shell').inert);ok($('#recordPage').hidden);}
  eq(recValue('weight','fat',date),25);eq(recValue('waist','hip',date),90);
- recOpen('waist',date);eq($('#recordPage').querySelectorAll('[data-rec-metric]').length,12);recClose();
+ recOpen('waist',date);eq($('#recordPage').querySelectorAll('[data-rec-metric]').length,6);eq($('#recordPage').querySelectorAll('.rd-tabs').length,0);recClose();
 }),
 core('weight-fat-muscle-roundtrip',async()=>{
  const date=today();recOpen('weight',date);recMetricOpen('weight');await recSaveMetric('53.2');eq((await IDB.get('days',date)).morning.kg,53.2);
@@ -119,7 +119,7 @@ core('meal-unified-entry-local-draft-save-and-cancel',async()=>{
  renderToday();ok(!$('#todayBody').querySelector('[data-openquick]'));ok(!$('#todayBody').querySelector('.lite-health-card p'));ok(!$('#todayBody').textContent.includes('记录今天的训练'));
  const date=addDays(today(),-2);openMeal('dinner',date);eq($('#sheetMeal [aria-selected=true]').dataset.mealInput,'photo');ok($('#mealTextInput').hidden);ok(!$('#mealPresets').querySelector('[data-savepreset]'));
  liteMealInputMode('text');ok(!$('#mealTextInput').hidden);ok($('#mealPhotoInput').hidden);
- $('#mealText').value='米饭200 鸡胸150';await liteMealParse(false);eq(S.mealDraft.items.length,2);eq((S.days[date]?.meals||[]).length,0);ok(!(await IDB.get('days',date))?.meals?.length);ok($('#mealPresets').textContent.includes('存为常吃'));ok(!$('#mealPresets').textContent.includes('把当前这餐'));eq($('#mealItemCount').textContent,'2 项');
+ $('#mealText').value='米饭200 鸡胸150';await liteMealParse(false);eq(S.mealDraft.items.length,2);eq((S.days[date]?.meals||[]).length,0);ok(!(await IDB.get('days',date))?.meals?.length);ok($('#mealPresets').textContent.includes('存为常吃'));ok(!$('#mealPresets').textContent.includes('把当前这餐'));eq($('#mealItemCount').textContent,'2项');
  closeSheets();openMeal('dinner',date);eq(S.mealDraft.items.length,0);$('#mealText').value='米饭100';await liteMealParse(false);await saveMeal();eq((await IDB.get('days',date)).meals[0].type,'dinner');eq((await IDB.get('days',date)).meals[0].items.length,1);ok(!(await IDB.get('days',today()))?.meals?.length);
 }),
 core('meal-ai-draft-and-abandoned-response',async()=>{
@@ -195,7 +195,7 @@ core('shared-date-navigation-icons-and-action-colors',async()=>{
  eq($('#dLabel').textContent,liteDateLabel(today()));eq($('.lite-cal-head .lite-date-primary').textContent,liteDateLabel(today().slice(0,7),true));
  eq($('#dPrev .ui-icon').innerHTML,$('[data-lite-month="-1"] .ui-icon').innerHTML);eq(getComputedStyle($('#dLabel')).fontSize,getComputedStyle($('.lite-cal-head .lite-date-primary')).fontSize);
  openMeal('dinner',today());const back=$('#sheetMeal .sheet-h .icon-btn'),icon=back.querySelector('.ui-icon'),b=back.getBoundingClientRect(),i=icon.getBoundingClientRect();ok(Math.abs((b.left+b.width/2)-(i.left+i.width/2))<1);ok(Math.abs((b.top+b.height/2)-(i.top+i.height/2))<1);
- const main=$('#btnMealSave');eq(getComputedStyle(main).backgroundColor,'rgb(179, 91, 44)');
+ const main=$('#btnMealSave');await Promise.all(main.getAnimations().map(a=>a.finished));ok(main.disabled);eq(getComputedStyle(main).backgroundColor,'rgb(233, 229, 224)');S.mealDraft.items.push(itemFromFood(FOOD_IX['鸡蛋(全)'],50));renderMealSheet();await Promise.all(main.getAnimations().map(a=>a.finished));ok(!main.disabled);eq(getComputedStyle(main).backgroundColor,'rgb(179, 91, 44)');
  const rgb=s=>s.match(/[\d.]+/g).slice(0,3).map(Number),lum=c=>rgb(c).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;}).reduce((n,v,j)=>n+v*[.2126,.7152,.0722][j],0);const style=getComputedStyle(main),l=[lum(style.color),lum(style.backgroundColor)].sort((a,b)=>b-a);ok((l[0]+.05)/(l[1]+.05)>=4.5,'primary button contrast');
  renderToday();eq($('.lite-health-card .ui-icon').getAttribute('viewBox'),'0 0 24 24');eq($('.lite-health-card .ui-icon path').getAttribute('stroke'),'currentColor');const c=$('.ui-text-action');eq(getComputedStyle(c.querySelector('.ui-icon')).color,getComputedStyle(c).color);closeSheets();
 })

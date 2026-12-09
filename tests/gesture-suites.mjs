@@ -47,7 +47,7 @@ suite('today-cards-day-paging-and-edge-priority',async p=>p.check(async()=>{
 suite('today-date-motion-rebound-and-interruption',async p=>{
  await p.cdp.send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
  await p.check(async()=>{
-  const wait=async()=>{for(let i=0;i<3;i++){await Promise.all(document.getAnimations().map(a=>a.finished.catch(()=>{})));await new Promise(requestAnimationFrame);}};
+  const wait=async()=>{for(let i=0;i<3;i++){await Promise.all(document.getAnimations().filter(a=>a.effect?.getComputedTiming().iterations!==Infinity).map(a=>a.finished.catch(()=>{})));await new Promise(requestAnimationFrame);}};
   S.date=today();switchView('today');renderToday();await wait();const before=S.date;
   testSwipe($('.lite-hero'),180,300,140,0);eq(S.date,before);await wait();eq(S.date,addDays(before,-1));eq(getComputedStyle($('#todayBody')).transform,'none');near(Number(getComputedStyle($('#todayBody')).opacity),1);eq($('#todayBody').style.willChange,'');
   testSwipe($('.lite-health-card.weight'),200,650,-140,0);await wait();eq(S.date,before);ok(!REC.open);
@@ -85,7 +85,7 @@ suite('date-and-month-shortcuts-readonly-and-validation',async p=>p.check(async(
 suite('smooth-follow-through-rebound-and-cleanup',async p=>{
  await p.cdp.send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
  await p.check(async()=>{
-  const wait=async()=>{await Promise.all(document.getAnimations().map(a=>a.finished.catch(()=>{})));await new Promise(requestAnimationFrame);};
+  const wait=async()=>{await Promise.all(document.getAnimations().filter(a=>a.effect?.getComputedTiming().iterations!==Infinity).map(a=>a.finished.catch(()=>{})));await new Promise(requestAnimationFrame);};
   const emit=(type,x,y=250)=>{const target=$('#todayBody'),touch=new Touch({identifier:7,target,clientX:x,clientY:y});target.dispatchEvent(new TouchEvent(type,{bubbles:true,cancelable:true,touches:type==='touchend'?[]:[touch],targetTouches:type==='touchend'?[]:[touch],changedTouches:[touch]}));};
   switchView('today');await wait();const before=JSON.stringify([S.days,S.bcs,S.presets]);
   emit('touchstart',382);emit('touchmove',232);await new Promise(requestAnimationFrame);
@@ -95,25 +95,26 @@ suite('smooth-follow-through-rebound-and-cleanup',async p=>{
   testSwipe($('#calendarBody'),382,250,-30,0);eq(S.view,'data');await wait();eq(S.view,'data');ok(!$('.gesture-preview'));eq($('.shell').style.transform,'');
   testSwipe($('#calendarBody'),382,250,-150,0,'cancel');await wait();eq(S.view,'data');ok(!$('.gesture-preview'));
   testSwipe($('#calendarBody'),382,250,-150,0);window.dispatchEvent(new Event('resize'));await wait();eq(S.view,'data');ok(!$('.gesture-preview'));ok(!document.documentElement.classList.contains('gesture-active'));
-  S.liteMonth='2026-12';renderData();testSwipe($('#calendarBody .lite-calendar'),250,400,-150,0);await wait();eq(S.liteMonth,'2027-01');await wait();eq(getComputedStyle($('#calendarBody .lite-cal-card')).transform,'none');near(Number(getComputedStyle($('#calendarBody .lite-cal-card')).opacity),1);
+  S.liteMonth='2026-10';renderData();testSwipe($('#calendarBody .lite-calendar'),250,400,-150,0);await wait();eq(S.liteMonth,'2026-11');await wait();eq(getComputedStyle($('#calendarBody .lite-cal-card')).transform,'none');near(Number(getComputedStyle($('#calendarBody .lite-cal-card')).opacity),1);
   recOpen('weight',today());testSwipe($('#recordPage'),8,250,150,0);ok(REC.open);await wait();ok(!REC.open);ok(!$('.shell').inert);
   eq(JSON.stringify([S.days,S.bcs,S.presets]),before);
  });
 }),
 suite('month-swipe-scroll-cancel-and-click',async p=>p.check(async()=>{
- S.liteMonth='2026-12';S.liteCalView='exercise';switchView('data');
+ S.liteMonth='2026-10';S.liteCalView='exercise';switchView('data');
  const records=JSON.stringify([S.days,S.bcs,S.presets]);
  const cell=()=>$('#calendarBody [data-lite-date]');
- let result=testSwipe(cell(),230,400,-150,2);ok(result.move);eq(S.liteMonth,'2027-01');
- const later=$('[data-lite-date="2027-01-03"]');
- const click=new MouseEvent('click',{bubbles:true,cancelable:true,detail:1});later.dispatchEvent(click);ok(click.defaultPrevented);eq(S.liteCalDate,'2027-01-01');
- later.dispatchEvent(new MouseEvent('click',{bubbles:true,detail:0}));eq(S.liteCalDate,'2027-01-03');ok($('#sheetCalendarDetail').classList.contains('on'));closeSheets();
- testSwipe(cell(),90,400,150,1);eq(S.liteMonth,'2026-12');
+ let result=testSwipe(cell(),230,400,-150,2);ok(result.move);eq(S.liteMonth,'2026-11');
+ const later=$('[data-lite-date="2026-11-03"]');
+ const click=new MouseEvent('click',{bubbles:true,cancelable:true,detail:1});later.dispatchEvent(click);ok(click.defaultPrevented);eq(S.liteCalDate,'2026-11-01');
+ later.dispatchEvent(new MouseEvent('click',{bubbles:true,detail:0}));eq(S.liteCalDate,'2026-11-03');ok($('#sheetCalendarDetail').classList.contains('on'));closeSheets();
+ testSwipe(cell(),90,400,150,1);eq(S.liteMonth,'2026-10');
  for(const [dx,dy,mode]of [[0,-150,'end'],[30,0,'end'],[100,100,'end'],[-150,0,'cancel'],[-150,0,'multi']]){
-  result=testSwipe(cell(),200,400,dx,dy,mode);eq(S.liteMonth,'2026-12');
+  result=testSwipe(cell(),200,400,dx,dy,mode);eq(S.liteMonth,'2026-10');
   if(!dx)ok(!result.move,'vertical scrolling must remain native');
  }
- testSwipe(cell(),8,400,150,0);eq(S.liteMonth,'2026-12');
+ testSwipe(cell(),8,400,150,0);eq(S.liteMonth,'2026-10');
+ S.liteMonth=today().slice(0,7);renderData();testSwipe(cell(),230,400,-150,2);eq(S.liteMonth,today().slice(0,7));
  eq($('#calendarBody .lite-cal-card').style.transform,'');eq(JSON.stringify([S.days,S.bcs,S.presets]),records);
 })),
 suite('back-one-level-retains-drafts-and-ignores-inputs',async p=>p.check(async()=>{
@@ -168,7 +169,7 @@ suite('content-back-native-controls-scroll-and-direction',async p=>p.check(async
 suite('content-back-motion-previews-and-cleanup',async p=>{
  await p.cdp.send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
  await p.check(async()=>{
-  const wait=async()=>{for(let i=0;i<3;i++){await Promise.all(document.getAnimations().map(a=>a.finished.catch(()=>{})));await new Promise(requestAnimationFrame);}};
+  const wait=async()=>{for(let i=0;i<3;i++){await Promise.all(document.getAnimations().filter(a=>a.effect?.getComputedTiming().iterations!==Infinity).map(a=>a.finished.catch(()=>{})));await new Promise(requestAnimationFrame);}};
   recOpen('exercise',today());await wait();testSwipe($('.rd-exercise-item'),160,400,150,0);ok(REC.open);await wait();ok(!REC.open);eq($('#recordPage').style.transform,'');ok(!$('.shell').inert);
   openMeal('dinner',today());renderFoodSheet();foodCat='protein';renderFoodSheet();openSheet('sheetFood');await wait();testSwipe($('#foodList .food-pick'),160,400,150,0);await wait();ok($('#sheetMeal').classList.contains('on'));eq($('#sheetFood').style.transform,'');eq(getComputedStyle($('#sheetFood')).visibility,'hidden');closeSheets();await wait();
   switchView('data');switchView('settings');await wait();testSwipe($('#settingsBody .ui-child-header h1'),160,400,150,0);ok($('.gesture-preview'));eq($('.gesture-preview h1').textContent,'监测');await wait();eq(S.view,'data');ok(!$('.gesture-preview'));

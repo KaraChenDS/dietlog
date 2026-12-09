@@ -1,3 +1,4 @@
+import { uiParitySuites } from './ui-parity-suites.mjs';
 import { uiReleaseSuites } from './ui-release-suites.mjs';
 import { serviceWorkerSuites } from './service-worker-suites.mjs';
 import { recordSuites } from './record-suites.mjs';
@@ -219,4 +220,4 @@ list.push({group:'ai',name:'live-portion-normalization',live:true,async run({pag
     for(const it of r.items){ok(it.grams>=1);ok(['g','ml'].includes(it.u));it.ref=refFromItem(it);applyGrams(it,100);const kcal=it.kcal;applyGrams(it,200);near(it.kcal,kcal*2,2);}
   });
 }});
-export const suites=[...list,...liteSuites,...recordSuites,...gestureSuites,...serviceWorkerSuites,...uiReleaseSuites];
+export const suites=[...uiParitySuites,...list,...liteSuites,...recordSuites,...gestureSuites,...serviceWorkerSuites,...uiReleaseSuites];

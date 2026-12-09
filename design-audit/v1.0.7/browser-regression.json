@@ -1,0 +1,292 @@
+{
+  "date": "2026-12-09",
+  "results": [
+    {
+      "group": "parity",
+      "name": "parity-water-uses-live-exercise-adjusted-goal",
+      "pass": true,
+      "assertions": 8
+    },
+    {
+      "group": "parity",
+      "name": "parity-quick-add-retains-per-100g-and-serving-meaning",
+      "pass": true,
+      "assertions": 10
+    },
+    {
+      "group": "parity",
+      "name": "parity-future-month-entry-and-submit-are-both-blocked",
+      "pass": true,
+      "assertions": 6
+    },
+    {
+      "group": "parity",
+      "name": "parity-meal-stage-error-retry-and-nutrition-return",
+      "pass": true,
+      "assertions": 18
+    },
+    {
+      "group": "parity",
+      "name": "parity-settings-use-approved-field-order-and-live-target-equation",
+      "pass": true,
+      "assertions": 23
+    },
+    {
+      "group": "parity",
+      "name": "parity-selected-food-sheet-keeps-items-and-has-one-level-back",
+      "pass": true,
+      "assertions": 9
+    },
+    {
+      "group": "record",
+      "name": "records-ios-safe-area-headers",
+      "pass": true,
+      "assertions": 51
+    },
+    {
+      "group": "record",
+      "name": "records-four-entry-pages-and-legacy-values",
+      "pass": true,
+      "assertions": 27
+    },
+    {
+      "group": "record",
+      "name": "records-weight-fat-muscle-roundtrip",
+      "pass": true,
+      "assertions": 11
+    },
+    {
+      "group": "record",
+      "name": "records-six-circumferences-persist-and-merge",
+      "pass": true,
+      "assertions": 14
+    },
+    {
+      "group": "record",
+      "name": "records-exercise-pending-commit-edit",
+      "pass": true,
+      "assertions": 8
+    },
+    {
+      "group": "record",
+      "name": "records-period-settings-dont-invent-records",
+      "pass": true,
+      "assertions": 7
+    },
+    {
+      "group": "record",
+      "name": "records-statistics-aggregation-and-readonly",
+      "pass": true,
+      "assertions": 5
+    },
+    {
+      "group": "record",
+      "name": "records-incline-rename-keeps-history-and-rates",
+      "pass": true,
+      "assertions": 15
+    },
+    {
+      "group": "record",
+      "name": "records-eleven-sports-rates-and-legacy-edit",
+      "pass": true,
+      "assertions": 26
+    },
+    {
+      "group": "record",
+      "name": "records-period-background-all-views-actual-days-only",
+      "pass": true,
+      "assertions": 28
+    },
+    {
+      "group": "record",
+      "name": "records-month-body-trends-and-no-calorie-details",
+      "pass": true,
+      "assertions": 21
+    },
+    {
+      "group": "record",
+      "name": "records-meal-unified-entry-local-draft-save-and-cancel",
+      "pass": true,
+      "assertions": 18
+    },
+    {
+      "group": "record",
+      "name": "records-meal-ai-draft-and-abandoned-response",
+      "pass": true,
+      "assertions": 7
+    },
+    {
+      "group": "record",
+      "name": "records-prepared-food-categories-photos-and-portions",
+      "pass": true,
+      "assertions": 12
+    },
+    {
+      "group": "record",
+      "name": "records-food-combos-cart-and-brand-metadata",
+      "pass": true,
+      "assertions": 25
+    },
+    {
+      "group": "record",
+      "name": "records-food-meal-switch-custom-recent-and-history-safe",
+      "pass": true,
+      "assertions": 10
+    },
+    {
+      "group": "record",
+      "name": "records-recipe-create-edit-and-log-whole-combo",
+      "pass": true,
+      "assertions": 18
+    },
+    {
+      "group": "record",
+      "name": "records-recipe-ingredient-editor-validation",
+      "pass": true,
+      "assertions": 11
+    },
+    {
+      "group": "record",
+      "name": "records-recipe-snapshots-legacy-and-unknown-macros",
+      "pass": true,
+      "assertions": 8
+    },
+    {
+      "group": "record",
+      "name": "records-recipe-remote-edit-delete-and-no-resurrection",
+      "pass": true,
+      "assertions": 8
+    },
+    {
+      "group": "record",
+      "name": "records-food-library-layout-and-expanded-catalog",
+      "pass": true,
+      "assertions": 456
+    },
+    {
+      "group": "record",
+      "name": "records-recipe-one-cooking-method-per-plate",
+      "pass": true,
+      "assertions": 15
+    },
+    {
+      "group": "record",
+      "name": "records-shared-date-navigation-icons-and-action-colors",
+      "pass": true,
+      "assertions": 14
+    },
+    {
+      "group": "record",
+      "name": "records-food-photoreal-thumbnails-all-categories",
+      "pass": true,
+      "assertions": 398
+    },
+    {
+      "group": "gesture",
+      "name": "gestures-root-edge-modules-and-child-priority",
+      "pass": true,
+      "assertions": 21
+    },
+    {
+      "group": "gesture",
+      "name": "gestures-today-cards-day-paging-and-edge-priority",
+      "pass": true,
+      "assertions": 28
+    },
+    {
+      "group": "gesture",
+      "name": "gestures-today-date-motion-rebound-and-interruption",
+      "pass": true,
+      "assertions": 12
+    },
+    {
+      "group": "gesture",
+      "name": "gestures-date-and-month-shortcuts-readonly-and-validation",
+      "pass": true,
+      "assertions": 22
+    },
+    {
+      "group": "gesture",
+      "name": "gestures-smooth-follow-through-rebound-and-cleanup",
+      "pass": true,
+      "assertions": 28
+    },
+    {
+      "group": "gesture",
+      "name": "gestures-month-swipe-scroll-cancel-and-click",
+      "pass": true,
+      "assertions": 17
+    },
+    {
+      "group": "gesture",
+      "name": "gestures-back-one-level-retains-drafts-and-ignores-inputs",
+      "pass": true,
+      "assertions": 21
+    },
+    {
+      "group": "gesture",
+      "name": "gestures-content-back-all-subpages-and-sheet-parents",
+      "pass": true,
+      "assertions": 45
+    },
+    {
+      "group": "gesture",
+      "name": "gestures-content-back-native-controls-scroll-and-direction",
+      "pass": true,
+      "assertions": 15
+    },
+    {
+      "group": "gesture",
+      "name": "gestures-content-back-motion-previews-and-cleanup",
+      "pass": true,
+      "assertions": 22
+    },
+    {
+      "group": "gesture",
+      "name": "gestures-calendar-three-character-labels-and-navigation-safe-area",
+      "pass": true,
+      "assertions": 45
+    },
+    {
+      "group": "gesture",
+      "name": "gestures-protein-powder-default-portion-edit-save-reload",
+      "pass": true,
+      "assertions": 11
+    },
+    {
+      "group": "release",
+      "name": "r02-custom-pickers-details-settings-and-import-preview",
+      "pass": true,
+      "assertions": 15
+    },
+    {
+      "group": "release",
+      "name": "r02-responsive-approved-surfaces-and-inline-trends",
+      "pass": true,
+      "assertions": 240
+    },
+    {
+      "group": "release",
+      "name": "r04-round-dates-larger-orb-and-full-width-header",
+      "pass": true,
+      "assertions": 1230
+    },
+    {
+      "group": "release",
+      "name": "brand-identity-icons-and-offline-header",
+      "pass": true,
+      "assertions": 22
+    },
+    {
+      "group": "assets",
+      "name": "versioned-icon-and-food-images-decode",
+      "pass": true,
+      "assertions": 17
+    }
+  ],
+  "limitations": [
+    "Synthetic data and mocked AI",
+    "No real cloud writes",
+    "Physical iPhone/native touch and keyboard pending"
+  ]
+}
