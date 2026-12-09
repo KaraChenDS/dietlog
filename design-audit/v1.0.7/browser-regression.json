@@ -29,7 +29,7 @@
       "group": "parity",
       "name": "parity-settings-use-approved-field-order-and-live-target-equation",
       "pass": true,
-      "assertions": 23
+      "assertions": 24
     },
     {
       "group": "parity",

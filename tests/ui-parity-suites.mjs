@@ -38,6 +38,7 @@ export const uiParitySuites=[
  core('settings-use-approved-field-order-and-live-target-equation',async()=>{
   switchView('settings');uiOpenSettings('profile');eq($$('.ui-profile-group').length,2);eq($('.ui-profile-field .fl').textContent,'性别');ok($('[data-set="profile.age"]').previousElementSibling.textContent.includes('岁'));
   for(const key of ['macro','ai','sync','data','about']){uiOpenSettings(key);ok(!document.querySelector('[data-fold="'+key+'"]').hidden);ok($('.ui-child-header .icon-btn').querySelector('svg'));}
+  uiOpenSettings('about');ok(/^v\d+\.\d+\.\d+ · \d{4}-\d{2}-\d{2}$/.test($('[data-fold="about"] .small p').textContent));
   uiOpenSettings('macro');const first=computeTargets(today());eq($('.ui-target-equation b').textContent,String(first.baseKcal));
   liteSetSessions(getDay(today(),true),[{id:'eq',label:'爬坡',met:5.5,min:60}]);uiRefreshTargetPresentation();eq($$('.ui-target-equation b')[2].textContent,String(computeTargets(today()).kcal));
   const select=$('[data-set="exerciseMode"]');select.value='none';applySetting(select);eq($$('.ui-target-equation b')[1].textContent,'0');
