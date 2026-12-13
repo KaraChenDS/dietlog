@@ -1,6 +1,6 @@
 // Generated shared select controller.
 // Shared by the gallery and production. No application data or persistence lives here.
-                                         
+
 function createSelectControl(root            ,config                                                                                                      ){
  const doc=root.ownerDocument,id='ui-options-'+Math.random().toString(36).slice(2),button=doc.createElement('button');
  button.type='button';button.className='select-trigger';button.setAttribute('role','combobox');button.setAttribute('aria-label',config.label);button.setAttribute('aria-haspopup','listbox');root.classList.add('select-control');root.append(button);

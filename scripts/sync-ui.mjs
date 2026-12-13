@@ -13,7 +13,7 @@ const exercisePolicy=await readFile(new URL('../../dietlog-ui-gallery/src/design
 const exerciseJs=Buffer.from('// Generated from the approved gallery exercise policy.\n'+stripTypeScriptTypes(exercisePolicy).replace(/^export /gm,''));
 const exerciseTarget=new URL('../exercise-policy.js',import.meta.url);
 const controlsSource=await readFile(new URL('../../dietlog-ui-gallery/src/design/formControls.ts',import.meta.url),'utf8');
-const controlsJs=Buffer.from('// Generated shared select controller.\n'+stripTypeScriptTypes(controlsSource).replace(/^export /gm,''));
+const controlsJs=Buffer.from('// Generated shared select controller.\n'+stripTypeScriptTypes(controlsSource).replace(/^export /gm,'').replace(/[ \t]+$/gm,''));
 const controlsCss=await readFile(new URL('../../dietlog-ui-gallery/src/design/formControls.css',import.meta.url));
 const controlsTarget=new URL('../form-controls.js',import.meta.url),controlsCssTarget=new URL('../form-controls.css',import.meta.url);
 if(process.argv.includes('--check')){
