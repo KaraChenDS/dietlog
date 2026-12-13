@@ -89,7 +89,7 @@ core('period-background-all-views-actual-days-only',async()=>{
  getDay(date,true).period={status:'active'};getDay(previous,true).period={status:'inactive'};S.settings.periodCycle={cycleDays:28,periodDays:5};
  const before=JSON.stringify(S.days);
  for(const view of ['exercise','body','kcal']){
-  S.liteCalView=view;renderData();const el=$('[data-lite-date="'+date+'"]');ok(el.classList.contains('period-day'));ok(el.classList.contains('selected'));ok(el.getAttribute('aria-label').includes('经期已记录'));ok(!el.getAttribute('aria-label').includes('未记录'));
+  S.liteCalView=view;renderData();const el=$('[data-lite-date="'+date+'"]');ok(el.classList.contains('period-day'));ok(!el.classList.contains('selected'));ok(el.classList.contains('today'));ok(el.getAttribute('aria-label').includes('经期已记录'));ok(!el.getAttribute('aria-label').includes('未记录'));
   ok(!$('[data-lite-date="'+previous+'"]').classList.contains('period-day'));
   if(next.startsWith(S.liteMonth))ok(!$('[data-lite-date="'+next+'"]').classList.contains('period-day'));
   const background=getComputedStyle(el).backgroundColor;ok(background!=='rgba(0, 0, 0, 0)'&&background!=='rgb(255, 255, 255)');

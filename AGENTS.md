@@ -19,3 +19,5 @@
 - R06 water-progress draft approved2026-12-09: zero intake is empty; fill and displayed percentage use intake/current exercise-adjusted target; fill caps at100% and the number retains actual over-target percentage.
 
 - R07 approved 2026-12-13: user authorized option 1 implementation. Remove exercise type; require name, duration and activity calories. Manual energy is authoritative; unedited legacy MET records remain compatible. No Xiaomi integration in this release.
+
+- R08 approved: user confirmed publishing the reviewed UI. Scope:16px exercise inputs, bottom-left saved/pending list, header-only return, today-only month badges, unknown calorie labels. Preserve cloud data and pending drafts.

@@ -403,3 +403,28 @@ body{font-family:var(--ui-font);font-size:var(--ui-body-size);color:var(--ui-ink
 #recExerciseForm .rd-form-error{margin:0;min-height:0}
 
 #sheetRecord:has(#recExerciseForm) .sheet-h:before{display:none}
+
+/* R08 approved: focus-safe exercise inputs, one footer entry, today-only badges. */
+#recExerciseForm .rd-field input{font-size:16px;min-width:0;max-width:100%}
+.exercise-footer-summary{display:flex;flex-direction:column;gap:5px;align-items:flex-start;text-align:left;min-height:44px;min-width:0}
+.exercise-footer-summary strong{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:500}
+.exercise-footer-summary small{font-size:11px;color:var(--muted)}
+.exercise-footer-summary .ui-icon{width:14px;height:14px}
+.exercise-list-heading{font-size:13px;font-weight:500;margin:20px 0 10px}
+.lite-day:not(.today) b{background:transparent!important;color:inherit!important}
+/* R08 exercise-page adapters measured against the approved 393px canvas. */
+#recordPage[data-kind="exercise"] .rd-content{padding-left:24px;padding-right:24px}
+#recordPage[data-kind="exercise"] .rd-date{margin-bottom:20px}
+#recordPage[data-kind="exercise"] .rd-search{height:44px;min-height:44px;margin:0 0 20px;padding:0 13px}
+#recordPage[data-kind="exercise"] .rd-exercise-browser{grid-template-columns:78px minmax(0,1fr);gap:12px;margin-left:-24px}
+#recordPage[data-kind="exercise"] .rd-exercise-browser aside{display:flex;flex-direction:column;gap:1px;align-self:start}
+#recordPage[data-kind="exercise"] .rd-exercise-browser aside button.on{border-left:2px solid var(--brand)}
+#recordPage[data-kind="exercise"] .rd-exercise-item>div{flex:1;min-width:0}
+#recordPage[data-kind="exercise"] .rd-exercise-item>b,#recordPage[data-kind="exercise"] .rd-exercise-item div>b{line-height:21px}
+#recordPage[data-kind="exercise"] .rd-exercise-item small{margin-top:4px}
+#recExerciseForm .rd-field input{height:48px;min-height:48px;line-height:24px}
+#recExerciseForm .field-hint:not(.exercise-energy-hint){margin-bottom:14px}
+#sheetRecord:has(#recExerciseForm) .sheet-h h3{line-height:27px}
+#sheetRecord:has(#recExerciseForm) [data-close] svg path[opacity]{display:none}
+#recordPage[data-kind="exercise"] .rd-exercise-browser aside button.on{border-left:0;position:relative}
+#recordPage[data-kind="exercise"] .rd-exercise-browser aside button.on:before{content:"";position:absolute;left:2px;top:12px;bottom:12px;width:2px;background:var(--brand)}
