@@ -141,7 +141,7 @@ suite('content-back-all-subpages-and-sheet-parents',async p=>p.check(async()=>{
   const result=testSwipe(target,160,400,150,0);ok(!result.start,'content touchstart must not swallow taps');ok(!REC.open,kind+' must return from content');ok(!$('.shell').inert);
  }
  recOpen('exercise',date);REC.pending=[{id:'draft-only',label:'练背',met:3.5,min:30}];testSwipe($('.rd-exercise-item'),160,400,150,0);eq(REC.pendingDrafts[date][0].id,'draft-only');recOpen('exercise',date);eq(REC.pending.length,1);
- recExerciseOpen('custom');testSwipe($('#recordSheetBody .rd-caption'),160,300,150,0);ok(!$('.sheet.on'));ok(REC.open);eq(REC.pending.length,1);recClose();
+ recExerciseOpen('custom');testSwipe($('#recExerciseForm .rd-field'),160,300,150,0);ok(!$('.sheet.on'));ok(REC.open);eq(REC.pending.length,1);recClose();
  for(const kind of ['weight','waist']){recOpen(kind,date);recMetricOpen(kind==='weight'?'weight':'waist');testSwipe($('#recordSheetBody'),160,300,150,0);ok(!$('.sheet.on'));ok(REC.open);recClose();}
  recOpen('period',date);recCycleOpen();testSwipe($('#recCycleForm h3'),160,300,150,0);ok(!$('.sheet.on'));ok(REC.open);recClose();
  openMeal('dinner',date);addFoodToDraft('水煮蛋',50,false);renderFoodSheet();foodCat='protein';renderFoodSheet();openSheet('sheetFood');

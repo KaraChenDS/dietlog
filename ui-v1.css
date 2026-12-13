@@ -380,3 +380,26 @@ body{font-family:var(--ui-font);font-size:var(--ui-body-size);color:var(--ui-ink
 .ui-import-preview .btn{width:100%;margin-top:20px}
 
 #recordPage .rd-metric>span{color:var(--ui-ink)}
+
+/* R07 approved manual energy input. */
+#recExerciseForm .rd-calorie-field>span{display:flex;justify-content:space-between}
+#recExerciseForm .rd-calorie-field small{font-size:11px;color:var(--ui-muted)}
+#recExerciseForm .exercise-energy-hint{margin-top:-12px;line-height:1.7}
+#recExerciseForm .field-hint{font-size:12px;font-weight:400;color:var(--ui-muted);line-height:1.7;margin-bottom:0}
+#recExerciseForm .rd-duration-picks{margin-top:-12px;margin-bottom:24px}
+#recExerciseForm .rd-form-error:empty{display:none}
+#recExerciseForm>.rd-primary{margin-top:24px}
+
+#sheetRecord:has(#recExerciseForm) .sheet-in:before{content:"";position:static;display:block;transform:none;width:34px;height:4px;min-height:4px;flex-shrink:0;margin:12px auto 10px}
+#sheetRecord:has(#recExerciseForm) .sheet-h{min-height:40px;padding:2px 24px 14px}
+#sheetRecord:has(#recExerciseForm) .sheet-h h3{line-height:24px}
+#sheetRecord:has(#recExerciseForm) .sheet-b{padding:4px 24px calc(12px + var(--safe-area-bottom))}
+#recExerciseForm{display:flex;flex-direction:column;gap:15px;margin:0}
+#recExerciseForm .rd-field{margin:0;line-height:19.5px}
+#recExerciseForm .rd-duration-picks{margin:-12px 0 8px}
+#recExerciseForm .field-hint{margin:0;line-height:1.7}
+#recExerciseForm .exercise-energy-hint{margin-top:-12px;margin-bottom:14px}
+#recExerciseForm>.rd-primary{width:100%;margin:0;height:42px;min-height:42px}
+#recExerciseForm .rd-form-error{margin:0;min-height:0}
+
+#sheetRecord:has(#recExerciseForm) .sheet-h:before{display:none}

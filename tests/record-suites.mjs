@@ -45,9 +45,9 @@ core('six-circumferences-persist-and-merge',async()=>{
  S.days={};await loadAll();eq(recValue('waist','arm',date),25);eq(recValue('waist','waist',date),null);recClose();
 }),
 core('exercise-pending-commit-edit',async()=>{
- const date=today();recOpen('exercise',date);recExerciseOpen(3);let form=$('#recExerciseForm');form.elements.min.value='25';form.elements.label.value='户外跑';await recSaveExercise(form);
+ const date=today();recOpen('exercise',date);recExerciseOpen(3);let form=$('#recExerciseForm');form.elements.min.value='25';form.elements.label.value='户外跑';form.elements.kcal.value='120';await recSaveExercise(form);
  eq(liteSessions(S.days[date]).length,0);eq(REC.pending.length,1);ok(!$('#recordPage [data-rec-save-exercises]').disabled);
- recExerciseOpen(0);form=$('#recExerciseForm');form.elements.min.value='40';await recSaveExercise(form);await recCommitExercises();eq(liteSessions(S.days[date]).length,2);eq(REC.pending.length,0);
+ recExerciseOpen(0);form=$('#recExerciseForm');form.elements.min.value='40';form.elements.kcal.value='240';await recSaveExercise(form);await recCommitExercises();eq(liteSessions(S.days[date]).length,2);eq(REC.pending.length,0);
  const x=liteSessions(S.days[date])[0];recExerciseOpen(null,x.id);form=$('#recExerciseForm');form.elements.min.value='30';await recSaveExercise(form);eq(liteSessions(S.days[date])[0].min,30);
  eq((await IDB.get('days',date)).exercise.sessions.length,2);REC.cat='run';recRender();eq($('#recExerciseList').querySelectorAll('[data-rec-pick-exercise]').length,1);recClose();
 }),
@@ -68,27 +68,21 @@ core('incline-rename-keeps-history-and-rates',async()=>{
  const date=today(),day=getDay(date,true);liteSetSessions(day,[{id:'old-incline',label:'室内爬坡',met:5.3,min:30},{id:'new-incline',label:'爬坡',met:5.3,min:20}]);
  const before=JSON.stringify([S.days,S.bcs]);recOpen('exercise',date);REC.cat='incline';recRender();eq($('#recExerciseList').querySelectorAll('.rd-exercise-item').length,1);eq($('#recExerciseList b').textContent,'爬坡');eq($('[data-rec-cat="incline"]').textContent,'爬坡');
  REC.query='室内爬坡';recRenderExerciseList();eq($('#recExerciseList').querySelectorAll('.rd-exercise-item').length,1);
- recExerciseOpen(null,'old-incline');eq($('#recExerciseForm').elements.label.value,'爬坡');eq($('#recExerciseForm').elements.activity.value,'incline');closeSheets();recClose();
+ recExerciseOpen(null,'old-incline');eq($('#recExerciseForm').elements.label.value,'爬坡');ok(!$('#recExerciseForm').elements.activity);closeSheets();recClose();
  eq(REC_TRAINING.find(x=>x.id==='incline').met,5.3);const rows=recStats([date]);eq(rows.length,1);eq(rows[0].label,'爬坡');eq(rows[0].min,50);eq(rows[0].count,2);
  eq(liteCalendarTraining('室内爬坡').includes('>爬坡<'),true);eq(JSON.stringify([S.days,S.bcs]),before);eq(liteSessions(day)[0].label,'室内爬坡');
  recOpen('exercise',date);recExerciseOpen('custom');eq($('#recExerciseForm').elements.label.value,'');closeSheets();recClose();
 }),
-core('eleven-sports-rates-and-legacy-edit',async()=>{
+core('eleven-sports-manual-energy-and-legacy-edit',async()=>{
  const date=today();S.settings.profile.startWeight=55;S.days={};S.bcs=[];
  eq(REC_TRAINING.map(x=>x.label),['网球','羽毛球','练肩','练胸','手臂','练背','臀腿','功能性训练','户外跑步','爬坡','游泳']);
- recOpen('exercise',date);eq($('#recExerciseList').querySelectorAll('[data-rec-pick-exercise]').length,11);
- eq([...$('#recExerciseList').querySelectorAll('.rd-exercise-item small:first-of-type')].map(x=>parseInt(x.textContent)),[335,260,144,144,144,144,144,231,375,248,277]);
- for(let i=0;i<REC_TRAINING.length;i++){
-  recExerciseOpen(i);const f=$('#recExerciseForm');eq(f.elements.activity.value,REC_TRAINING[i].id);f.elements.min.value=60;await recSaveExercise(f);
- }
- await recCommitExercises();eq(liteSessions(S.days[date]).map(x=>[x.label,x.met]),REC_TRAINING.map(x=>[x.label,x.met]));
- const old=getDay(addDays(date,-1),true);liteSetSessions(old,[{id:'old-run',label:'旧版慢跑',met:7,min:25}]);
- REC.date=old.date;recExerciseOpen(null,'old-run');let f=$('#recExerciseForm');eq(f.elements.activity.value,'legacy');f.elements.min.value=30;await recSaveExercise(f);eq(liteSessions(old)[0].met,7);eq(liteSessions(old)[0].label,'旧版慢跑');
- recExerciseOpen(null,'old-run');f=$('#recExerciseForm');f.elements.activity.value='swim';await recSaveExercise(f);eq(liteSessions(old)[0].met,5.8);
- for(const [id,label]of [['legacy-arms','肩臂训练'],['legacy-chest','胸肩训练']]){
-  const current=liteSessions(old);liteSetSessions(old,[...current,{id,label,met:3.5,min:30}]);recExerciseOpen(null,id);const form=$('#recExerciseForm');eq(form.elements.activity.value,'legacy');eq(form.elements.label.value,label);form.elements.min.value='35';await recSaveExercise(form);eq(liteSessions(old).find(x=>x.id===id).label,label);
- }
- S.settings.profile.startWeight=110;REC.date=date;recRender();ok($('#recExerciseList').textContent.includes('670 千卡 / 60分钟'));recClose();
+ recOpen('exercise',date);eq($('#recExerciseList').querySelectorAll('[data-rec-pick-exercise]').length,11);ok(!$('#recExerciseList').textContent.includes('千卡 / 60分钟'));
+ for(let i=0;i<REC_TRAINING.length;i++){recExerciseOpen(i);const f=$('#recExerciseForm');ok(!f.elements.activity);eq(f.elements.kcal.value,'');f.elements.min.value=60;f.elements.kcal.value=(i+1)*10;await recSaveExercise(f);}
+ await recCommitExercises();eq(liteSessions(S.days[date]).map(x=>x.kcal),REC_TRAINING.map((x,i)=>(i+1)*10));
+ const original=liteExerciseKcal(date);S.settings.profile.startWeight=110;eq(liteExerciseKcal(date),original);
+ const old=getDay(addDays(date,-1),true);liteSetSessions(old,[{id:'old-run',label:'旧版慢跑',met:7,min:25}]);const before=JSON.stringify(old);
+ REC.date=old.date;recExerciseOpen(null,'old-run');let f=$('#recExerciseForm');ok(!f.elements.activity);ok(Number(f.elements.kcal.value)>0);closeSheets();eq(JSON.stringify(old),before);
+ recExerciseOpen(null,'old-run');f=$('#recExerciseForm');f.elements.min.value=30;f.elements.kcal.value='315.5';await recSaveExercise(f);eq(liteSessionKcal(liteSessions(old)[0]),315.5);eq(liteSessions(old)[0].label,'旧版慢跑');
 }),
 core('period-background-all-views-actual-days-only',async()=>{
  const date=today(),previous=addDays(date,-1),next=addDays(date,1);S.liteMonth=date.slice(0,7);S.liteCalDate=date;

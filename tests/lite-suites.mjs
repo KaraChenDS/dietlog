@@ -65,17 +65,15 @@ core('multiple-sessions-and-legacy',async()=>{
   eq(exerciseBonus(addDays(date,-1)),0);S.days={};await loadAll();eq(liteSessions(S.days[date]).map(x=>x.label),['练背','跑步']);
   liteSetSessions(S.days[date],[]);stamp(date,'exercise');await putDay(date);eq(liteSessions(S.days[date]).length,0);
 }),
-core('form-save-and-move',async()=>{
-  const date=today();liteOpenForm('exercise',date);const form=$('#liteForm');form.elements.min.value='45';form.elements.label.value='臀腿';await liteSaveForm(form);
-  const id=liteSessions(S.days[date])[0].id;eq(liteSessions(S.days[date])[0].label,'臀腿');
-  liteOpenForm('exercise',date,id);form.elements.date.value=addDays(date,-1);form.elements.min.value='30';await liteSaveForm(form);
-  eq(liteSessions(S.days[date]).length,0);eq(liteSessions(S.days[addDays(date,-1)])[0].min,30);
-  liteOpenForm('period',date);form.elements.status.value='active';await liteSaveForm(form);eq(S.days[date].period.status,'active');
-  liteOpenForm('waist',date);form.elements.waist.value='68.5';await liteSaveForm(form);eq(S.days[date].waist,68.5);
+core('form-save-exercise-and-selected-date',async()=>{
+ const date=today();liteOpenForm('exercise',date);let form=$('#recExerciseForm');form.elements.min.value='45';form.elements.label.value='臀腿';form.elements.kcal.value='300';await recSaveExercise(form);await recCommitExercises();
+ eq(liteSessions(S.days[date])[0].label,'臀腿');eq(liteSessions(S.days[date])[0].kcal,300);recClose();
+ liteOpenForm('period',date);form=$('#liteForm');form.elements.status.value='active';await liteSaveForm(form);eq(S.days[date].period.status,'active');
+ liteOpenForm('waist',date);form=$('#liteForm');form.elements.waist.value='68.5';await liteSaveForm(form);eq(S.days[date].waist,68.5);
 }),
 core('form-invalid-values',async()=>{
-  liteOpenForm('waist',today());const f=$('#liteForm');f.elements.waist.value='2';let rejected=false;try{await liteSaveForm(f);}catch{rejected=true;}ok(rejected);ok(S.days[today()]?.waist==null);
-  liteOpenForm('exercise',today());f.elements.min.value='0';rejected=false;try{await liteSaveForm(f);}catch{rejected=true;}ok(rejected);eq(liteSessions(S.days[today()]).length,0);closeSheets();
+ liteOpenForm('waist',today());let f=$('#liteForm');f.elements.waist.value='2';let rejected=false;try{await liteSaveForm(f);}catch{rejected=true;}ok(rejected);
+ liteOpenForm('exercise',today());f=$('#recExerciseForm');f.elements.min.value='0';f.elements.kcal.value='300';rejected=false;try{await recSaveExercise(f);}catch{rejected=true;}ok(rejected);eq(REC.pending.length,0);closeSheets();recClose();
 }),
 core('calendar-views-and-months',async()=>{
   eq(liteMonthDates('2024-02').length,29);eq(liteMonthDates('2025-02').length,28);eq(liteMonthDates('2026-12').length,31);

@@ -17,3 +17,5 @@
 - Name update authorized2026-12-09:练好吃好, with the existing rice-ball mascot. Preserve URLs, database/storage IDs and sync configuration.
 
 - R06 water-progress draft approved2026-12-09: zero intake is empty; fill and displayed percentage use intake/current exercise-adjusted target; fill caps at100% and the number retains actual over-target percentage.
+
+- R07 approved 2026-12-13: user authorized option 1 implementation. Remove exercise type; require name, duration and activity calories. Manual energy is authoritative; unedited legacy MET records remain compatible. No Xiaomi integration in this release.
