@@ -2,8 +2,8 @@ const core=(name,fn)=>({group:'core',name:'exercise-manual-'+name,async run({pag
 export const exerciseManualSuites=[
  core('required-inputs-and-zero',async()=>{
   recOpen('exercise',today());recExerciseOpen('custom');const f=$('#recExerciseForm');ok(!f.elements.activity);eq(f.elements.kcal.value,'');const before=JSON.stringify(S.days);
-  for(const [name,min,kcal]of [['','30','200'],['custom','0','200'],['custom','30',''],['custom','30','-1'],['custom','30','10001']]){f.elements.label.value=name;f.elements.min.value=min;f.elements.kcal.value=kcal;let rejected=false;try{await recSaveExercise(f);}catch{rejected=true;}ok(rejected);eq(REC.pending.length,0);eq(JSON.stringify(S.days),before);}
-  f.elements.label.value='custom';f.elements.min.value='30';f.elements.kcal.value='0';await recSaveExercise(f);eq(REC.pending[0].kcal,0);eq(liteSessionKcal(REC.pending[0]),0);await recCommitExercises();eq(liteExerciseKcal(today()),0);
+  for(const [name,min,kcal]of [['','30','200'],['网球','0','200'],['网球','30',''],['网球','30','-1'],['网球','30','10001']]){f.elements.label.value=name;f.elements.min.value=min;f.elements.kcal.value=kcal;let rejected=false;try{await recSaveExercise(f);}catch{rejected=true;}ok(rejected);eq(REC.pending.length,0);eq(JSON.stringify(S.days),before);}
+  f.elements.label.value='网球';f.elements.min.value='30';f.elements.kcal.value='0';await recSaveExercise(f);eq(REC.pending[0].kcal,0);eq(liteSessionKcal(REC.pending[0]),0);await recCommitExercises();eq(liteExerciseKcal(today()),0);
  }),
  core('persist-and-json-sync-roundtrip',async()=>{
   const date=today();recOpen('exercise',date);recExerciseOpen(0);let f=$('#recExerciseForm');f.elements.min.value='30';f.elements.kcal.value='300.55';await recSaveExercise(f);await recCommitExercises();
@@ -30,6 +30,6 @@ export const exerciseManualSuites=[
   liteSetSessions(d,[]);stamp(date,'exercise');await putDay(date);renderAll();eq(exerciseBonus(date),0);eq(computeTargets(date).kcal,base);
  }),
  core('legacy-entry-and-pending-back-are-safe',async()=>{
-  liteOpenForm('exercise',today());ok(REC.open);ok($('#sheetRecord').classList.contains('on'));ok(!$('#recExerciseForm select'));closeSheets();recExerciseOpen('custom');const f=$('#recExerciseForm');f.elements.label.value='unlisted movement';f.elements.min.value='45';f.elements.kcal.value='280';await recSaveExercise(f);recClose();recOpen('exercise',today());eq(REC.pending[0].label,'unlisted movement');eq(REC.pending[0].kcal,280);recExerciseOpen(null,null,0);eq($('#recExerciseForm').elements.kcal.value,'280');
+  liteOpenForm('exercise',today());ok(REC.open);ok($('#sheetRecord').classList.contains('on'));ok(!!$('#recExerciseForm select'));closeSheets();recExerciseOpen('custom');const f=$('#recExerciseForm');S.settings.customSports=['unlisted movement'];recExerciseOpen(recTrainingList().findIndex(x=>x.label==='unlisted movement'));const customForm=$('#recExerciseForm');customForm.elements.label.value='unlisted movement';customForm.elements.min.value='45';customForm.elements.kcal.value='280';await recSaveExercise(customForm);recClose();recOpen('exercise',today());eq(REC.pending[0].label,'unlisted movement');eq(REC.pending[0].kcal,280);recExerciseOpen(null,null,0);eq($('#recExerciseForm').elements.kcal.value,'280');
  }),
 ];

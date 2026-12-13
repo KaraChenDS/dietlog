@@ -45,7 +45,7 @@ core('six-circumferences-persist-and-merge',async()=>{
  S.days={};await loadAll();eq(recValue('waist','arm',date),25);eq(recValue('waist','waist',date),null);recClose();
 }),
 core('exercise-pending-commit-edit',async()=>{
- const date=today();recOpen('exercise',date);recExerciseOpen(3);let form=$('#recExerciseForm');form.elements.min.value='25';form.elements.label.value='户外跑';form.elements.kcal.value='120';await recSaveExercise(form);
+ const date=today();recOpen('exercise',date);recExerciseOpen(3);let form=$('#recExerciseForm');form.elements.min.value='25';form.elements.label.value='户外跑步';form.elements.kcal.value='120';await recSaveExercise(form);
  eq(liteSessions(S.days[date]).length,0);eq(REC.pending.length,1);ok(!$('#recordPage [data-rec-save-exercises]').disabled);
  recExerciseOpen(0);form=$('#recExerciseForm');form.elements.min.value='40';form.elements.kcal.value='240';await recSaveExercise(form);await recCommitExercises();eq(liteSessions(S.days[date]).length,2);eq(REC.pending.length,0);
  const x=liteSessions(S.days[date])[0];recExerciseOpen(null,x.id);form=$('#recExerciseForm');form.elements.min.value='30';await recSaveExercise(form);eq(liteSessions(S.days[date])[0].min,30);
@@ -68,7 +68,7 @@ core('incline-rename-keeps-history-and-rates',async()=>{
  const date=today(),day=getDay(date,true);liteSetSessions(day,[{id:'old-incline',label:'室内爬坡',met:5.3,min:30},{id:'new-incline',label:'爬坡',met:5.3,min:20}]);
  const before=JSON.stringify([S.days,S.bcs]);recOpen('exercise',date);REC.cat='incline';recRender();eq($('#recExerciseList').querySelectorAll('.rd-exercise-item').length,1);eq($('#recExerciseList b').textContent,'爬坡');eq($('[data-rec-cat="incline"]').textContent,'爬坡');
  REC.query='室内爬坡';recRenderExerciseList();eq($('#recExerciseList').querySelectorAll('.rd-exercise-item').length,1);
- recExerciseOpen(null,'old-incline');eq($('#recExerciseForm').elements.label.value,'爬坡');ok(!$('#recExerciseForm').elements.activity);closeSheets();recClose();
+ recExerciseOpen(null,'old-incline');eq($('#recExerciseForm').elements.label.value,'室内爬坡');ok(!$('#recExerciseForm').elements.activity);closeSheets();recClose();
  eq(REC_TRAINING.find(x=>x.id==='incline').met,5.3);const rows=recStats([date]);eq(rows.length,1);eq(rows[0].label,'爬坡');eq(rows[0].min,50);eq(rows[0].count,2);
  eq(liteCalendarTraining('室内爬坡').includes('>爬坡<'),true);eq(JSON.stringify([S.days,S.bcs]),before);eq(liteSessions(day)[0].label,'室内爬坡');
  recOpen('exercise',date);recExerciseOpen('custom');eq($('#recExerciseForm').elements.label.value,'');closeSheets();recClose();

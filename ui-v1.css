@@ -390,10 +390,10 @@ body{font-family:var(--ui-font);font-size:var(--ui-body-size);color:var(--ui-ink
 #recExerciseForm .rd-form-error:empty{display:none}
 #recExerciseForm>.rd-primary{margin-top:24px}
 
-#sheetRecord:has(#recExerciseForm) .sheet-in:before{content:"";position:static;display:block;transform:none;width:34px;height:4px;min-height:4px;flex-shrink:0;margin:12px auto 10px}
-#sheetRecord:has(#recExerciseForm) .sheet-h{min-height:40px;padding:2px 24px 14px}
-#sheetRecord:has(#recExerciseForm) .sheet-h h3{line-height:24px}
-#sheetRecord:has(#recExerciseForm) .sheet-b{padding:4px 24px calc(12px + var(--safe-area-bottom))}
+#sheetRecord:has(:is(#recExerciseForm,#recCustomSportForm)) .sheet-in:before{content:"";position:static;display:block;transform:none;width:34px;height:4px;min-height:4px;flex-shrink:0;margin:12px auto 10px}
+#sheetRecord:has(:is(#recExerciseForm,#recCustomSportForm)) .sheet-h{min-height:40px;padding:2px 24px 14px}
+#sheetRecord:has(:is(#recExerciseForm,#recCustomSportForm)) .sheet-h h3{line-height:24px}
+#sheetRecord:has(:is(#recExerciseForm,#recCustomSportForm)) .sheet-b{padding:4px 24px calc(12px + var(--safe-area-bottom))}
 #recExerciseForm{display:flex;flex-direction:column;gap:15px;margin:0}
 #recExerciseForm .rd-field{margin:0;line-height:19.5px}
 #recExerciseForm .rd-duration-picks{margin:-12px 0 8px}
@@ -402,7 +402,7 @@ body{font-family:var(--ui-font);font-size:var(--ui-body-size);color:var(--ui-ink
 #recExerciseForm>.rd-primary{width:100%;margin:0;height:42px;min-height:42px}
 #recExerciseForm .rd-form-error{margin:0;min-height:0}
 
-#sheetRecord:has(#recExerciseForm) .sheet-h:before{display:none}
+#sheetRecord:has(:is(#recExerciseForm,#recCustomSportForm)) .sheet-h:before{display:none}
 
 /* R08 approved: focus-safe exercise inputs, one footer entry, today-only badges. */
 #recExerciseForm .rd-field input{font-size:16px;min-width:0;max-width:100%}
@@ -424,7 +424,32 @@ body{font-family:var(--ui-font);font-size:var(--ui-body-size);color:var(--ui-ink
 #recordPage[data-kind="exercise"] .rd-exercise-item small{margin-top:4px}
 #recExerciseForm .rd-field input{height:48px;min-height:48px;line-height:24px}
 #recExerciseForm .field-hint:not(.exercise-energy-hint){margin-bottom:14px}
-#sheetRecord:has(#recExerciseForm) .sheet-h h3{line-height:27px}
-#sheetRecord:has(#recExerciseForm) [data-close] svg path[opacity]{display:none}
+#sheetRecord:has(:is(#recExerciseForm,#recCustomSportForm)) .sheet-h h3{line-height:27px}
+#sheetRecord:has(:is(#recExerciseForm,#recCustomSportForm)) [data-close] svg path[opacity]{display:none}
 #recordPage[data-kind="exercise"] .rd-exercise-browser aside button.on{border-left:0;position:relative}
 #recordPage[data-kind="exercise"] .rd-exercise-browser aside button.on:before{content:"";position:absolute;left:2px;top:12px;bottom:12px;width:2px;background:var(--brand)}
+/* R09 approved input and catalog adapters. Shared select anatomy is in form-controls.css. */
+:where(.shell,.sheet,#recordPage,#recipePage) :where(input,textarea,select):not([type=range]):not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]){font-size:16px!important;min-width:0;max-width:100%;scroll-margin-block:12px}
+.sheet #recMetricForm .rd-large-number input{font-size:34px!important}
+.ui-profile-field input,#recCustomSportForm .rd-field input{height:48px;min-height:48px;line-height:24px}
+#recExerciseForm .select-trigger{margin-top:8px}
+#recCustomSportForm{display:flex;flex-direction:column;gap:15px;margin:4px 0 0}
+#recCustomSportForm .rd-field{margin:0;font-size:13px;line-height:19.5px}
+#recCustomSportForm .rd-field input{display:block;width:100%;margin-top:8px;padding:11px 12px;border:1px solid var(--ui-line);border-radius:10px;background:#fcfaf7}
+#recCustomSportForm .field-hint{font-size:12px;line-height:1.7;color:var(--muted);margin:-12px 0 14px}
+#recCustomSportForm .rd-form-error:empty{display:none}
+#recCustomSportForm>.rd-primary{width:100%;height:42px;min-height:42px;border-radius:12px}
+.custom-sports-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 16px}
+.custom-sports-heading h2{font-size:14px;font-weight:500;margin:0}
+.custom-sports-heading>.btn{display:flex;align-items:center;gap:6px;width:auto;height:36px;min-height:36px;padding:0 12px;border:1px solid var(--border);border-radius:10px;background:#fff;color:var(--text);font-size:13px}
+.custom-sports-heading .ui-icon{width:14px;height:14px}
+.ui-settings-footer,.recipe-editor-footer,.ui-recipe-next{bottom:var(--app-keyboard-inset,0px)}
+html[data-keyboard-open=true] #recordPage,html[data-keyboard-open=true] #recipePage{height:var(--app-visual-height);bottom:var(--app-keyboard-inset,0px)}
+html[data-keyboard-open=true] .sheet{bottom:var(--app-keyboard-inset,0px);max-height:calc(var(--app-visual-height) - var(--safe-area-top))}
+html[data-keyboard-open=true] :is(#sheetMeal,#sheetFood,#sheetCustom){height:var(--app-visual-height);max-height:var(--app-visual-height)}
+.sheet-b{scroll-padding-block:12px}
+html[data-keyboard-open=true] body:not(:has(.sheet.on)):not(.rd-active){padding-bottom:var(--app-keyboard-inset,0px)}
+#view-settings .ui-profile-field input{height:48px;min-height:48px;line-height:24px}
+/* R09 custom catalog creation follows the approved compact form. */
+#recCustomSportForm .rd-field{font-size:13px;font-weight:400;line-height:18.5px;color:var(--muted)}
+#recCustomSportForm>.rd-primary{margin-top:0}

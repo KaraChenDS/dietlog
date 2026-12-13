@@ -12,13 +12,20 @@ const policyTarget=new URL('../energy-progress.js',import.meta.url);
 const exercisePolicy=await readFile(new URL('../../dietlog-ui-gallery/src/design/exercisePolicy.ts',import.meta.url),'utf8');
 const exerciseJs=Buffer.from('// Generated from the approved gallery exercise policy.\n'+stripTypeScriptTypes(exercisePolicy).replace(/^export /gm,''));
 const exerciseTarget=new URL('../exercise-policy.js',import.meta.url);
+const controlsSource=await readFile(new URL('../../dietlog-ui-gallery/src/design/formControls.ts',import.meta.url),'utf8');
+const controlsJs=Buffer.from('// Generated shared select controller.\n'+stripTypeScriptTypes(controlsSource).replace(/^export /gm,''));
+const controlsCss=await readFile(new URL('../../dietlog-ui-gallery/src/design/formControls.css',import.meta.url));
+const controlsTarget=new URL('../form-controls.js',import.meta.url),controlsCssTarget=new URL('../form-controls.css',import.meta.url);
 if(process.argv.includes('--check')){
   const actual=await readFile(target);
+  if(!controlsJs.equals(await readFile(controlsTarget))||!controlsCss.equals(await readFile(controlsCssTarget)))throw new Error('Shared select controls drifted.');
   if(!expected.equals(actual))throw new Error('Shared design rules drifted. Run node scripts/sync-ui.mjs before release.');
   if(!js.equals(await readFile(policyTarget)))throw new Error('Energy progress calculation drifted from the gallery.');
   if(!exerciseJs.equals(await readFile(exerciseTarget)))throw new Error('Exercise calorie policy drifted from the gallery.');
   console.log('PASS shared presentation contract: gallery and production are identical');
 }else{
+  await writeFile(controlsTarget,controlsJs);
+  await writeFile(controlsCssTarget,controlsCss);
   await writeFile(target,expected);
   await writeFile(policyTarget,js);
   await writeFile(exerciseTarget,exerciseJs);

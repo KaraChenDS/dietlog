@@ -21,3 +21,5 @@
 - R07 approved 2026-12-13: user authorized option 1 implementation. Remove exercise type; require name, duration and activity calories. Manual energy is authoritative; unedited legacy MET records remain compatible. No Xiaomi integration in this release.
 
 - R08 approved: user confirmed publishing the reviewed UI. Scope:16px exercise inputs, bottom-left saved/pending list, header-only return, today-only month badges, unknown calorie labels. Preserve cloud data and pending drafts.
+
+- R09 approved for publication by user. Scope:global input/keyboard clearance, catalog-only exercise selection, persistent custom catalog with separate creation, shared styled dropdown controls. Preserve historical labels, records, storage and connection settings.

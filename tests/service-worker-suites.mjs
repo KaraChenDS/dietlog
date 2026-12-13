@@ -21,7 +21,7 @@ export const serviceWorkerSuites=[{group:'core',name:'service-worker-image-cache
  reply=new Response('missing',{status:404});assert.equal(await (await load()).text(),'image bytes','transient failure retains valid cache');
  reply=new Error('offline');assert.equal(await (await load(new Request('https://karachends.github.io/dietlog/',{headers:{accept:'text/html'}}))).text(),'<html>offline shell</html>');
  const assets=runInNewContext(source+'\nASSETS',{location:new URL('https://karachends.github.io/dietlog/sw.js'),URL,self:{addEventListener(){}}});
- assert.deepEqual(Array.from(assets),["./","./index.html","./manifest.webmanifest?v=1.0.9","./ui-v1.css?v=1.0.9","./design-system.css?v=1.0.9","./energy-progress.js?v=1.0.9","./exercise-policy.js?v=1.0.9"]);assert.ok(!assets.some(x=>/\.(webp|png|svg)/.test(x)),'activation must not wait for image downloads');
+ assert.deepEqual(Array.from(assets),["./","./index.html","./manifest.webmanifest?v=1.0.10","./ui-v1.css?v=1.0.10","./design-system.css?v=1.0.10","./energy-progress.js?v=1.0.10","./exercise-policy.js?v=1.0.10","./form-controls.js?v=1.0.10","./form-controls.css?v=1.0.10","./ui-inputs.js?v=1.0.10"]);assert.ok(!assets.some(x=>/\.(webp|png|svg)/.test(x)),'activation must not wait for image downloads');
 }}, {group:'core',name:'versioned-icon-and-food-images-decode',async run({page}){
  const p=await page();await p.check(async()=>{
   switchView('today');const urls=new Set([...document.querySelectorAll('.lite-meal-art,.lite-health-art')].map(e=>getComputedStyle(e).backgroundImage.slice(5,-2)));
